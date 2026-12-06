@@ -443,3 +443,53 @@ test("12. Site SEO pages (AI-BOM & EU AI Act Penalty Calculator), sitemap, llms.
   assert.ok(llms.includes("https://complyproof.oriancy.com/eu-ai-act-penalty-calculator-2026.html"));
   assert.ok(llms.includes("https://oriancy.com/"));
 });
+
+test("13. Wave 4 compliance guide pages have TechArticle + FAQPage JSON-LD, Polar/Quartet CTAs, embedded scanners, sitemap, llms.txt & index links", () => {
+  const siteDir = path.resolve("site");
+  const soloUrl = "https://buy.polar.sh/polar_cl_kaCzarfNUC0jcV74WCv0HUxutN3KXU90pgFLd2Qun1S";
+  const agencyUrl = "https://buy.polar.sh/polar_cl_TzqYeiaGlAspFTSXTxbinYHM0wW3zhs6MELt13eskYc";
+  const quartetSolo = "https://buy.polar.sh/polar_cl_xiP6MgTNEa7FvtiUf53Vh8FB3UvMM1QYjR0mH0VbT6Y";
+  const quartetTeam = "https://buy.polar.sh/polar_cl_hnJpkutnVnBghDVEi8mMHl9kWItLkTCf6kN440UiWh1";
+
+  const pages = [
+    { file: "eu-ai-act-article-50-saas-checklist.html", scannerId: 'id="cp-input"' },
+    { file: "eu-ai-act-annex-iv-technical-documentation.html", scannerId: 'id="cp-input"' },
+    { file: "dora-article-28-ict-third-party-register.html", scannerId: 'id="cp-input"' },
+    { file: "cyclonedx-ai-bom-tutorial-nodejs-python.html", scannerId: 'id="aibom-input"' },
+  ];
+
+  const indexHtml = fs.readFileSync(path.join(siteDir, "index.html"), "utf8");
+  const sitemap = fs.readFileSync(path.join(siteDir, "sitemap.xml"), "utf8");
+  const llms = fs.readFileSync(path.join(siteDir, "llms.txt"), "utf8");
+
+  for (const p of pages) {
+    const html = fs.readFileSync(path.join(siteDir, p.file), "utf8");
+    const canonical = `https://complyproof.oriancy.com/${p.file}`;
+    assert.ok(html.includes(`<link rel="canonical" href="${canonical}" />`), `${p.file} missing canonical`);
+    assert.ok(html.includes(p.scannerId), `${p.file} missing embedded scanner ${p.scannerId}`);
+    assert.ok(html.includes('data-cta="free-scan"'), `${p.file} missing free-scan hero CTA`);
+    assert.ok(html.includes('data-cta="paid-pro"'), `${p.file} missing paid-pro hero CTA`);
+    assert.ok(html.includes(soloUrl), `${p.file} missing Polar Solo $59 CTA`);
+    assert.ok(html.includes(agencyUrl), `${p.file} missing Polar Agency $149 CTA`);
+    assert.ok(html.includes(quartetSolo), `${p.file} missing Quartet Solo $139 CTA`);
+    assert.ok(html.includes(quartetTeam), `${p.file} missing Quartet Team $249 CTA`);
+    assert.ok(html.includes("diff-head-bad") && html.includes("diff-head-good"), `${p.file} missing before/after diff`);
+    assert.ok(html.includes("/complyproof-bundle.js") && html.includes("/app.js"), `${p.file} missing local scripts`);
+    assert.ok(!/\bonclick\s*=|\bonchange\s*=/i.test(html), `${p.file} must have 0 inline event handlers (CSP)`);
+    assert.ok(html.toLowerCase().includes("not legal advice"), `${p.file} missing non-legal-advice disclaimer`);
+    assert.doesNotMatch(html, /\b\d{1,4}\s+(?:rue|avenue|boulevard|all[ée]e|impasse|chemin)\b/i);
+
+    const ldMatch = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+    assert.ok(ldMatch, `${p.file} missing JSON-LD`);
+    const ld = JSON.parse(ldMatch[1]);
+    assert.equal(ld["@context"], "https://schema.org");
+    assert.ok(Array.isArray(ld["@graph"]), `${p.file} JSON-LD must use @graph`);
+    const types = new Set(ld["@graph"].map((n) => n["@type"]));
+    assert.ok(types.has("TechArticle"), `${p.file} JSON-LD must include TechArticle`);
+    assert.ok(types.has("FAQPage"), `${p.file} JSON-LD must include FAQPage`);
+
+    assert.ok(indexHtml.includes(`/${p.file}`), `index.html missing link to /${p.file}`);
+    assert.ok(sitemap.includes(`<loc>${canonical}</loc>`), `sitemap.xml missing ${canonical}`);
+    assert.ok(llms.includes(canonical), `llms.txt missing ${canonical}`);
+  }
+});

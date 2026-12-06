@@ -40,6 +40,10 @@ It deterministically detects 55+ AI/LLM SDKs, agent frameworks, vector databases
 - 2026 EU AI Act Penalty Calculator (Art. 99 & SME Cap Art. 99(6)): https://complyproof.oriancy.com/eu-ai-act-penalty-calculator-2026.html
 - EU AI Act Scanner & Art. 50 Checker (2026): https://complyproof.oriancy.com/eu-ai-act-scanner.html
 - DORA ICT Third-Party Register & AI-BOM Generator: https://complyproof.oriancy.com/dora-ict-register-generator.html
+- EU AI Act Article 50 SaaS Checklist (Post-Omnibus 2026/1744): https://complyproof.oriancy.com/eu-ai-act-article-50-saas-checklist.html
+- EU AI Act Annex IV Technical Documentation & AI-BOM Guide: https://complyproof.oriancy.com/eu-ai-act-annex-iv-technical-documentation.html
+- DORA Article 28 ICT Third-Party Register Guide (package.json & mcp.json): https://complyproof.oriancy.com/dora-article-28-ict-third-party-register.html
+- CycloneDX 1.5 AI-BOM Tutorial for Node.js & Python (OpenAI, Anthropic, LangChain): https://complyproof.oriancy.com/cyclonedx-ai-bom-tutorial-nodejs-python.html
 - Support & CLI Quickstart: https://complyproof.oriancy.com/support.html
 - Privacy Policy (Zero-Upload Architecture): https://complyproof.oriancy.com/privacy.html
 - Oriancy Hub: https://oriancy.com/

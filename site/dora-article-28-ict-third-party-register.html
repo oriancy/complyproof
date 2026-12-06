@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DORA Article 28 ICT Third-Party Register from package.json &amp; mcp.json — Live 0-Upload Scanner | ComplyProof</title>
+    <meta
+      name="description"
+      content="Automate your DORA Article 28–30 Register of Information directly from package.json, requirements.txt, mcp.json, and docker-compose.yml. Maps external LLM APIs, vector clouds, criticality tiers, and exit plans with 0 bytes uploaded."
+    />
+    <link rel="canonical" href="https://complyproof.oriancy.com/dora-article-28-ict-third-party-register.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://complyproof.oriancy.com/dora-article-28-ict-third-party-register.html" />
+    <meta property="og:title" content="DORA Article 28 ICT Third-Party Register from package.json &amp; mcp.json" />
+    <meta
+      property="og:description"
+      content="Generate OWASP formula-safe DORA Art. 28–30 ICT Third-Party Registers for OpenAI, Anthropic, Pinecone, and remote MCP endpoints locally with 0 bytes uploaded."
+    />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "TechArticle",
+            "headline": "How to Generate a DORA Article 28 ICT Third-Party Register from package.json and mcp.json",
+            "description": "Engineering guide to building a DORA Regulation (EU) 2022/2554 Article 28–30 Register of Information directly from local software manifests (package.json, requirements.txt, mcp.json, docker-compose.yml) with OWASP formula-safe CSV exports and SHA-256 sealing.",
+            "url": "https://complyproof.oriancy.com/dora-article-28-ict-third-party-register.html",
+            "datePublished": "2026-12-06",
+            "dateModified": "2026-12-06",
+            "proficiencyLevel": "Intermediate",
+            "author": {
+              "@type": "Organization",
+              "name": "Oriancy",
+              "url": "https://oriancy.com/"
+            },
+            "publisher": {
+              "@type": "Organization",
+              "name": "Oriancy",
+              "url": "https://oriancy.com/"
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Why do LLM SDKs in package.json and remote endpoints in mcp.json trigger DORA Article 28?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Under Regulation (EU) 2022/2554 (DORA, enforceable since January 2025), EU financial entities must record every ICT third-party service provider and sub-contractor supporting critical or important functions in their Register of Information—including OpenAI, Anthropic, hosted vector databases, and remote MCP servers embedded inside SaaS products."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How does local inference (Ollama / vLLM) differ from external LLM APIs under DORA?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Self-hosted runtimes such as Ollama or vLLM running inside your VPC have a Local/Zero-Egress data transfer profile, avoiding cross-border third-party ICT dependency concentration—whereas external APIs require criticality tiering, incident SLA clauses (4h/72h), and documented exit strategies."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Why does ComplyProof apply OWASP CSV formula-injection neutralization to DORA registers?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Compliance officers open DORA CSV exports directly in Excel. Package names or MCP labels starting with =, +, -, or @ can execute spreadsheet formulas. ComplyProof neutralizes every exported cell deterministically."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does the embedded DORA scanner transmit our mcp.json or package.json to a server?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. ComplyProof parses all manifests 100% locally in your browser with 0 bytes uploaded."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body data-default-preset="agentic-mcp-docker">
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/">
+          <img src="/icon.svg" alt="ComplyProof logo" width="28" height="28" />
+          <span>ComplyProof</span>
+        </a>
+        <nav class="top-nav" aria-label="Primary">
+          <a href="/">Scanner</a>
+          <a href="/eu-ai-act-article-50-saas-checklist.html">Art. 50 Guide</a>
+          <a href="/eu-ai-act-annex-iv-technical-documentation.html">Annex IV</a>
+          <a href="/dora-article-28-ict-third-party-register.html" aria-current="page">DORA Art. 28</a>
+          <a href="/cyclonedx-ai-bom-tutorial-nodejs-python.html">AI-BOM Tutorial</a>
+          <a href="/#pricing">Pricing</a>
+          <a href="/support.html">Support</a>
+        </nav>
+        <div class="header-right">
+          <span class="zero-badge">0 bytes sent · verifiable in DevTools Network</span>
+          <a class="header-pro-cta" href="https://buy.polar.sh/polar_cl_kaCzarfNUC0jcV74WCv0HUxutN3KXU90pgFLd2Qun1S" rel="noopener">Pro $59</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">ComplyProof</a>
+        <span aria-hidden="true">/</span>
+        <a href="/dora-ict-register-generator.html">DORA Register</a>
+        <span aria-hidden="true">/</span>
+        <span>DORA Article 28 Register Guide</span>
+      </nav>
+
+      <span class="kicker">DORA Reg. (EU) 2022/2554 Art. 28–30 · MCP &amp; LLM Sub-Processors · 0-Upload</span>
+      <h1>DORA Article 28 ICT Third-Party Register from <code>package.json</code> &amp; <code>mcp.json</code></h1>
+      <p class="lead">
+        Shadow LLM APIs and remote MCP endpoints inside developer configs are the #1 blind spot in EU FinTech vendor
+        audits. Extract a verified <strong>DORA Art. 28–30 ICT Third-Party Register</strong> directly from your repo
+        manifests below with <strong>0 bytes uploaded</strong>.
+      </p>
+
+      <div class="hero-cta-row">
+        <a class="btn btn-primary hero-cta" href="#scanner" data-cta="free-scan">Build DORA Register (0 Upload)</a>
+        <a
+          class="btn btn-green hero-cta"
+          href="https://buy.polar.sh/polar_cl_kaCzarfNUC0jcV74WCv0HUxutN3KXU90pgFLd2Qun1S"
+          rel="noopener"
+          data-cta="paid-pro"
+        >
+          DORA Pack $59 &rarr;
+        </a>
+      </div>
+      <p class="hero-polar-note">
+        0 bytes uploaded · 0 signup · One-time CLI &amp; 8-file Auditor Pack via Polar.sh ·
+        <a href="https://buy.polar.sh/polar_cl_TzqYeiaGlAspFTSXTxbinYHM0wW3zhs6MELt13eskYc" rel="noopener">Agency 15-Seat Pack ($149)</a>
+      </p>
+
+      <h2>Unmapped Shadow MCP / LLM Config vs. DORA Art. 28 Register Entry</h2>
+      <p>
+        See how an unpinned remote MCP endpoint and cleartext LLM dependency map into an audit-ready DORA Register of
+        Information row with criticality tier, data residency, incident SLA, and exit strategy.
+      </p>
+
+      <div class="diff-grid">
+        <div class="diff-panel">
+          <div class="diff-head diff-head-bad">
+            <span>UNMAPPED — Shadow mcp.json + package.json</span>
+            <span>Missing from DORA Register of Information</span>
+          </div>
+          <pre class="code-block">// .cursor/mcp.json — undocumented sub-processor
+{
+  "mcpServers": {
+    "crm-agent": {
+      "url": "http://remote-mcp.vendor.io/sse"
+    }
+  }
+}
+// package.json — undocumented US API egress
+{ "dependencies": { "openai": "^4.77.0", "@pinecone-database/pinecone": "^4.1.0" } }</pre>
+        </div>
+
+        <div class="diff-panel">
+          <div class="diff-head diff-head-good">
+            <span>MAPPED — DORA Art. 28 Register Output (CSV)</span>
+            <span>OWASP Formula-Safe · Exit Plan Tracked</span>
+          </div>
+          <pre class="code-block">vendor,component,criticality,data_transfer,incident_sla,exit_strategy
+OpenAI,openai@^4.77.0,Critical,External API (US/EU),4h/72h,Required (vLLM fallback)
+Pinecone,pinecone@^4.1.0,Important,External Vector Cloud,4h/72h,Required (pgvector)
+Remote MCP,crm-agent (TLS required),Critical,External MCP Endpoint,4h/72h,Required (Switch to HTTPS + DPA)</pre>
+        </div>
+      </div>
+
+      <section id="scanner" class="scanner-panel" aria-label="Local DORA Article 28 ICT Third-Party Scanner">
+        <h2 style="margin-top:0;">Extract Your DORA Art. 28–30 Register Locally (0 Bytes Uploaded)</h2>
+        <div class="preset-bar">
+          <span class="preset-label">1-Click Examples:</span>
+          <button type="button" class="btn btn-secondary btn-sm" data-preset="agentic-mcp-docker">
+            Agentic (mcp.json + docker-compose.yml)
+          </button>
+          <button type="button" class="btn btn-secondary btn-sm" data-preset="ai-saas-node">
+            AI SaaS (package.json)
+          </button>
+          <button type="button" class="btn btn-secondary btn-sm" data-preset="python-rag">
+            Python RAG (requirements.txt)
+          </button>
+        </div>
+
+        <div id="cp-dropzone" class="dropzone">
+          <div>
+            <strong>Local File Reader (0 bytes leave your browser)</strong><br />
+            <span style="font-size:0.84rem;color:var(--ink-muted);">
+              Drop or select <code>mcp.json</code>, <code>package.json</code>, <code>requirements.txt</code>,
+              <code>pyproject.toml</code>, or <code>docker-compose.yml</code>.
+            </span>
+          </div>
+          <label class="btn btn-secondary btn-sm" for="cp-file-picker">
+            Choose local file(s)
+            <input id="cp-file-picker" type="file" multiple accept=".json,.txt,.toml,.yml,.yaml" style="display:none;" />
+          </label>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="cp-project">Financial Entity / SaaS Product Name</label>
+            <input id="cp-project" type="text" value="FinOps Agentic Platform" />
+          </div>
+          <div class="field">
+            <label for="cp-filename">Pasted Filename</label>
+            <input id="cp-filename" type="text" value="mcp.json" />
+          </div>
+        </div>
+
+        <div class="field" style="margin-bottom:16px;">
+          <label for="cp-input">Paste manifest(s) — combine multiple files with <code>--- filename ---</code></label>
+          <textarea id="cp-input" spellcheck="false"></textarea>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="cp-annex-iii">Annex III High-Risk Use Case (Deferred to 2 Dec 2027)</label>
+            <select id="cp-annex-iii">
+              <option value="none">None (Standard FinTech / Ops)</option>
+              <option value="credit-scoring">Creditworthiness, Scoring &amp; Risk Pricing</option>
+              <option value="employment-hr">Employment, HR Screening &amp; Performance Evaluation</option>
+              <option value="essential-services">Essential Public or Private Services Access</option>
+              <option value="critical-infra">Critical Infrastructure Safety Component</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="cp-prohibited">Art. 5 Prohibited Practice Check</label>
+            <select id="cp-prohibited">
+              <option value="none">None — No prohibited AI practice deployed</option>
+              <option value="social-scoring">General-purpose social scoring</option>
+              <option value="subliminal-manipulation">Subliminal or deceptive manipulation</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="cp-role">EU AI Act Role</label>
+            <select id="cp-role">
+              <option value="deployer">Deployer (integrates LLM/AI APIs into product or ops)</option>
+              <option value="provider">Provider (trains, fine-tunes, or places AI system on EU market)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="cp-sector">Industry Sector</label>
+            <select id="cp-sector">
+              <option value="financial-services" selected>Financial Services / FinTech (DORA)</option>
+              <option value="general-saas">B2B SaaS / Software</option>
+              <option value="healthcare">Healthcare / MedTech</option>
+              <option value="critical-infrastructure">Critical Infrastructure / Energy</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="cp-turnover">Annual Global Turnover (EUR)</label>
+            <input id="cp-turnover" type="number" min="0" step="100000" value="3000000" />
+          </div>
+          <div class="field">
+            <label for="cp-size">Company Size</label>
+            <select id="cp-size">
+              <option value="sme">SME / Startup (Art. 99(6) MIN rule)</option>
+              <option value="enterprise">Large Enterprise (MAX rule)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="checks-grid">
+          <label class="check-item">
+            <input id="cp-chatbot" type="checkbox" checked />
+            <span><strong>User-facing AI / Chatbot</strong> (Art. 50(1))</span>
+          </label>
+          <label class="check-item">
+            <input id="cp-synthetic" type="checkbox" checked />
+            <span><strong>Generates synthetic content</strong> (Art. 50(2))</span>
+          </label>
+          <label class="check-item">
+            <input id="cp-financial" type="checkbox" checked />
+            <span><strong>Serves EU financial entities</strong> (elevates DORA Art. 28–30 criticality)</span>
+          </label>
+          <div style="display:flex;align-items:center;justify-content:flex-end;">
+            <button type="button" id="cp-scan-btn" class="btn btn-primary" style="width:100%;">
+              Run Local Zero-Upload Audit
+            </button>
+          </div>
+        </div>
+
+        <div id="cp-results" aria-live="polite"></div>
+      </section>
+
+      <div class="legal-note">
+        <strong>Note:</strong> ComplyProof is an engineering readiness &amp; evidence automation toolkit — <em>not legal advice</em>.
+      </div>
+
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <h3>Why do LLM SDKs in <code>package.json</code> and remote <code>mcp.json</code> endpoints trigger DORA Art. 28?</h3>
+          <p>DORA requires EU financial institutions to maintain a complete Register of Information covering third-party ICT providers and sub-processors supporting critical or important business functions.</p>
+        </div>
+        <div class="faq-item">
+          <h3>How does local inference (Ollama / vLLM) differ from external LLM APIs under DORA?</h3>
+          <p>Self-hosted runtimes stay inside your VPC with a Local/Zero-Egress profile, reducing third-party concentration risk and exit-plan complexity compared to external cloud LLM APIs.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Why does ComplyProof neutralize CSV cells using OWASP formula-injection rules?</h3>
+          <p>Auditors inspect DORA CSV registers in Excel and LibreOffice Calc; neutralizing leading <code>=</code>, <code>+</code>, <code>-</code>, and <code>@</code> characters prevents spreadsheet formula execution.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Does ComplyProof upload our manifests to a backend?</h3>
+          <p>No. Everything parses locally in your browser with 0 bytes transmitted.</p>
+        </div>
+      </div>
+
+      <div class="cross-links">
+        <strong>Related ComplyProof Guides &amp; 0-Upload Generators</strong>
+        <div class="cross-links-row">
+          <a href="/dora-ict-register-generator.html">DORA Register &amp; SOC 2 Crosswalk</a>
+          <a href="/eu-ai-act-article-50-saas-checklist.html">Article 50 SaaS Checklist</a>
+          <a href="/eu-ai-act-annex-iv-technical-documentation.html">Annex IV Technical Documentation Guide</a>
+          <a href="/cyclonedx-ai-bom-tutorial-nodejs-python.html">CycloneDX AI-BOM Tutorial</a>
+        </div>
+      </div>
+
+      <section class="quartet-band" aria-label="Oriancy Local Security Quartet">
+        <div class="quartet-head">
+          <h2>Oriancy Local Security Quartet</h2>
+          <span class="quartet-kicker">4 Zero-Upload Scanners · 1 One-Time Bundle</span>
+        </div>
+        <div class="quartet-grid">
+          <a class="quartet-item" href="https://stackguard.oriancy.com/" rel="noopener">
+            <strong>StackGuard</strong>
+            <span>MCP, n8n, Docker Compose, Caddy &amp; Traefik local security scanner (72 rules).</span>
+          </a>
+          <a class="quartet-item" href="https://runnerproof.oriancy.com/" rel="noopener">
+            <strong>RunnerProof</strong>
+            <span>GitHub Actions SHA pinning, PR Target RCE &amp; supply-chain IOC scanner (32 rules).</span>
+          </a>
+          <a class="quartet-item" href="https://leastproof.oriancy.com/" rel="noopener">
+            <strong>LeastProof</strong>
+            <span>AWS IAM &amp; Terraform least-privilege, S3 &amp; SOC 2 CC6.1 auditor (36 rules).</span>
+          </a>
+        </div>
+        <div class="quartet-bundle">
+          <span><strong>DevSecOps Quartet Bundle</strong> — All 4 local CLIs &amp; auditor packs on one-time Polar licenses · <a href="https://oriancy.com/" rel="noopener">oriancy.com</a></span>
+          <div class="quartet-actions">
+            <a class="quartet-cta quartet-cta-primary" href="https://buy.polar.sh/polar_cl_xiP6MgTNEa7FvtiUf53Vh8FB3UvMM1QYjR0mH0VbT6Y" rel="noopener">Solo $139 · Save $47</a>
+            <a class="quartet-cta quartet-cta-green" href="https://buy.polar.sh/polar_cl_hnJpkutnVnBghDVEi8mMHl9kWItLkTCf6kN440UiWh1" rel="noopener">Team $249 · Save $147</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-row">
+        <div>
+          Sébastien Borne — EI (d/b/a <a href="https://oriancy.com/">Oriancy</a>) · SIREN 889 882 015 ·
+          Saint-Symphorien-d'Ozon, 69360, France ·
+          <a href="mailto:support@oriancy.com">support@oriancy.com</a><br />
+          <span>Engineering readiness &amp; evidence automation toolkit — not legal advice.</span>
+        </div>
+        <div class="footer-links">
+          <a href="/">Scanner</a>
+          <a href="/ai-bom-generator-2026.html">AI-BOM</a>
+          <a href="/eu-ai-act-scanner.html">EU AI Act</a>
+          <a href="/dora-ict-register-generator.html">DORA</a>
+          <a href="/privacy.html">Privacy</a>
+          <a href="/support.html">Support</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="/complyproof-bundle.js"></script>
+    <script src="/app.js"></script>
+  </body>
+</html>

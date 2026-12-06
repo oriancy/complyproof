@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>EU AI Act Article 50 SaaS Checklist (Post-Omnibus 2026/1744) — Live 0-Upload Scanner | ComplyProof</title>
+    <meta
+      name="description"
+      content="Engineering checklist for EU AI Act Article 50 transparency obligations active now (post-Digital Omnibus 2026/1744 &amp; 2 Dec 2026 synthetic marking grace expiry). Includes before/after SaaS code fixes and free 0-upload browser scanner."
+    />
+    <link rel="canonical" href="https://complyproof.oriancy.com/eu-ai-act-article-50-saas-checklist.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://complyproof.oriancy.com/eu-ai-act-article-50-saas-checklist.html" />
+    <meta property="og:title" content="EU AI Act Article 50 SaaS Checklist (Post-Omnibus 2026/1744)" />
+    <meta
+      property="og:description"
+      content="Verify Art. 50(1) chatbot disclosures, Art. 50(2) machine-readable synthetic marking, and Art. 99(6) SME fine caps locally with 0 bytes uploaded."
+    />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "TechArticle",
+            "headline": "EU AI Act Article 50 SaaS Engineering Checklist (Post-Digital Omnibus 2026/1744)",
+            "description": "Technical implementation guide for EU AI Act Article 50 transparency duties active since 2 August 2026 and post-2 December 2026 synthetic content marking rules under Regulation (EU) 2024/1689 and Digital Omnibus Regulation (EU) 2026/1744.",
+            "url": "https://complyproof.oriancy.com/eu-ai-act-article-50-saas-checklist.html",
+            "datePublished": "2026-12-06",
+            "dateModified": "2026-12-06",
+            "proficiencyLevel": "Intermediate",
+            "author": {
+              "@type": "Organization",
+              "name": "Oriancy",
+              "url": "https://oriancy.com/"
+            },
+            "publisher": {
+              "@type": "Organization",
+              "name": "Oriancy",
+              "url": "https://oriancy.com/"
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Did Digital Omnibus Regulation (EU) 2026/1744 defer Article 50 transparency obligations?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. Regulation (EU) 2026/1744 deferred Annex III High-Risk AI enforcement to 2 December 2027, while keeping Article 50 transparency active from 2 August 2026 and ending the legacy generative machine-readable marking grace period on 2 December 2026."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What must a B2B SaaS copilot or chatbot ship to satisfy Article 50(1) and 50(2)?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Interactive AI systems must inform EU natural persons at first contact that they are interacting with an AI system (Art. 50(1)), and generative outputs must carry machine-readable provenance metadata or watermarking (Art. 50(2), e.g., C2PA manifests or structured HTTP/JSON provenance headers) alongside accessible UI notices."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What is the maximum Article 50 fine for an EU SaaS SME under Article 99(6)?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Article 50 falls under the €15M or 3% turnover tier (Art. 99(4)(g)). Under Article 99(6), SMEs and startups are capped at whichever figure is LOWER—for a €2M annual turnover SaaS startup, the statutory ceiling is €60,000 rather than €15,000,000."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does the embedded ComplyProof scanner upload my package.json or mcp.json?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. ComplyProof runs 100% locally inside your browser tab via complyproof-bundle.js with zero outbound network requests during scanning."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body data-default-preset="ai-saas-node">
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/">
+          <img src="/icon.svg" alt="ComplyProof logo" width="28" height="28" />
+          <span>ComplyProof</span>
+        </a>
+        <nav class="top-nav" aria-label="Primary">
+          <a href="/">Scanner</a>
+          <a href="/eu-ai-act-article-50-saas-checklist.html" aria-current="page">Art. 50 Guide</a>
+          <a href="/eu-ai-act-annex-iv-technical-documentation.html">Annex IV</a>
+          <a href="/dora-article-28-ict-third-party-register.html">DORA Art. 28</a>
+          <a href="/cyclonedx-ai-bom-tutorial-nodejs-python.html">AI-BOM Tutorial</a>
+          <a href="/#pricing">Pricing</a>
+          <a href="/support.html">Support</a>
+        </nav>
+        <div class="header-right">
+          <span class="zero-badge">0 bytes sent · verifiable in DevTools Network</span>
+          <a class="header-pro-cta" href="https://buy.polar.sh/polar_cl_kaCzarfNUC0jcV74WCv0HUxutN3KXU90pgFLd2Qun1S" rel="noopener">Pro $59</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">ComplyProof</a>
+        <span aria-hidden="true">/</span>
+        <a href="/eu-ai-act-scanner.html">EU AI Act</a>
+        <span aria-hidden="true">/</span>
+        <span>Article 50 SaaS Checklist (2026)</span>
+      </nav>
+
+      <span class="kicker">EU AI Act Art. 50 · Digital Omnibus 2026/1744 · 0-Upload Scanner</span>
+      <h1>EU AI Act Article 50 SaaS Checklist (Active Now — Post-Omnibus <code>2026/1744</code>)</h1>
+      <p class="lead">
+        Digital Omnibus <code>Reg. (EU) 2026/1744</code> deferred Annex III to <strong>2 Dec 2027</strong>, but
+        <strong>Article 50 transparency</strong> has been enforceable since <strong>2 Aug 2026</strong> and the legacy
+        synthetic marking grace expired on <strong>2 Dec 2026</strong>. Audit your stack locally below with <strong>0 bytes uploaded</strong>.
+      </p>
+
+      <div class="hero-cta-row">
+        <a class="btn btn-primary hero-cta" href="#scanner" data-cta="free-scan">Run Free 0-Upload Scan</a>
+        <a
+          class="btn btn-green hero-cta"
+          href="https://buy.polar.sh/polar_cl_kaCzarfNUC0jcV74WCv0HUxutN3KXU90pgFLd2Qun1S"
+          rel="noopener"
+          data-cta="paid-pro"
+        >
+          Pro Pack $59 &rarr;
+        </a>
+      </div>
+      <p class="hero-polar-note">
+        0 bytes uploaded · 0 signup · One-time CLI &amp; 8-file Auditor Pack via Polar.sh ·
+        <a href="https://buy.polar.sh/polar_cl_TzqYeiaGlAspFTSXTxbinYHM0wW3zhs6MELt13eskYc" rel="noopener">Agency 15-Seat Pack ($149)</a>
+      </p>
+
+      <h2>Non-Compliant vs. Article 50 Compliant SaaS AI Implementation</h2>
+      <p>
+        Compare an undisclosed SaaS support widget against an Article 50(1) + 50(2) compliant response carrying explicit
+        first-contact disclosure, machine-readable provenance metadata, and pinned SDK versions for auditability.
+      </p>
+
+      <div class="diff-grid">
+        <div class="diff-panel">
+          <div class="diff-head diff-head-bad">
+            <span>GAP — Undisclosed AI Widget &amp; Unmarked Output</span>
+            <span>Fails Art. 50(1) &amp; Art. 50(2)</span>
+          </div>
+          <pre class="code-block">// Frontend chat header (no AI disclosure)
+&lt;div class="chat-header"&gt;Support Agent Sarah&lt;/div&gt;
+
+// Backend API response (no provenance metadata)
+res.json({
+  reply: completion.choices[0].message.content,
+  generatedImageUrl: img.url
+});</pre>
+        </div>
+
+        <div class="diff-panel">
+          <div class="diff-head diff-head-good">
+            <span>COMPLIANT — Art. 50(1) Notice &amp; Art. 50(2) Provenance</span>
+            <span>Ready for Post-2 Dec 2026 Enforcement</span>
+          </div>
+          <pre class="code-block">// Accessible first-contact disclosure (Art. 50(1))
+&lt;div class="chat-header" role="status"&gt;
+  AI Support Assistant &lt;span&gt;(Automated AI · EU AI Act Art. 50)&lt;/span&gt;
+&lt;/div&gt;
+
+// Machine-readable provenance header + payload (Art. 50(2))
+res.setHeader("X-AI-Generated", "true; provider=openai; standard=c2pa");
+res.json({
+  reply: completion.choices[0].message.content,
+  aiProvenance: { aiGenerated: true, model: "gpt-4.1-mini", c2paManifest: img.c2paUri }
+});</pre>
+        </div>
+      </div>
+
+      <section id="scanner" class="scanner-panel" aria-label="Local EU AI Act Article 50 Stack Scanner">
+        <h2 style="margin-top:0;">Scan Your SaaS Stack &amp; Export Your Article 50 Notice (0 Bytes Uploaded)</h2>
+        <div class="preset-bar">
+          <span class="preset-label">1-Click Examples:</span>
+          <button type="button" class="btn btn-secondary btn-sm" data-preset="ai-saas-node">
+            AI SaaS (package.json)
+          </button>
+          <button type="button" class="btn btn-secondary btn-sm" data-preset="python-rag">
+            Python RAG (requirements.txt)
+          </button>
+          <button type="button" class="btn btn-secondary btn-sm" data-preset="agentic-mcp-docker">
+            Agentic (mcp.json + docker-compose.yml)
+          </button>
+        </div>
+
+        <div id="cp-dropzone" class="dropzone">
+          <div>
+            <strong>Local File Reader (0 bytes leave your browser)</strong><br />
+            <span style="font-size:0.84rem;color:var(--ink-muted);">
+              Drop or select <code>package.json</code>, <code>requirements.txt</code>, <code>pyproject.toml</code>,
+              <code>mcp.json</code>, or <code>docker-compose.yml</code>.
+            </span>
+          </div>
+          <label class="btn btn-secondary btn-sm" for="cp-file-picker">
+            Choose local file(s)
+            <input id="cp-file-picker" type="file" multiple accept=".json,.txt,.toml,.yml,.yaml" style="display:none;" />
+          </label>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="cp-project">Project / SaaS Product Name</label>
+            <input id="cp-project" type="text" value="Acme Support Copilot SaaS" />
+          </div>
+          <div class="field">
+            <label for="cp-filename">Pasted Filename (auto-parser selector)</label>
+            <input id="cp-filename" type="text" value="package.json" />
+          </div>
+        </div>
+
+        <div class="field" style="margin-bottom:16px;">
+          <label for="cp-input">Paste manifest(s) — multi-file blocks supported with <code>--- filename ---</code></label>
+          <textarea id="cp-input" spellcheck="false"></textarea>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="cp-annex-iii">Annex III High-Risk Use Case (Deferred to 2 Dec 2027)</label>
+            <select id="cp-annex-iii">
+              <option value="none">None (Standard SaaS / Productivity / Support)</option>
+              <option value="employment-hr">Employment, HR Screening &amp; Performance Evaluation</option>
+              <option value="credit-scoring">Creditworthiness, Scoring &amp; Risk Pricing</option>
+              <option value="education-grading">Education Admission or Exam Grading</option>
+              <option value="biometrics">Biometric Identification / Categorisation</option>
+              <option value="essential-services">Essential Public or Private Services Access</option>
+              <option value="critical-infra">Critical Infrastructure Safety Component</option>
+              <option value="law-enforcement">Law Enforcement / Migration / Justice</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="cp-prohibited">Art. 5 Prohibited Practice Check (Active Now)</label>
+            <select id="cp-prohibited">
+              <option value="none">None — No prohibited AI practice deployed</option>
+              <option value="subliminal-manipulation">Subliminal or deceptive manipulation</option>
+              <option value="social-scoring">General-purpose social scoring</option>
+              <option value="untargeted-facial-scraping">Untargeted facial image scraping</option>
+              <option value="workplace-emotion-inference">Workplace / education emotion inference</option>
+              <option value="biometric-categorization-sensitive">Sensitive biometric categorisation</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="cp-role">EU AI Act Role</label>
+            <select id="cp-role">
+              <option value="deployer">Deployer (integrates LLM/AI APIs into product or ops)</option>
+              <option value="provider">Provider (trains, fine-tunes, or places AI system on EU market)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="cp-sector">Industry Sector</label>
+            <select id="cp-sector">
+              <option value="general-saas">B2B SaaS / Software</option>
+              <option value="financial-services">Financial Services / FinTech (DORA)</option>
+              <option value="healthcare">Healthcare / MedTech</option>
+              <option value="hr-recruitment">HR / Recruiting</option>
+              <option value="education">Education / EdTech</option>
+              <option value="critical-infrastructure">Critical Infrastructure / Energy</option>
+              <option value="public-sector">Public Sector</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="cp-turnover">Annual Global Turnover (EUR) — Art. 99(6) Cap</label>
+            <input id="cp-turnover" type="number" min="0" step="100000" value="2000000" />
+          </div>
+          <div class="field">
+            <label for="cp-size">Company Size (Art. 99(6) Protective Cap Rule)</label>
+            <select id="cp-size">
+              <option value="sme">SME / Startup (Art. 99(6): LOWER of fixed cap or % turnover)</option>
+              <option value="enterprise">Large Enterprise (HIGHER of fixed cap or % turnover)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="checks-grid">
+          <label class="check-item">
+            <input id="cp-chatbot" type="checkbox" checked />
+            <span><strong>User-facing AI / Chatbot</strong> (Art. 50(1) interactive disclosure — active)</span>
+          </label>
+          <label class="check-item">
+            <input id="cp-synthetic" type="checkbox" checked />
+            <span><strong>Generates synthetic content</strong> (Art. 50(2) marking grace expired 2 Dec 2026)</span>
+          </label>
+          <label class="check-item">
+            <input id="cp-financial" type="checkbox" checked />
+            <span><strong>Sells to EU financial entities</strong> (maps DORA Art. 28–30 register)</span>
+          </label>
+          <div style="display:flex;align-items:center;justify-content:flex-end;">
+            <button type="button" id="cp-scan-btn" class="btn btn-primary" style="width:100%;">
+              Run Local Zero-Upload Audit
+            </button>
+          </div>
+        </div>
+
+        <div id="cp-results" aria-live="polite"></div>
+      </section>
+
+      <h2>Article 50 Engineering Checklist for December 2026</h2>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Article</th>
+              <th>Status (Dec 2026)</th>
+              <th>Engineering Requirement</th>
+              <th>Verifiable Evidence Artifact</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>Art. 50(1)</code></td>
+              <td><span class="pill pill-crimson">Active Now</span></td>
+              <td>Clear first-contact UI disclosure that users are interacting with an AI system (accessible to persons with disabilities).</td>
+              <td><code>article-50-transparency-notice.md</code> + UI screenshot hash</td>
+            </tr>
+            <tr>
+              <td><code>Art. 50(2)</code></td>
+              <td><span class="pill pill-crimson">Grace Expired 2 Dec</span></td>
+              <td>Machine-readable marking (C2PA, watermark, or provenance metadata) on synthetic audio, image, video, and text outputs.</td>
+              <td>API header &amp; C2PA provenance schema verification</td>
+            </tr>
+            <tr>
+              <td><code>Art. 50(4)</code></td>
+              <td><span class="pill pill-crimson">Active Now</span></td>
+              <td>Visible disclosure of deepfakes and AI-generated public-interest text unless subject to documented human editorial review.</td>
+              <td>Editorial review policy &amp; UI disclosure flag</td>
+            </tr>
+            <tr>
+              <td><code>Art. 4</code></td>
+              <td><span class="pill pill-crimson">Active Since Feb 2025</span></td>
+              <td>AI literacy baseline for engineering, product, and support staff operating or deploying AI features.</td>
+              <td><code>03-art4-ai-literacy-log.md</code> (Pro Pack)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="legal-note">
+        <strong>Note:</strong> ComplyProof is an engineering readiness &amp; evidence automation toolkit — <em>not legal advice</em>.
+        Always review legal interpretations with qualified EU counsel.
+      </div>
+
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <h3>Did Digital Omnibus Regulation (EU) 2026/1744 defer Article 50 transparency obligations?</h3>
+          <p>No. Digital Omnibus 2026/1744 deferred Annex III High-Risk AI enforcement to 2 December 2027, while keeping Article 50 transparency active from 2 August 2026 and ending the legacy generative marking grace period on 2 December 2026.</p>
+        </div>
+        <div class="faq-item">
+          <h3>What must a B2B SaaS copilot or chatbot ship to satisfy Article 50(1) and 50(2)?</h3>
+          <p>An unmistakable first-contact AI disclosure in the UI plus machine-readable provenance metadata (such as C2PA manifests or structured provenance headers) on synthetic media and generated outputs.</p>
+        </div>
+        <div class="faq-item">
+          <h3>What is the maximum Article 50 fine for an EU SaaS SME under Article 99(6)?</h3>
+          <p>Under Art. 99(6), SMEs and startups pay the LOWER of €15M or 3% of global annual turnover—so a €2M SaaS SME has a statutory cap of €60,000 rather than €15,000,000.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Does ComplyProof upload my source code or manifests?</h3>
+          <p>No. Every scan runs 100% locally in your browser with 0 bytes uploaded.</p>
+        </div>
+      </div>
+
+      <div class="cross-links">
+        <strong>Related ComplyProof Guides &amp; 0-Upload Generators</strong>
+        <div class="cross-links-row">
+          <a href="/eu-ai-act-annex-iv-technical-documentation.html">Annex IV Technical Documentation Guide</a>
+          <a href="/dora-article-28-ict-third-party-register.html">DORA Art. 28 ICT Register Guide</a>
+          <a href="/cyclonedx-ai-bom-tutorial-nodejs-python.html">CycloneDX AI-BOM Tutorial (Node.js &amp; Python)</a>
+          <a href="/eu-ai-act-penalty-calculator-2026.html">Art. 99(6) Penalty Calculator</a>
+        </div>
+      </div>
+
+      <section class="quartet-band" aria-label="Oriancy Local Security Quartet">
+        <div class="quartet-head">
+          <h2>Oriancy Local Security Quartet</h2>
+          <span class="quartet-kicker">4 Zero-Upload Scanners · 1 One-Time Bundle</span>
+        </div>
+        <div class="quartet-grid">
+          <a class="quartet-item" href="https://stackguard.oriancy.com/" rel="noopener">
+            <strong>StackGuard</strong>
+            <span>MCP, n8n, Docker Compose, Caddy &amp; Traefik local security scanner (72 rules).</span>
+          </a>
+          <a class="quartet-item" href="https://runnerproof.oriancy.com/" rel="noopener">
+            <strong>RunnerProof</strong>
+            <span>GitHub Actions SHA pinning, PR Target RCE &amp; supply-chain IOC scanner (32 rules).</span>
+          </a>
+          <a class="quartet-item" href="https://leastproof.oriancy.com/" rel="noopener">
+            <strong>LeastProof</strong>
+            <span>AWS IAM &amp; Terraform least-privilege, S3 &amp; SOC 2 CC6.1 auditor (36 rules).</span>
+          </a>
+        </div>
+        <div class="quartet-bundle">
+          <span><strong>DevSecOps Quartet Bundle</strong> — All 4 local CLIs &amp; auditor packs on one-time Polar licenses · <a href="https://oriancy.com/" rel="noopener">oriancy.com</a></span>
+          <div class="quartet-actions">
+            <a class="quartet-cta quartet-cta-primary" href="https://buy.polar.sh/polar_cl_xiP6MgTNEa7FvtiUf53Vh8FB3UvMM1QYjR0mH0VbT6Y" rel="noopener">Solo $139 · Save $47</a>
+            <a class="quartet-cta quartet-cta-green" href="https://buy.polar.sh/polar_cl_hnJpkutnVnBghDVEi8mMHl9kWItLkTCf6kN440UiWh1" rel="noopener">Team $249 · Save $147</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-row">
+        <div>
+          Sébastien Borne — EI (d/b/a <a href="https://oriancy.com/">Oriancy</a>) · SIREN 889 882 015 ·
+          Saint-Symphorien-d'Ozon, 69360, France ·
+          <a href="mailto:support@oriancy.com">support@oriancy.com</a><br />
+          <span>Engineering readiness &amp; evidence automation toolkit — not legal advice.</span>
+        </div>
+        <div class="footer-links">
+          <a href="/">Scanner</a>
+          <a href="/ai-bom-generator-2026.html">AI-BOM</a>
+          <a href="/eu-ai-act-scanner.html">EU AI Act</a>
+          <a href="/dora-ict-register-generator.html">DORA</a>
+          <a href="/privacy.html">Privacy</a>
+          <a href="/support.html">Support</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="/complyproof-bundle.js"></script>
+    <script src="/app.js"></script>
+  </body>
+</html>

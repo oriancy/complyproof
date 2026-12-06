@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CycloneDX 1.5 AI-BOM Tutorial for Node.js &amp; Python (OpenAI, Anthropic, LangChain) | ComplyProof</title>
+    <meta
+      name="description"
+      content="Hands-on tutorial to generate a deterministic CycloneDX 1.5 AI-BOM JSON and OWASP formula-safe CSV for OpenAI, Anthropic, LangChain, and MCP stacks in Node.js and Python. Includes embedded 0-upload AI-BOM generator."
+    />
+    <link rel="canonical" href="https://complyproof.oriancy.com/cyclonedx-ai-bom-tutorial-nodejs-python.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://complyproof.oriancy.com/cyclonedx-ai-bom-tutorial-nodejs-python.html" />
+    <meta property="og:title" content="CycloneDX 1.5 AI-BOM Tutorial for Node.js &amp; Python (OpenAI, Anthropic, LangChain)" />
+    <meta
+      property="og:description"
+      content="Generate verifiable CycloneDX 1.5 AI-BOM JSON + formula-safe CSV for Node.js &amp; Python AI repos with 0 bytes uploaded."
+    />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "TechArticle",
+            "headline": "CycloneDX 1.5 AI-BOM Tutorial for Node.js and Python (OpenAI, Anthropic, LangChain)",
+            "description": "Engineering tutorial explaining how to build a deterministic CycloneDX 1.5 AI Bill of Materials (AI-BOM) from package.json, requirements.txt, pyproject.toml, and mcp.json with Documented-Negative filtering and SHA-256 verification.",
+            "url": "https://complyproof.oriancy.com/cyclonedx-ai-bom-tutorial-nodejs-python.html",
+            "datePublished": "2026-12-06",
+            "dateModified": "2026-12-06",
+            "proficiencyLevel": "Intermediate",
+            "dependencies": "Node.js 20+, Python 3.10+, GitHub Actions",
+            "author": {
+              "@type": "Organization",
+              "name": "Oriancy",
+              "url": "https://oriancy.com/"
+            },
+            "publisher": {
+              "@type": "Organization",
+              "name": "Oriancy",
+              "url": "https://oriancy.com/"
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How is a CycloneDX 1.5 AI-BOM different from a standard SBOM?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "A standard SBOM lists every software library without distinguishing AI model providers, data egress profiles, or regulatory roles. A CycloneDX 1.5 AI-BOM isolates LLM SDKs, agent frameworks, vector stores, local runtimes, and MCP servers with supplier, data-transfer residency, DORA criticality, and Documented-Negative counts."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Which Node.js and Python AI libraries are detected automatically?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "ComplyProof detects 55+ AI packages across package.json, requirements.txt, pyproject.toml, mcp.json, and docker-compose.yml, including openai, @anthropic-ai/sdk, anthropic, @google/genai, langchain, llama-index, crewai, pinecone, qdrant-client, pgvector, litellm, ollama, and vllm."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I generate a CycloneDX AI-BOM inside GitHub Actions with zero external API calls?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. ComplyProof Pro ($59 Solo / $149 Agency one-time via Polar.sh) ships a zero-dependency Node.js CLI (complyproof-cli) and GitHub Actions workflow template that produces 01-ai-bom-cyclonedx.json and MANIFEST.sha256 completely offline."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does the embedded AI-BOM generator upload my package.json or requirements.txt?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. Parsing, CycloneDX 1.5 serialization, OWASP CSV formula neutralization, and SHA-256 hashing run 100% inside your browser tab with 0 bytes uploaded."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body data-default-preset="ai-saas-node">
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/">
+          <img src="/icon.svg" alt="ComplyProof logo" width="28" height="28" />
+          <span>ComplyProof</span>
+        </a>
+        <nav class="top-nav" aria-label="Primary">
+          <a href="/">Scanner</a>
+          <a href="/eu-ai-act-article-50-saas-checklist.html">Art. 50 Guide</a>
+          <a href="/eu-ai-act-annex-iv-technical-documentation.html">Annex IV</a>
+          <a href="/dora-article-28-ict-third-party-register.html">DORA Art. 28</a>
+          <a href="/cyclonedx-ai-bom-tutorial-nodejs-python.html" aria-current="page">AI-BOM Tutorial</a>
+          <a href="/#pricing">Pricing</a>
+          <a href="/support.html">Support</a>
+        </nav>
+        <div class="header-right">
+          <span class="zero-badge">0 bytes sent · verifiable in DevTools Network</span>
+          <a class="header-pro-cta" href="https://buy.polar.sh/polar_cl_kaCzarfNUC0jcV74WCv0HUxutN3KXU90pgFLd2Qun1S" rel="noopener">Pro $59</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">ComplyProof</a>
+        <span aria-hidden="true">/</span>
+        <a href="/ai-bom-generator-2026.html">AI-BOM Generator</a>
+        <span aria-hidden="true">/</span>
+        <span>CycloneDX 1.5 Tutorial (Node.js &amp; Python)</span>
+      </nav>
+
+      <span class="kicker">CycloneDX 1.5 AI-BOM · Node.js &amp; Python · OpenAI / Anthropic / LangChain</span>
+      <h1>CycloneDX 1.5 AI-BOM Tutorial for Node.js &amp; Python (OpenAI, Anthropic, LangChain)</h1>
+      <p class="lead">
+        Generate an auditor-ready <strong>CycloneDX 1.5 AI Bill of Materials (AI-BOM)</strong> and OWASP formula-safe CSV
+        straight from <code>package.json</code>, <code>requirements.txt</code>, <code>pyproject.toml</code>, and
+        <code>mcp.json</code>—with <strong>0 bytes uploaded</strong>.
+      </p>
+
+      <div class="hero-cta-row">
+        <a class="btn btn-primary hero-cta" href="#aibom-generator" data-cta="free-scan">Generate AI-BOM (0 Upload)</a>
+        <a
+          class="btn btn-green hero-cta"
+          href="https://buy.polar.sh/polar_cl_kaCzarfNUC0jcV74WCv0HUxutN3KXU90pgFLd2Qun1S"
+          rel="noopener"
+          data-cta="paid-pro"
+        >
+          CLI + Pack $59 &rarr;
+        </a>
+      </div>
+      <p class="hero-polar-note">
+        0 bytes uploaded · 0 signup · One-time CLI &amp; 8-file Auditor Pack via Polar.sh ·
+        <a href="https://buy.polar.sh/polar_cl_TzqYeiaGlAspFTSXTxbinYHM0wW3zhs6MELt13eskYc" rel="noopener">Agency 15-Seat Pack ($149)</a>
+      </p>
+
+      <h2>Raw Manifest vs. Structured CycloneDX 1.5 AI-BOM Component</h2>
+      <p>
+        Enterprise buyers and SOC 2 / EU AI Act auditors reject raw dependency dumps. Compare an unpinned Node.js
+        <code>package.json</code> against a deterministic CycloneDX 1.5 component with supplier, egress profile, and SHA-256 metadata.
+      </p>
+
+      <div class="diff-grid">
+        <div class="diff-panel">
+          <div class="diff-head diff-head-bad">
+            <span>BEFORE — Raw package.json (No AI Metadata)</span>
+            <span>No Supplier, Egress, or DORA Tier</span>
+          </div>
+          <pre class="code-block">{
+  "name": "support-copilot",
+  "dependencies": {
+    "openai": "*",
+    "@anthropic-ai/sdk": "latest",
+    "langchain": "^0.3.0",
+    "express": "^4.21.0"
+  }
+}</pre>
+        </div>
+
+        <div class="diff-panel">
+          <div class="diff-head diff-head-good">
+            <span>AFTER — CycloneDX 1.5 AI-BOM Entry</span>
+            <span>Pinned + Supplier + Data Transfer + Hash</span>
+          </div>
+          <pre class="code-block">{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "components": [
+    {
+      "type": "machine-learning-model",
+      "name": "OpenAI SDK",
+      "version": "4.77.0",
+      "supplier": { "name": "OpenAI" },
+      "properties": [
+        { "name": "complyproof:dataTransfer", "value": "External API (US/EU)" },
+        { "name": "complyproof:doraCriticality", "value": "Critical" }
+      ]
+    }
+  ]
+}</pre>
+        </div>
+      </div>
+
+      <section id="aibom-generator" class="scanner-panel" aria-label="Local CycloneDX 1.5 AI-BOM Generator">
+        <h2 style="margin-top:0;">Interactive CycloneDX 1.5 AI-BOM Generator (0 Bytes Uploaded)</h2>
+        <div class="preset-bar">
+          <span class="preset-label">1-Click Stack Presets:</span>
+          <button type="button" class="btn btn-secondary btn-sm" data-aibom-preset="ai-saas-node">
+            Node.js (OpenAI + Anthropic)
+          </button>
+          <button type="button" class="btn btn-secondary btn-sm" data-aibom-preset="python-rag">
+            Python RAG (LangChain + Qdrant)
+          </button>
+          <button type="button" class="btn btn-secondary btn-sm" data-aibom-preset="agentic-mcp-docker">
+            Agentic (mcp.json + Docker)
+          </button>
+        </div>
+
+        <div id="aibom-dropzone" class="dropzone">
+          <div>
+            <strong>Local Manifest Dropzone (0 bytes leave your browser)</strong><br />
+            <span style="font-size:0.84rem;color:var(--ink-muted);">
+              Drop or select <code>package.json</code>, <code>requirements.txt</code>, <code>pyproject.toml</code>,
+              <code>mcp.json</code>, or <code>docker-compose.yml</code>.
+            </span>
+          </div>
+          <label class="btn btn-secondary btn-sm" for="aibom-file-picker">
+            Choose local file(s)
+            <input id="aibom-file-picker" type="file" multiple accept=".json,.txt,.toml,.yml,.yaml" style="display:none;" />
+          </label>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="aibom-project">Application / Repository Name (written to CycloneDX metadata)</label>
+            <input id="aibom-project" type="text" value="Acme Support Copilot SaaS" />
+          </div>
+          <div class="field">
+            <label for="aibom-filename">Pasted Manifest Filename (auto-selects parser)</label>
+            <input id="aibom-filename" type="text" value="package.json" />
+          </div>
+        </div>
+
+        <div class="field" style="margin-bottom:14px;">
+          <label for="aibom-input">Paste manifest(s) — combine multiple files with <code>--- filename ---</code></label>
+          <textarea id="aibom-input" spellcheck="false"></textarea>
+        </div>
+
+        <div class="cta-row" style="margin-top:0;margin-bottom:4px;">
+          <button type="button" id="aibom-scan-btn" class="btn btn-primary">
+            Generate AI-BOM (CycloneDX 1.5 + CSV)
+          </button>
+          <a class="btn btn-secondary" href="/#scanner">Open Full EU AI Act + DORA Audit</a>
+        </div>
+
+        <div id="aibom-results" aria-live="polite"></div>
+      </section>
+
+      <h2>Automate CycloneDX AI-BOM in GitHub Actions (Zero Telemetry)</h2>
+      <pre class="code-block"># .github/workflows/ai-bom.yml (included in ComplyProof Pro $59 / Agency $149)
+- name: Generate CycloneDX 1.5 AI-BOM &amp; Audit Seal
+  run: |
+    npx complyproof-cli . --out ./artifacts/compliance
+    sha256sum -c ./artifacts/compliance/MANIFEST.sha256</pre>
+
+      <div class="legal-note">
+        <strong>Note:</strong> ComplyProof is an engineering readiness &amp; evidence automation toolkit — <em>not legal advice</em>.
+      </div>
+
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <h3>How is a CycloneDX 1.5 AI-BOM different from a standard SBOM?</h3>
+          <p>An AI-BOM isolates LLM SDKs, vector databases, local inference engines, and MCP endpoints with vendor residency, DORA criticality, and Documented-Negative filtering for EU AI Act and SOC 2 audits.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Which Node.js and Python AI packages are detected automatically?</h3>
+          <p>55+ packages including <code>openai</code>, <code>@anthropic-ai/sdk</code>, <code>anthropic</code>, <code>@google/genai</code>, <code>langchain</code>, <code>llama-index</code>, <code>crewai</code>, <code>qdrant-client</code>, <code>pinecone</code>, <code>litellm</code>, <code>ollama</code>, and <code>vllm</code>.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Can I generate a CycloneDX AI-BOM in CI/CD with zero external calls?</h3>
+          <p>Yes. <code>complyproof-cli</code> has zero runtime dependencies and runs completely offline in GitHub Actions or GitLab CI.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Does the embedded generator send my manifests over the network?</h3>
+          <p>No. Everything runs locally in your browser with 0 bytes uploaded.</p>
+        </div>
+      </div>
+
+      <div class="cross-links">
+        <strong>Related ComplyProof Guides &amp; 0-Upload Generators</strong>
+        <div class="cross-links-row">
+          <a href="/ai-bom-generator-2026.html">Standalone AI-BOM Generator</a>
+          <a href="/eu-ai-act-article-50-saas-checklist.html">Article 50 SaaS Checklist</a>
+          <a href="/eu-ai-act-annex-iv-technical-documentation.html">Annex IV Technical Documentation Guide</a>
+          <a href="/dora-article-28-ict-third-party-register.html">DORA Art. 28 ICT Register Guide</a>
+        </div>
+      </div>
+
+      <section class="quartet-band" aria-label="Oriancy Local Security Quartet">
+        <div class="quartet-head">
+          <h2>Oriancy Local Security Quartet</h2>
+          <span class="quartet-kicker">4 Zero-Upload Scanners · 1 One-Time Bundle</span>
+        </div>
+        <div class="quartet-grid">
+          <a class="quartet-item" href="https://stackguard.oriancy.com/" rel="noopener">
+            <strong>StackGuard</strong>
+            <span>MCP, n8n, Docker Compose, Caddy &amp; Traefik local security scanner (72 rules).</span>
+          </a>
+          <a class="quartet-item" href="https://runnerproof.oriancy.com/" rel="noopener">
+            <strong>RunnerProof</strong>
+            <span>GitHub Actions SHA pinning, PR Target RCE &amp; supply-chain IOC scanner (32 rules).</span>
+          </a>
+          <a class="quartet-item" href="https://leastproof.oriancy.com/" rel="noopener">
+            <strong>LeastProof</strong>
+            <span>AWS IAM &amp; Terraform least-privilege, S3 &amp; SOC 2 CC6.1 auditor (36 rules).</span>
+          </a>
+        </div>
+        <div class="quartet-bundle">
+          <span><strong>DevSecOps Quartet Bundle</strong> — All 4 local CLIs &amp; auditor packs on one-time Polar licenses · <a href="https://oriancy.com/" rel="noopener">oriancy.com</a></span>
+          <div class="quartet-actions">
+            <a class="quartet-cta quartet-cta-primary" href="https://buy.polar.sh/polar_cl_xiP6MgTNEa7FvtiUf53Vh8FB3UvMM1QYjR0mH0VbT6Y" rel="noopener">Solo $139 · Save $47</a>
+            <a class="quartet-cta quartet-cta-green" href="https://buy.polar.sh/polar_cl_hnJpkutnVnBghDVEi8mMHl9kWItLkTCf6kN440UiWh1" rel="noopener">Team $249 · Save $147</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-row">
+        <div>
+          Sébastien Borne — EI (d/b/a <a href="https://oriancy.com/">Oriancy</a>) · SIREN 889 882 015 ·
+          Saint-Symphorien-d'Ozon, 69360, France ·
+          <a href="mailto:support@oriancy.com">support@oriancy.com</a><br />
+          <span>Engineering readiness &amp; evidence automation toolkit — not legal advice.</span>
+        </div>
+        <div class="footer-links">
+          <a href="/">Scanner</a>
+          <a href="/ai-bom-generator-2026.html">AI-BOM</a>
+          <a href="/eu-ai-act-scanner.html">EU AI Act</a>
+          <a href="/dora-ict-register-generator.html">DORA</a>
+          <a href="/privacy.html">Privacy</a>
+          <a href="/support.html">Support</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="/complyproof-bundle.js"></script>
+    <script src="/app.js"></script>
+  </body>
+</html>
