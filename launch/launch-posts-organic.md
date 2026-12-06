@@ -1,6 +1,7 @@
 # ComplyProof — Organic Launch Pack & Pre-J0 Kill / Park / Scale Gates
 
 > **Product**: `ComplyProof` (`https://complyproof.oriancy.com/`)  
+> **Public GitHub (MIT Core & CLI)**: `https://github.com/sebastienborne42/complyproof`  
 > **Paid SKUs (Polar.sh LIVE — 0 € fixed cost)**:  
 > - Solo Auditor Pack + CLI (`$59` one-time, 3 seats, `CMPF-*`): `https://buy.polar.sh/polar_cl_kaCzarfNUC0jcV74WCv0HUxutN3KXU90pgFLd2Qun1S`  
 > - Agency Multi-Client Pack + CLI (`$149` one-time, 15 seats, `CMPF-*`): `https://buy.polar.sh/polar_cl_TzqYeiaGlAspFTSXTxbinYHM0wW3zhs6MELt13eskYc`  
@@ -17,7 +18,7 @@
 - **First Comment (Author Context — calm, technical, transparent)**:
 
 ```text
-Hi HN, I built ComplyProof (https://complyproof.oriancy.com/) after noticing two annoying gaps while preparing EU AI Act / DORA security questionnaires for small B2B SaaS stacks:
+Hi HN, I built ComplyProof (https://complyproof.oriancy.com/ · GitHub MIT Core: https://github.com/sebastienborne42/complyproof) after noticing two annoying gaps while preparing EU AI Act / DORA security questionnaires for small B2B SaaS stacks:
 
 1. Most online checklists still reflect the 2024–2025 timeline and miss the Digital Omnibus on AI (Regulation (EU) 2026/1744, published OJEU July 2026), which deferred Annex III High-Risk enforcement to Dec 2, 2027 while keeping Article 50 transparency active since Aug 2, 2026 (with the legacy synthetic marking grace period ending Dec 2, 2026).
 2. Existing compliance SaaS scanners require an email signup and want you to upload your package.json, mcp.json, or AI inventory to a third-party backend.
