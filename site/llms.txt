@@ -44,6 +44,10 @@ It deterministically detects 55+ AI/LLM SDKs, agent frameworks, vector databases
 - EU AI Act Annex IV Technical Documentation & AI-BOM Guide: https://complyproof.oriancy.com/eu-ai-act-annex-iv-technical-documentation.html
 - DORA Article 28 ICT Third-Party Register Guide (package.json & mcp.json): https://complyproof.oriancy.com/dora-article-28-ict-third-party-register.html
 - CycloneDX 1.5 AI-BOM Tutorial for Node.js & Python (OpenAI, Anthropic, LangChain): https://complyproof.oriancy.com/cyclonedx-ai-bom-tutorial-nodejs-python.html
+- [FR] Audit EU AI Act 2026 Gratuit (0 Upload) — Article 50 & Plafond PME Art. 99(6): https://complyproof.oriancy.com/fr/audit-eu-ai-act-pme-2026.html
+- [FR] Générateur de Registre DORA Art. 28 & AI-BOM CycloneDX (100 % Local): https://complyproof.oriancy.com/fr/registre-dora-prestataires-tic.html
+- [DE] Kostenloser EU AI Act Scanner 2026 (0 Upload) — Art. 50 & KMU-Bußgeldrechner Art. 99(6): https://complyproof.oriancy.com/de/eu-ai-act-checkliste-kmu-2026.html
+- [DE] DORA Art. 28 IKT-Drittparteienregister & CycloneDX AI-BOM Generator (100 % Lokal): https://complyproof.oriancy.com/de/dora-ikt-drittparteien-register.html
 - Support & CLI Quickstart: https://complyproof.oriancy.com/support.html
 - Privacy Policy (Zero-Upload Architecture): https://complyproof.oriancy.com/privacy.html
 - Oriancy Hub: https://oriancy.com/

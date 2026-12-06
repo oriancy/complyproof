@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Générateur de Registre DORA Art. 28 &amp; AI-BOM CycloneDX — 100 % Local | ComplyProof</title>
+    <meta
+      name="description"
+      content="Générez votre registre d'information DORA Art. 28–30 des prestataires tiers TIC et votre AI-BOM CycloneDX 1.5 depuis package.json, requirements.txt et mcp.json — 100 % local, 0 upload, CSV protégé OWASP."
+    />
+    <link rel="canonical" href="https://complyproof.oriancy.com/fr/registre-dora-prestataires-tic.html" />
+    <link rel="alternate" hreflang="en" href="https://complyproof.oriancy.com/dora-ict-register-generator.html" />
+    <link rel="alternate" hreflang="fr" href="https://complyproof.oriancy.com/fr/registre-dora-prestataires-tic.html" />
+    <link rel="alternate" hreflang="de" href="https://complyproof.oriancy.com/de/dora-ikt-drittparteien-register.html" />
+    <link rel="alternate" hreflang="x-default" href="https://complyproof.oriancy.com/dora-ict-register-generator.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:url" content="https://complyproof.oriancy.com/fr/registre-dora-prestataires-tic.html" />
+    <meta property="og:title" content="Générateur de Registre DORA Art. 28 &amp; AI-BOM CycloneDX — 100 % Local" />
+    <meta
+      property="og:description"
+      content="Cartographiez vos API LLM, bases vectorielles et serveurs MCP distants en registre DORA Art. 28–30 et AI-BOM CycloneDX 1.5 directement dans le navigateur (0 octet envoyé)."
+    />
+    <link rel="icon" type="image/svg+xml" href="../icon.svg" />
+    <link rel="stylesheet" href="../styles.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "ComplyProof — Générateur de Registre DORA Art. 28 & AI-BOM CycloneDX 1.5",
+            "url": "https://complyproof.oriancy.com/fr/registre-dora-prestataires-tic.html",
+            "inLanguage": "fr",
+            "applicationCategory": "SecurityApplication",
+            "operatingSystem": "Web, macOS, Linux, Windows",
+            "description": "Générateur 100 % local (0 upload) de registre des prestataires tiers TIC DORA Art. 28–30, d'AI-BOM CycloneDX 1.5 JSON et d'inventaire CSV neutralisé OWASP à partir de package.json, requirements.txt, mcp.json et docker-compose.yml.",
+            "offers": [
+              { "@type": "Offer", "name": "Générateur navigateur gratuit (0 upload)", "price": "0", "priceCurrency": "USD" },
+              { "@type": "Offer", "name": "Pack Auditeur Pro + CLI (paiement unique)", "price": "59", "priceCurrency": "USD" },
+              { "@type": "Offer", "name": "Pack Agence Multi-Clients 15 postes (paiement unique)", "price": "149", "priceCurrency": "USD" }
+            ],
+            "publisher": {
+              "@type": "Organization",
+              "name": "Oriancy",
+              "url": "https://oriancy.com/",
+              "email": "support@oriancy.com"
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "inLanguage": "fr",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Pourquoi les banques et assureurs européens exigent-ils un registre DORA Art. 28 de leurs éditeurs SaaS IA ?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "En vertu du Règlement (UE) 2022/2554 (DORA, en vigueur depuis janvier 2025), les entités financières doivent tenir un registre d'information couvrant leurs prestataires tiers de services TIC et leurs sous-traitants critiques — ce qui inclut les API LLM (OpenAI, Anthropic, Mistral), les bases vectorielles managées et les serveurs MCP distants intégrés dans les SaaS."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Quelle différence DORA fait-il entre une inférence locale (Ollama / vLLM) et une API LLM externe ?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Un moteur d'inférence auto-hébergé dans votre VPC (Ollama ou vLLM) présente un profil de transfert local sans sortie de données vers un tiers, limitant le risque de concentration TIC — tandis qu'une API externe nécessite une classification de criticité, des clauses SLA incident (4 h / 72 h) et une stratégie de sortie documentée."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Pourquoi la protection OWASP contre l'injection de formules CSV est-elle importante pour les exports DORA ?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Les auditeurs et RSSI ouvrent les registres DORA directement dans Excel ou LibreOffice Calc. Un nom de paquet ou d'endpoint MCP commençant par =, +, - ou @ peut déclencher l'exécution de formules. ComplyProof neutralise chaque cellule exportée et scelle le pack avec une empreinte SHA-256."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Nos fichiers mcp.json ou package.json sont-ils téléversés pendant la génération ?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Non. L'analyse des manifestes et la génération du CycloneDX 1.5 JSON comme du CSV DORA s'exécutent entièrement en local dans votre navigateur avec 0 octet envoyé."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body data-default-preset="agentic-mcp-docker">
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/">
+          <img src="../icon.svg" alt="Logo ComplyProof" width="28" height="28" />
+          <span>ComplyProof</span>
+        </a>
+        <nav class="top-nav" aria-label="Navigation principale">
+          <a href="/fr/audit-eu-ai-act-pme-2026.html">Audit AI Act (FR)</a>
+          <a href="/fr/registre-dora-prestataires-tic.html" aria-current="page">Registre DORA (FR)</a>
+          <a href="/#pricing">Tarifs</a>
+          <a href="/support.html">Support</a>
+          <span aria-label="Langue">
+            <a href="/dora-ict-register-generator.html" hreflang="en">EN</a> ·
+            <strong>FR</strong> ·
+            <a href="/de/dora-ikt-drittparteien-register.html" hreflang="de">DE</a>
+          </span>
+        </nav>
+        <div class="header-right">
+          <span class="zero-badge">0 octet envoyé · JS local</span>
+          <a
+            class="header-pro-cta"
+            href="https://buy.polar.sh/polar_cl_kaCzarfNUC0jcV74WCv0HUxutN3KXU90pgFLd2Qun1S"
+            rel="noopener"
+          >
+            Pack DORA 59 $
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <nav class="breadcrumb" aria-label="Fil d'Ariane">
+        <a href="/">ComplyProof</a>
+        <span aria-hidden="true">/</span>
+        <span>Français</span>
+        <span aria-hidden="true">/</span>
+        <span>Registre DORA Art. 28 &amp; AI-BOM</span>
+      </nav>
+
+      <span class="kicker">DORA Règl. (UE) 2022/2554 Art. 28–30 · CycloneDX 1.5 · 0 Upload</span>
+      <h1>Générateur de Registre DORA Art. 28 &amp; AI-BOM CycloneDX — 100 % Local</h1>
+      <p class="lead">
+        Extrayez en quelques secondes un <strong>registre des prestataires tiers TIC (DORA Art. 28–30)</strong> et un
+        <strong>AI-BOM CycloneDX 1.5</strong> scellé en SHA-256 à partir de vos fichiers <code>package.json</code>,
+        <code>requirements.txt</code>, <code>mcp.json</code> et <code>docker-compose.yml</code> — sans rien envoyer hors
+        de votre poste.
+      </p>
+
+      <div class="hero-cta-row">
+        <a class="btn btn-primary hero-cta" href="#scanner" data-cta="free-scan">Générer le Registre &amp; AI-BOM (0 upload)</a>
+        <a
+          class="btn btn-green hero-cta"
+          href="https://buy.polar.sh/polar_cl_kaCzarfNUC0jcV74WCv0HUxutN3KXU90pgFLd2Qun1S"
+          rel="noopener"
+          data-cta="paid-pro"
+        >
+          Pack Auditeur DORA 59 $ &rarr;
+        </a>
+      </div>
+      <p class="hero-polar-note">
+        0 octet transmis · CSV protégé OWASP · Paiement unique Polar.sh (CLI + dossier 8 preuves) ·
+        <a href="https://buy.polar.sh/polar_cl_TzqYeiaGlAspFTSXTxbinYHM0wW3zhs6MELt13eskYc" rel="noopener">
+          Pack Agence 15 postes (149 $)
+        </a>
+      </p>
+
+      <h2>Config MCP / LLM non tracée vs. Entrée de Registre DORA Art. 28</h2>
+      <p>
+        Les SDK LLM et serveurs MCP distants dissimulés dans les dépôts applicatifs constituent l'angle mort numéro un
+        des audits fournisseurs FinTech. ComplyProof les détecte automatiquement et prépare les champs exigés par le
+        registre d'information DORA.
+      </p>
+
+      <div class="diff-grid">
+        <div class="diff-panel">
+          <div class="diff-head diff-head-bad">
+            <span>NON MAPPÉ — mcp.json + package.json non inventoriés</span>
+            <span>Absent du registre d'information DORA</span>
+          </div>
+          <pre class="code-block">// .cursor/mcp.json — sous-traitant TIC non recensé
+{
+  "mcpServers": {
+    "crm-agent": {
+      "url": "http://remote-mcp.vendor.io/sse"
+    }
+  }
+}</pre>
+        </div>
+
+        <div class="diff-panel">
+          <div class="diff-head diff-head-good">
+            <span>INVENTORIÉ — Registre DORA Art. 28 + AI-BOM CycloneDX 1.5</span>
+            <span>Criticité, flux de données &amp; empreinte SHA-256</span>
+          </div>
+          <pre class="code-block">Fournisseur   : Remote MCP Endpoint (remote-mcp.vendor.io)
+Criticité     : Critical (fonction critique / importante)
+Flux données  : Externe (HTTP non chiffré signalé P0)
+Clauses DORA  : SLA incident 4 h / 72 h + plan de réversibilité
+Export scellé : 04-dora-ict-third-party-register.csv (OWASP safe)</pre>
+        </div>
+      </div>
+
+      <section id="scanner" class="scanner-panel" aria-label="Générateur local AI-BOM CycloneDX 1.5 et Registre DORA">
+        <h2 style="margin-top:0;">Générateur CycloneDX 1.5 AI-BOM &amp; Registre DORA Art. 28 (0 Upload)</h2>
+        <div class="preset-bar">
+          <span class="preset-label">Exemples 1 clic :</span>
+          <button type="button" class="btn btn-secondary btn-sm" data-aibom-preset="agentic-mcp-docker">
+            Agentique (mcp.json + docker-compose.yml)
+          </button>
+          <button type="button" class="btn btn-secondary btn-sm" data-aibom-preset="ai-saas-node">
+            SaaS Node.js (package.json)
+          </button>
+          <button type="button" class="btn btn-secondary btn-sm" data-aibom-preset="python-rag">
+            RAG Python (requirements.txt)
+          </button>
+        </div>
+
+        <div id="aibom-dropzone" class="dropzone">
+          <div>
+            <strong>Lecture locale uniquement (0 octet quitte votre navigateur)</strong><br />
+            <span style="font-size:0.84rem;color:var(--ink-muted);">
+              Déposez <code>package.json</code>, <code>requirements.txt</code>, <code>pyproject.toml</code>,
+              <code>mcp.json</code> ou <code>docker-compose.yml</code>.
+            </span>
+          </div>
+          <label class="btn btn-secondary btn-sm" for="aibom-file-picker">
+            Choisir des fichiers locaux
+            <input id="aibom-file-picker" type="file" multiple accept=".json,.txt,.toml,.yml,.yaml" style="display:none;" />
+          </label>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="aibom-project">Nom de l'application / périmètre DORA</label>
+            <input id="aibom-project" type="text" value="Plateforme Agentique FinTech" />
+          </div>
+          <div class="field">
+            <label for="aibom-filename">Fichier principal (si collage unique)</label>
+            <input id="aibom-filename" type="text" value="mcp.json" />
+          </div>
+        </div>
+
+        <div class="field" style="margin-bottom:16px;">
+          <label for="aibom-input">Manifestes à analyser (séparez plusieurs fichiers avec <code>--- nom-fichier ---</code>)</label>
+          <textarea id="aibom-input" spellcheck="false"></textarea>
+        </div>
+
+        <div style="display:flex;justify-content:flex-end;">
+          <button type="button" id="aibom-scan-btn" class="btn btn-primary">
+            Générer l'AI-BOM CycloneDX 1.5 &amp; le CSV DORA
+          </button>
+        </div>
+
+        <div id="aibom-results" aria-live="polite"></div>
+      </section>
+
+      <h2>Table de correspondance DORA Art. 28–30 ↔ EU AI Act ↔ SOC 2</h2>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Exigence DORA</th>
+              <th>Périmètre technique IA</th>
+              <th>Correspondance EU AI Act / SOC 2</th>
+              <th>Livrable ComplyProof</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>Art. 28–30</code></td>
+              <td>Inventaire des API LLM, clouds vectoriels &amp; serveurs MCP distants</td>
+              <td>EU AI Act Art. 25–26 · SOC 2 <code>CC9.2</code></td>
+              <td><code>04-dora-ict-third-party-register.csv</code></td>
+            </tr>
+            <tr>
+              <td><code>Art. 8–10</code></td>
+              <td>Gestion des actifs TIC, versions figées des SDK &amp; conteneurs IA</td>
+              <td>EU AI Act Art. 11 &amp; Annexe IV · SOC 2 <code>CC8.1</code></td>
+              <td><code>01-ai-bom-cyclonedx.json</code> + <code>MANIFEST.sha256</code></td>
+            </tr>
+            <tr>
+              <td><code>Art. 9</code></td>
+              <td>Hygiène d'accès, endpoints MCP chiffrés TLS &amp; gestion des secrets</td>
+              <td>EU AI Act Art. 15 · SOC 2 <code>CC6.1 / CC6.6</code></td>
+              <td>Journal d'alertes statiques + contrôle Docker/MCP</td>
+            </tr>
+            <tr>
+              <td><code>Art. 17–19</code></td>
+              <td>Suivi des incidents TIC majeurs (4 h / 24 h / 72 h / 1 mois)</td>
+              <td>EU AI Act Art. 73 · SOC 2 <code>CC7.2 / CC7.3</code></td>
+              <td>Matrice SLA incidents &amp; passerelle <a href="https://incidentproof.oriancy.com/fr/jsm-dora-nis2-preuves-incidents.html">IncidentProof JSM</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="legal-note">
+        <strong>Avertissement :</strong> ComplyProof est un outil d'ingénierie conformité et de génération de preuves
+        techniques — il <em>ne constitue pas un conseil juridique</em>.
+      </div>
+
+      <h2>Questions fréquentes (DORA &amp; AI-BOM)</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <h3>Quels formats sont exportés pour le registre DORA et l'AI-BOM ?</h3>
+          <p>
+            Le générateur gratuit exporte directement votre <strong>AI-BOM CycloneDX 1.5 JSON</strong> (avec SHA-256) et
+            votre <strong>CSV protégé contre l'injection de formules OWASP</strong>. Le Pack Auditeur Pro (59 $, paiement
+            unique) et la CLI ajoutent le dossier complet 8 fichiers (registre DORA Markdown + CSV, Annexe IV, SOC 2
+            CC6–CC9, 25 réponses RFP et <code>MANIFEST.sha256</code>).
+          </p>
+        </div>
+        <div class="faq-item">
+          <h3>Comment sont gérés les paquets non IA (React, Express, pytest…) ?</h3>
+          <p>
+            ComplyProof les filtre de façon déterministe dans un compteur <strong>Documented-Negative</strong> afin de
+            prouver à votre auditeur que l'ensemble du dépôt a été inspecté sans composant IA caché.
+          </p>
+        </div>
+        <div class="faq-item">
+          <h3>Existe-t-il un outil complémentaire pour les délais d'incidents DORA 4 h / 72 h dans Jira ?</h3>
+          <p>
+            Oui : <a href="https://incidentproof.oriancy.com/fr/jsm-dora-nis2-preuves-incidents.html">IncidentProof pour Jira Service Management</a>
+            audite nativement vos SLA JSM et horodatages DORA/NIS2 sur Atlassian Forge avec zéro sortie de données.
+          </p>
+        </div>
+      </div>
+
+      <div class="cross-links">
+        <strong>Ressources ComplyProof associées (FR / EN / DE)</strong>
+        <div class="cross-links-row">
+          <a href="/fr/audit-eu-ai-act-pme-2026.html">Audit EU AI Act 2026 PME &amp; Art. 50 (FR)</a>
+          <a href="/dora-article-28-ict-third-party-register.html">DORA Art. 28 Register Guide (EN)</a>
+          <a href="/de/dora-ikt-drittparteien-register.html">DORA IKT-Drittparteienregister (DE)</a>
+          <a href="/cyclonedx-ai-bom-tutorial-nodejs-python.html">CycloneDX AI-BOM Tutorial (EN)</a>
+        </div>
+      </div>
+
+      <section class="quartet-band" aria-label="Pack Quartet Sécurité Locale Oriancy">
+        <div class="quartet-head">
+          <h2>Pack Quartet Sécurité Locale Oriancy</h2>
+          <span class="quartet-kicker">4 Scanners 0-Upload · 1 Licence Unique Polar</span>
+        </div>
+        <div class="quartet-grid">
+          <a class="quartet-item" href="https://stackguard.oriancy.com/" rel="noopener">
+            <strong>StackGuard</strong>
+            <span>Scanner local MCP, n8n, Docker Compose, Caddy &amp; Traefik (72 règles).</span>
+          </a>
+          <a class="quartet-item" href="https://runnerproof.oriancy.com/" rel="noopener">
+            <strong>RunnerProof</strong>
+            <span>Audit GitHub Actions : épinglage SHA, PR Target RCE &amp; supply chain (32 règles).</span>
+          </a>
+          <a class="quartet-item" href="https://leastproof.oriancy.com/" rel="noopener">
+            <strong>LeastProof</strong>
+            <span>Audit AWS IAM &amp; Terraform moindre privilège, S3 &amp; SOC 2 CC6.1 (36 règles).</span>
+          </a>
+        </div>
+        <div class="quartet-bundle">
+          <span><strong>Bundle Quartet DevSecOps</strong> — Les 4 CLI locales &amp; dossiers d'audit en paiement unique Polar.sh · <a href="https://oriancy.com/" rel="noopener">oriancy.com</a></span>
+          <div class="quartet-actions">
+            <a class="quartet-cta quartet-cta-primary" href="https://buy.polar.sh/polar_cl_xiP6MgTNEa7FvtiUf53Vh8FB3UvMM1QYjR0mH0VbT6Y" rel="noopener">Solo 139 $ · -47 $</a>
+            <a class="quartet-cta quartet-cta-green" href="https://buy.polar.sh/polar_cl_hnJpkutnVnBghDVEi8mMHl9kWItLkTCf6kN440UiWh1" rel="noopener">Équipe 249 $ · -147 $</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-row">
+        <div>
+          Sébastien Borne — EI (d/b/a <a href="https://oriancy.com/">Oriancy</a>) · SIREN 889 882 015 ·
+          Saint-Symphorien-d'Ozon, 69360, France ·
+          <a href="mailto:support@oriancy.com">support@oriancy.com</a><br />
+          <span>Outil technique de préparation à l'audit — ne constitue pas un conseil juridique.</span>
+        </div>
+        <div class="footer-links">
+          <a href="/">Scanner (EN)</a>
+          <a href="/fr/audit-eu-ai-act-pme-2026.html">AI Act (FR)</a>
+          <a href="/fr/registre-dora-prestataires-tic.html">DORA (FR)</a>
+          <a href="/de/dora-ikt-drittparteien-register.html">DE</a>
+          <a href="/privacy.html">Confidentialité</a>
+          <a href="/support.html">Support</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="../complyproof-bundle.js"></script>
+    <script src="../app.js"></script>
+  </body>
+</html>
