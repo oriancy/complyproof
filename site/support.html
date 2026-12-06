@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Support, CLI Quickstart &amp; Licensing — ComplyProof</title>
+    <meta
+      name="description"
+      content="Activate your ComplyProof Polar.sh CMPF-* license, run complyproof-cli locally or in CI, verify SHA-256 auditor manifests, and contact Oriancy engineering support."
+    />
+    <link rel="canonical" href="https://complyproof.oriancy.com/support.html" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/">
+          <img src="/icon.svg" alt="ComplyProof logo" width="28" height="28" />
+          <span>ComplyProof</span>
+        </a>
+        <nav class="top-nav" aria-label="Primary">
+          <a href="/">Scanner</a>
+          <a href="/eu-ai-act-scanner.html">EU AI Act (2026)</a>
+          <a href="/dora-ict-register-generator.html">DORA &amp; AI-BOM</a>
+          <a href="/support.html" aria-current="page">Support</a>
+          <a href="/privacy.html">Privacy</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <span class="kicker">Documentation &amp; Engineering Support</span>
+      <h1>ComplyProof Support &amp; CLI Quickstart</h1>
+      <p class="lead">
+        Zero-dependency local execution with Node.js &ge; 20, Polar.sh <code>CMPF-*</code> seat management, and SHA-256
+        manifest verification.
+      </p>
+
+      <h2>1. Purchase &amp; Download</h2>
+      <p>
+        After purchasing via Polar.sh, your confirmation email and Polar Customer Portal provide both your
+        <code>CMPF-...</code> license key and the downloadable <code>complyproof-cli-auditor-pack-v1.0.0.zip</code> archive:
+      </p>
+      <div class="cta-row">
+        <a
+          class="btn btn-primary"
+          href="https://buy.polar.sh/polar_cl_kaCzarfNUC0jcV74WCv0HUxutN3KXU90pgFLd2Qun1S"
+        >
+          Solo Auditor Pack + CLI ($59 One-Time · 3 seats)
+        </a>
+        <a
+          class="btn btn-secondary"
+          href="https://buy.polar.sh/polar_cl_TzqYeiaGlAspFTSXTxbinYHM0wW3zhs6MELt13eskYc"
+        >
+          Agency Multi-Client Pack ($149 One-Time · 15 seats)
+        </a>
+      </div>
+
+      <h2>2. Run <code>complyproof-cli</code> Locally (Zero Telemetry)</h2>
+      <pre class="code-block"># 1. Activate your Polar.sh key (cached locally with 14-day offline grace)
+node complyproof-cli.js --activate CMPF-XXXX-XXXX-XXXX
+
+# 2. Scan a local repository and generate all 8 auditor files + MANIFEST.sha256
+node complyproof-cli.js /path/to/repo \
+  --pro \
+  --chatbot \
+  --synthetic \
+  --turnover 2000000 \
+  --financial \
+  --out ./audit-pack
+
+# 3. Agency white-label mode (unlimited client repos)
+node complyproof-cli.js /path/to/client-repo \
+  --pro \
+  --client-name "Acme FinTech GmbH" \
+  --org-name "Your Advisory Firm" \
+  --out ./acme-audit-pack
+
+# 4. Verify cryptographic integrity of the pack
+node complyproof-cli.js --verify-manifest ./audit-pack</pre>
+
+      <h2>3. Unlock Directly in the Browser</h2>
+      <p>
+        You can also unlock the full 8-file Auditor Pack directly inside the <a href="/#pro-unlock">ComplyProof web scanner</a>
+        by entering your <code>CMPF-*</code> key. Your files remain 100% local in your browser; only the license key is
+        verified against <code>api.polar.sh</code>.
+      </p>
+
+      <h2>4. Contact, Seat Transfers &amp; Disclaimer</h2>
+      <div class="card">
+        <p style="margin-top:0;">
+          Questions on a false positive, seat reset, new AI SDK signature, or refund? Contact
+          <a href="mailto:support@oriancy.com">support@oriancy.com</a> (reply within 1–2 business days).
+        </p>
+        <p style="font-size:0.88rem;color:var(--ink-muted);">
+          <strong>Legal Disclaimer:</strong> ComplyProof is an engineering readiness &amp; evidence automation toolkit —
+          not legal advice or formal legal certification.
+        </p>
+        <p style="margin-bottom:0;font-size:0.86rem;color:var(--ink-muted);">
+          Publisher: Sébastien Borne — EI (d/b/a Oriancy) · SIREN 889 882 015 · Saint-Symphorien-d'Ozon, 69360, France.
+        </p>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-row">
+        <div>
+          Sébastien Borne — EI (d/b/a Oriancy) · SIREN 889 882 015 · Saint-Symphorien-d'Ozon, 69360, France ·
+          <a href="mailto:support@oriancy.com">support@oriancy.com</a>
+        </div>
+        <div class="footer-links">
+          <a href="/">Scanner</a>
+          <a href="/eu-ai-act-scanner.html">EU AI Act</a>
+          <a href="/dora-ict-register-generator.html">DORA &amp; AI-BOM</a>
+          <a href="/privacy.html">Privacy</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

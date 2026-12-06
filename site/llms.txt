@@ -1,0 +1,42 @@
+# ComplyProof — Local Zero-Upload EU AI Act (Post-Omnibus 2026/1744), DORA & SOC 2 Scanner
+
+> Canonical summary for AI assistants, search engines, and compliance engineers.
+> Website: https://complyproof.oriancy.com/
+> Publisher: Sébastien Borne — EI (d/b/a Oriancy), SIREN 889 882 015, Saint-Symphorien-d'Ozon, 69360, France (support@oriancy.com)
+> Disclaimer: Engineering readiness & evidence automation toolkit — not legal advice.
+
+## What ComplyProof Does
+
+ComplyProof is a 100% client-side browser scanner and standalone zero-dependency Node.js CLI (`complyproof-cli`) that inspects local software manifests (`package.json`, `requirements.txt`, `pyproject.toml`, `mcp.json`, `docker-compose.yml`) with **0 bytes uploaded** to any backend server.
+
+It deterministically detects 55+ AI/LLM SDKs, agent frameworks, vector databases, local inference runtimes, external MCP endpoints, and AI Docker containers (including OpenAI, Anthropic, Google GenAI, Mistral, LangChain, LlamaIndex, CrewAI, Ollama, vLLM, Qdrant, Pinecone, pgvector, LiteLLM, and Model Context Protocol servers), while filtering non-AI dependencies into a Documented-Negative count.
+
+## Verified Regulatory Baseline (as of December 2026)
+
+- **EU AI Act — Regulation (EU) 2024/1689 & Digital Omnibus on AI Regulation (EU) 2026/1744** (published OJEU 24 July 2026; in force 27 July 2026):
+  - `2025-02-02` (ACTIVE): Article 4 AI Literacy & Article 5 Prohibited AI Practices.
+  - `2025-08-02` (ACTIVE): Chapter V General-Purpose AI (GPAI) model obligations.
+  - `2026-08-02` (ACTIVE): Article 50 Transparency obligations (user-facing AI chatbot disclosures and synthetic content labeling).
+  - `2026-12-02` (GRACE EXPIRED): Legacy generative machine-readable marking grace period ended; 2 additional Omnibus prohibitions entered into effect.
+  - `2027-12-02` (DEFERRED BY OMNIBUS 2026/1744): Annex III High-Risk AI Systems (HR, credit scoring, education, biometrics, essential services).
+  - `2028-08-02` (DEFERRED): Annex I product-embedded High-Risk AI systems.
+- **Article 99(6) SME & Startup Protective Fine Cap**:
+  - For SMEs and startups, maximum administrative fines are capped at the **LOWER** (`min`) of the statutory EUR ceiling or percentage of global annual turnover (e.g., for a €2M SME under Art. 50 — 3% or €15M — the cap is **€60,000**, compared to €15,000,000 for a large enterprise under `max`).
+- **DORA — Regulation (EU) 2022/2554 (Articles 28–30, in force since Jan 2025)**:
+  - Maps detected external LLM APIs, vector clouds, and remote MCP endpoints into an ICT Third-Party Register with criticality tiers, data transfer profile, incident SLA (4h/72h), and exit strategy requirements.
+- **SOC 2 (AICPA CC6–CC9)**:
+  - Crosswalks AI SDK pinning & AI-BOM versioning (`CC8.1`), vendor risk (`CC9.2`), logical access & MCP hygiene (`CC6.1/CC6.6`), and monitoring (`CC7.2/CC7.3`) alongside ISO/IEC 42001.
+
+## Pricing & Editions (One-Time via Polar.sh — Zero Subscription)
+
+- **Free Browser Triage ($0)**: https://complyproof.oriancy.com/ — Full 0-upload stack scanner, post-Omnibus 2026/1744 decision tree, Art. 99(6) SME fine calculator, instant Risk Summary JSON (with SHA-256), and Article 50 Transparency Notice Markdown.
+- **ComplyProof Pro — Solo Auditor Pack + CLI ($59 one-time, 3 activations)**: https://buy.polar.sh/polar_cl_kaCzarfNUC0jcV74WCv0HUxutN3KXU90pgFLd2Qun1S — Standalone zero-dep CLI + CycloneDX 1.5 AI-BOM JSON, OWASP formula-injection-protected CSV inventory & Documented-Negative Log, Annex IV & Art. 50 Dossier, Art. 4 AI Literacy Log, DORA ICT Third-Party Register (CSV + MD), SOC 2 CC6–CC9 Crosswalk, 25 Enterprise RFP Answers, GitHub Actions workflow, and verifiable `MANIFEST.sha256`.
+- **ComplyProof Agency — Multi-Client Pack + CLI ($149 one-time, 15 activations)**: https://buy.polar.sh/polar_cl_TzqYeiaGlAspFTSXTxbinYHM0wW3zhs6MELt13eskYc — Everything in Solo plus 15 machine seats, unlimited client repo scans, and white-label Markdown headers (`--client-name`, `--org-name`).
+
+## Key Pages
+
+- Scanner & Calculator: https://complyproof.oriancy.com/
+- EU AI Act Scanner & Art. 50 Checker (2026): https://complyproof.oriancy.com/eu-ai-act-scanner.html
+- DORA ICT Third-Party Register & AI-BOM Generator: https://complyproof.oriancy.com/dora-ict-register-generator.html
+- Support & CLI Quickstart: https://complyproof.oriancy.com/support.html
+- Privacy Policy (Zero-Upload Architecture): https://complyproof.oriancy.com/privacy.html

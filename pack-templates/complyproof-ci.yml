@@ -1,0 +1,30 @@
+# Optional GitHub Actions workflow — Seal AI-BOM & Compliance Evidence on every release
+name: ComplyProof Audit Pack
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  complyproof:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Generate SHA-256 Sealed Auditor Pack
+        env:
+          COMPLYPROOF_LICENSE_KEY: ${{ secrets.COMPLYPROOF_LICENSE_KEY }}
+        run: |
+          node ./tools/complyproof-cli.js . \
+            --pro \
+            --chatbot \
+            --out ./complyproof-audit-pack
+          node ./tools/complyproof-cli.js --verify-manifest ./complyproof-audit-pack
+      - uses: actions/upload-artifact@v4
+        with:
+          name: complyproof-audit-pack
+          path: ./complyproof-audit-pack
+          retention-days: 90

@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ComplyProof — Free 0-Upload EU AI Act (Omnibus 2026/1744), DORA &amp; SOC 2 Scanner</title>
+    <meta
+      name="description"
+      content="Audit package.json, requirements.txt, pyproject.toml, mcp.json, and docker-compose.yml against EU AI Act (post-Digital Omnibus 2026/1744), DORA ICT Third-Party Register &amp; SOC 2 in 90 seconds. 100% client-side, 0 bytes uploaded."
+    />
+    <link rel="canonical" href="https://complyproof.oriancy.com/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://complyproof.oriancy.com/" />
+    <meta property="og:title" content="ComplyProof — Local Zero-Upload EU AI Act, DORA &amp; SOC 2 Scanner" />
+    <meta
+      property="og:description"
+      content="Deterministic browser &amp; CLI scanner for EU AI Act Art. 50, Omnibus 2026/1744 timelines, Art. 99(6) SME fine caps, CycloneDX AI-BOM, and DORA ICT third-party registers. 0 bytes uploaded."
+    />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "ComplyProof",
+        "url": "https://complyproof.oriancy.com/",
+        "applicationCategory": "SecurityApplication",
+        "operatingSystem": "Web, macOS, Linux, Windows",
+        "description": "100% client-side, zero-upload EU AI Act (post-Digital Omnibus 2026/1744), DORA ICT Third-Party Register, and SOC 2 AI readiness scanner and AI-BOM generator.",
+        "offers": [
+          { "@type": "Offer", "name": "Free Browser Triage Scanner", "price": "0", "priceCurrency": "USD" },
+          { "@type": "Offer", "name": "ComplyProof Pro — Solo Auditor Pack + CLI", "price": "59", "priceCurrency": "USD" },
+          { "@type": "Offer", "name": "ComplyProof Agency — Multi-Client Pack + CLI", "price": "149", "priceCurrency": "USD" }
+        ],
+        "publisher": {
+          "@type": "Organization",
+          "name": "Oriancy",
+          "email": "support@oriancy.com"
+        }
+      }
+    </script>
+  </head>
+  <body data-default-preset="ai-saas-node">
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/">
+          <img src="/icon.svg" alt="ComplyProof logo" width="28" height="28" />
+          <span>ComplyProof</span>
+        </a>
+        <nav class="top-nav" aria-label="Primary">
+          <a href="/" aria-current="page">Scanner</a>
+          <a href="/eu-ai-act-scanner.html">EU AI Act (2026)</a>
+          <a href="/dora-ict-register-generator.html">DORA &amp; AI-BOM</a>
+          <a href="#pricing">Pricing</a>
+          <a href="/support.html">Support</a>
+          <a href="/privacy.html">Privacy</a>
+        </nav>
+        <span class="zero-badge">0 bytes sent · verifiable in DevTools Network</span>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <span class="kicker">EU AI Act Post-Omnibus 2026/1744 · DORA · SOC 2 CC8/CC9</span>
+      <h1>Audit your AI stack locally in 90 seconds. Zero uploads, zero signup.</h1>
+      <p class="lead">
+        Drop or paste <code>package.json</code>, <code>requirements.txt</code>, <code>pyproject.toml</code>,
+        <code>mcp.json</code>, or <code>docker-compose.yml</code>. ComplyProof runs deterministically in your browser to
+        build an AI-BOM, classify EU AI Act obligations post-Digital Omnibus (<code>Reg. 2026/1744</code>), compute your
+        exact <strong>Art. 99(6) SME fine cap</strong>, and map DORA ICT third-party vendors.
+      </p>
+
+      <div class="legal-note">
+        <strong>Dec 2026 Enforcement Reality:</strong> Regulation (EU) 2026/1744 (Digital Omnibus on AI) deferred Annex III
+        High-Risk enforcement to <strong>2 Dec 2027</strong>, while <strong>Article 50 transparency</strong> has been in
+        force since <strong>2 Aug 2026</strong> and the legacy generative machine-readable marking grace period expired on
+        <strong>2 Dec 2026</strong>. <em>Engineering readiness &amp; evidence automation toolkit — not legal advice.</em>
+      </div>
+
+      <section id="scanner" class="scanner-panel" aria-label="Local AI Stack Scanner">
+        <div class="preset-bar">
+          <span class="preset-label">1-Click Examples:</span>
+          <button type="button" class="btn btn-secondary btn-sm" data-preset="ai-saas-node">
+            AI SaaS (package.json)
+          </button>
+          <button type="button" class="btn btn-secondary btn-sm" data-preset="python-rag">
+            Python RAG (requirements.txt)
+          </button>
+          <button type="button" class="btn btn-secondary btn-sm" data-preset="agentic-mcp-docker">
+            Agentic (mcp.json + docker-compose.yml)
+          </button>
+        </div>
+
+        <div id="cp-dropzone" class="dropzone">
+          <div>
+            <strong>Local File Reader (0 bytes leave your browser)</strong><br />
+            <span style="font-size:0.84rem;color:var(--ink-muted);">
+              Drop or select <code>package.json</code>, <code>requirements.txt</code>, <code>pyproject.toml</code>,
+              <code>mcp.json</code>, or <code>docker-compose.yml</code>.
+            </span>
+          </div>
+          <label class="btn btn-secondary btn-sm" for="cp-file-picker">
+            Choose local file(s)
+            <input
+              id="cp-file-picker"
+              type="file"
+              multiple
+              accept=".json,.txt,.toml,.yml,.yaml"
+              style="display:none;"
+            />
+          </label>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="cp-project">Project / System Name</label>
+            <input id="cp-project" type="text" value="Acme Support Copilot SaaS" />
+          </div>
+          <div class="field">
+            <label for="cp-filename">Pasted Filename (used for auto-parser selection)</label>
+            <input id="cp-filename" type="text" value="package.json" />
+          </div>
+        </div>
+
+        <div class="field" style="margin-bottom:16px;">
+          <label for="cp-input">Paste stack manifest(s) — multi-file blocks supported with <code>--- filename ---</code></label>
+          <textarea id="cp-input" spellcheck="false"></textarea>
+        </div>
+
+        <h3 style="margin-top:8px;">EU AI Act Decision Tree (Post-Omnibus 2026/1744) &amp; Art. 99(6) SME Calculator</h3>
+        <div class="field-row">
+          <div class="field">
+            <label for="cp-annex-iii">Annex III High-Risk Use Case (Deferred to 2 Dec 2027)</label>
+            <select id="cp-annex-iii">
+              <option value="none">None (Standard SaaS / Productivity / Support)</option>
+              <option value="employment-hr">Employment, HR Screening &amp; Performance Evaluation</option>
+              <option value="credit-scoring">Creditworthiness, Scoring &amp; Risk Pricing</option>
+              <option value="education-grading">Education Admission or Exam Grading</option>
+              <option value="biometrics">Biometric Identification / Categorisation</option>
+              <option value="essential-services">Essential Public or Private Services Access</option>
+              <option value="critical-infra">Critical Infrastructure Safety Component</option>
+              <option value="law-enforcement">Law Enforcement / Migration / Justice</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="cp-prohibited">Art. 5 Prohibited Practice Check (Active Now)</label>
+            <select id="cp-prohibited">
+              <option value="none">None — No prohibited AI practice deployed</option>
+              <option value="subliminal-manipulation">Subliminal or deceptive manipulation</option>
+              <option value="social-scoring">General-purpose social scoring</option>
+              <option value="untargeted-facial-scraping">Untargeted facial image scraping</option>
+              <option value="workplace-emotion-inference">Workplace / education emotion inference</option>
+              <option value="biometric-categorization-sensitive">Sensitive biometric categorisation</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="cp-role">EU AI Act Role</label>
+            <select id="cp-role">
+              <option value="deployer">Deployer (integrates LLM/AI APIs into product or ops)</option>
+              <option value="provider">Provider (trains, fine-tunes, or places AI system on EU market)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="cp-sector">Industry Sector</label>
+            <select id="cp-sector">
+              <option value="general-saas">B2B SaaS / Software</option>
+              <option value="financial-services">Financial Services / FinTech (DORA)</option>
+              <option value="healthcare">Healthcare / MedTech</option>
+              <option value="hr-recruitment">HR / Recruiting</option>
+              <option value="education">Education / EdTech</option>
+              <option value="critical-infrastructure">Critical Infrastructure / Energy</option>
+              <option value="public-sector">Public Sector</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="cp-turnover">Annual Global Turnover (EUR) — for Art. 99(6) Cap</label>
+            <input id="cp-turnover" type="number" min="0" step="100000" value="2000000" />
+          </div>
+          <div class="field">
+            <label for="cp-size">Company Size (Art. 99(6) Protective Cap Rule)</label>
+            <select id="cp-size">
+              <option value="sme">SME / Startup (Art. 99(6): LOWER of fixed cap or % turnover)</option>
+              <option value="enterprise">Large Enterprise (HIGHER of fixed cap or % turnover)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="checks-grid">
+          <label class="check-item">
+            <input id="cp-chatbot" type="checkbox" checked />
+            <span><strong>User-facing AI / Chatbot</strong> (triggers Art. 50(1) interactive disclosure — active)</span>
+          </label>
+          <label class="check-item">
+            <input id="cp-synthetic" type="checkbox" checked />
+            <span><strong>Generates synthetic text/image/audio/video</strong> (Art. 50(2) marking grace expired 2 Dec 2026)</span>
+          </label>
+          <label class="check-item">
+            <input id="cp-financial" type="checkbox" checked />
+            <span><strong>Sells to EU financial entities</strong> (elevates external LLM APIs under DORA Art. 28–30)</span>
+          </label>
+          <div style="display:flex;align-items:center;justify-content:flex-end;">
+            <button type="button" id="cp-scan-btn" class="btn btn-primary" style="width:100%;">
+              Run Local Zero-Upload Audit
+            </button>
+          </div>
+        </div>
+
+        <div id="cp-results" aria-live="polite"></div>
+
+        <div class="license-box" id="pro-unlock">
+          <strong>Already have a Polar.sh Pro or Agency License Key (<code>CMPF-*</code>)?</strong>
+          <p style="margin:6px 0 0;font-size:0.86rem;color:var(--ink-muted);">
+            Unlock the full 8-file Auditor Pack directly in your browser (CycloneDX 1.5 AI-BOM JSON, formula-safe CSV
+            inventories, EU AI Act Annex IV &amp; Art. 50 Dossier, Art. 4 Literacy Log, DORA Register, SOC 2 CC8/CC9
+            Crosswalk, 25 Enterprise RFP Answers, and verifiable <code>MANIFEST.sha256</code>). Validation calls Polar.sh
+            Customer Portal directly — your scanned files never leave your browser.
+          </p>
+          <div class="inline-form">
+            <input id="cp-license-key" type="text" placeholder="CMPF-XXXX-XXXX-XXXX" autocomplete="off" />
+            <input id="cp-client-name" type="text" placeholder="Optional Agency Client Name" autocomplete="off" />
+            <button type="button" id="cp-unlock-btn" class="btn btn-primary">
+              Validate &amp; Download Pro Pack
+            </button>
+          </div>
+          <div id="cp-license-status" class="status-msg" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <h2>Digital Omnibus on AI (Reg. (EU) 2026/1744) — Verified Timeline</h2>
+      <p>
+        Many 2025 compliance checklists still cite outdated August 2026 Annex III dates. Below is the exact post-Omnibus
+        schedule enforced as of December 2026:
+      </p>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Status</th>
+              <th>Milestone &amp; Legal Basis</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>2025-02-02</code></td>
+              <td><span class="pill pill-crimson">Active Now</span></td>
+              <td><strong>Art. 4 AI Literacy &amp; Art. 5 Prohibited Practices</strong> — Mandatory staff AI guidance and ban on prohibited practices.</td>
+            </tr>
+            <tr>
+              <td><code>2025-08-02</code></td>
+              <td><span class="pill pill-crimson">Active Now</span></td>
+              <td><strong>Chapter V GPAI Governance</strong> — General-purpose AI model documentation and upstream value-chain duties.</td>
+            </tr>
+            <tr>
+              <td><code>2026-07-27</code></td>
+              <td><span class="pill pill-slate">In Force</span></td>
+              <td><strong>Digital Omnibus Reg. (EU) 2026/1744</strong> (published OJEU 24 Jul 2026) — Deferred Annex III while preserving Art. 50.</td>
+            </tr>
+            <tr>
+              <td><code>2026-08-02</code></td>
+              <td><span class="pill pill-crimson">Active Now</span></td>
+              <td><strong>Article 50 Transparency Obligations</strong> — Mandatory AI chatbot notices and synthetic content disclosures.</td>
+            </tr>
+            <tr>
+              <td><code>2026-12-02</code></td>
+              <td><span class="pill pill-crimson">Grace Expired</span></td>
+              <td><strong>Legacy Synthetic Marking Grace Ended + 2 Omnibus Prohibitions Active</strong> — Machine-readable marking now required across generative outputs.</td>
+            </tr>
+            <tr>
+              <td><code>2027-12-02</code></td>
+              <td><span class="pill pill-amber">Deferred Omnibus</span></td>
+              <td><strong>Annex III High-Risk AI Systems</strong> — HR, credit scoring, education, biometrics, essential services (Annex IV docs).</td>
+            </tr>
+            <tr>
+              <td><code>2028-08-02</code></td>
+              <td><span class="pill pill-amber">Deferred Omnibus</span></td>
+              <td><strong>Annex I Product-Embedded High-Risk AI</strong> — Safety components in regulated physical products.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="pricing">Free Triage vs. Auditor Evidence Pack + Local CLI</h2>
+      <p>
+        One-time purchase via Polar.sh (Merchant of Record — automatic EU VAT invoice). Zero subscription, zero per-seat
+        cloud lock-in, zero source code uploaded.
+      </p>
+      <div class="grid-3">
+        <div class="pricing-card">
+          <div>
+            <span class="pill pill-green">Free Forever</span>
+            <div class="price-tag">$0</div>
+            <div class="price-sub">Browser triage · 0 login · 0 upload</div>
+            <ul>
+              <li>Local scanner for <code>package.json</code>, <code>requirements.txt</code>, <code>pyproject.toml</code>, <code>mcp.json</code>, <code>docker-compose.yml</code></li>
+              <li>Post-Omnibus 2026/1744 classification tree</li>
+              <li>Exact Art. 99(6) SME vs. Enterprise fine cap calculator</li>
+              <li>Instant Risk Summary JSON (with SHA-256) + Art. 50 Notice Markdown</li>
+            </ul>
+          </div>
+          <a class="btn btn-secondary" href="#scanner">Use Free Scanner Above</a>
+        </div>
+
+        <div class="pricing-card featured">
+          <div>
+            <span class="pill pill-slate">Most Popular · One-Time</span>
+            <div class="price-tag">$59</div>
+            <div class="price-sub">Solo Auditor Pack + Local CLI · 3 seats</div>
+            <ul>
+              <li>Standalone zero-dep <code>complyproof-cli</code> (Node &ge; 20, multi-repo local scan, 14-day offline grace)</li>
+              <li><strong>CycloneDX 1.5 AI-BOM JSON</strong> + formula-safe CSV inventory &amp; Documented-Negative Log</li>
+              <li><strong>EU AI Act Annex IV &amp; Art. 50 Dossier</strong> + Art. 4 AI Literacy Log</li>
+              <li><strong>DORA ICT Third-Party Register</strong> (CSV + Markdown) + <strong>SOC 2 CC6–CC9 Crosswalk</strong></li>
+              <li><strong>25 Enterprise AI Security RFP Answers</strong> + tamper-evident <code>MANIFEST.sha256</code></li>
+              <li>GitHub Actions CI workflow template included</li>
+            </ul>
+          </div>
+          <a
+            class="btn btn-primary"
+            href="https://buy.polar.sh/polar_cl_kaCzarfNUC0jcV74WCv0HUxutN3KXU90pgFLd2Qun1S"
+          >
+            Buy Solo Pack — $59 One-Time
+          </a>
+        </div>
+
+        <div class="pricing-card">
+          <div>
+            <span class="pill pill-amber">Consultants &amp; vCISOs</span>
+            <div class="price-tag">$149</div>
+            <div class="price-sub">Agency Multi-Client Pack + CLI · 15 seats</div>
+            <ul>
+              <li>Everything in ComplyProof Pro Solo + downloadable CLI ZIP</li>
+              <li><strong>15 machine activations</strong> (<code>CMPF-*</code> Polar license)</li>
+              <li><strong>Unlimited client repositories</strong> &amp; white-label Markdown dossiers (<code>--client-name</code>, <code>--org-name</code>)</li>
+              <li>Verifiable per-client <code>MANIFEST.sha256</code> audit sealing</li>
+              <li>Direct engineering email support (<code>support@oriancy.com</code>)</li>
+            </ul>
+          </div>
+          <a
+            class="btn btn-primary"
+            href="https://buy.polar.sh/polar_cl_TzqYeiaGlAspFTSXTxbinYHM0wW3zhs6MELt13eskYc"
+          >
+            Buy Agency Pack — $149 One-Time
+          </a>
+        </div>
+      </div>
+
+      <h2>Deep-Dive Reference Tools</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3 style="margin-top:0;"><a href="/eu-ai-act-scanner.html">EU AI Act Scanner &amp; Art. 50 Compliance Checker (2026)</a></h3>
+          <p style="margin-bottom:0;font-size:0.9rem;color:var(--ink-muted);">
+            Interactive Art. 99(6) SME penalty calculator, Digital Omnibus 2026/1744 legal breakdown, and ready-to-paste
+            Article 50 disclosure notices.
+          </p>
+        </div>
+        <div class="card">
+          <h3 style="margin-top:0;"><a href="/dora-ict-register-generator.html">DORA ICT Third-Party Register &amp; AI-BOM Generator</a></h3>
+          <p style="margin-bottom:0;font-size:0.9rem;color:var(--ink-muted);">
+            Map OpenAI, Anthropic, Gemini, Pinecone, and remote MCP endpoints into DORA Art. 28–30 registers and SOC 2
+            CC8/CC9 controls without a $15k/yr GRC platform.
+          </p>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-row">
+        <div>
+          Sébastien Borne — EI (d/b/a Oriancy) · SIREN 889 882 015 · Saint-Symphorien-d'Ozon, 69360, France ·
+          <a href="mailto:support@oriancy.com">support@oriancy.com</a><br />
+          <span>Engineering readiness &amp; evidence automation toolkit — not legal advice.</span>
+        </div>
+        <div class="footer-links">
+          <a href="/">Scanner</a>
+          <a href="/eu-ai-act-scanner.html">EU AI Act</a>
+          <a href="/dora-ict-register-generator.html">DORA &amp; AI-BOM</a>
+          <a href="/privacy.html">Privacy</a>
+          <a href="/support.html">Support</a>
+          <a href="/llms.txt">llms.txt</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="/complyproof-bundle.js"></script>
+    <script src="/app.js"></script>
+  </body>
+</html>

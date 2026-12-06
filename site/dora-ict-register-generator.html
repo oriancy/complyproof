@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Free DORA ICT Third-Party Register &amp; AI-BOM Generator — ComplyProof</title>
+    <meta
+      name="description"
+      content="Generate a DORA Art. 28–30 ICT Third-Party Register, CycloneDX 1.5 AI-BOM, and SOC 2 CC8/CC9 AI controls crosswalk locally in your browser from package.json, requirements.txt, mcp.json, and docker-compose.yml."
+    />
+    <link rel="canonical" href="https://complyproof.oriancy.com/dora-ict-register-generator.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://complyproof.oriancy.com/dora-ict-register-generator.html" />
+    <meta property="og:title" content="Free DORA ICT Third-Party Register &amp; AI-BOM Generator" />
+    <meta
+      property="og:description"
+      content="Zero-upload local generator for DORA ICT third-party AI vendor registers, CycloneDX 1.5 AI-BOMs, and SOC 2 CC8/CC9 evidence packs."
+    />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="application/ld+json">
+      [
+        {
+          "@context": "https://schema.org",
+          "@type": "WebApplication",
+          "name": "ComplyProof DORA ICT Third-Party Register & AI-BOM Generator",
+          "url": "https://complyproof.oriancy.com/dora-ict-register-generator.html",
+          "applicationCategory": "SecurityApplication",
+          "operatingSystem": "Web",
+          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Why do EU financial customers ask SaaS startups for a DORA ICT Third-Party Register?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Under Regulation (EU) 2022/2554 (DORA, in force since January 2025), EU banks, insurers, and payment institutions must maintain a Register of Information covering critical and important ICT third-party providers—including LLM APIs and remote MCP sub-processors used inside their SaaS vendors."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What formats does ComplyProof export for AI-BOM and DORA registers?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "The free browser scanner exports a SHA-256 Risk Summary JSON and Art. 50 Notice. The Pro Auditor Pack ($59 one-time) and CLI export CycloneDX 1.5 AI-BOM JSON, OWASP formula-injection-protected CSV registers, DORA Markdown matrices, SOC 2 CC6-CC9 crosswalks, and a verifiable MANIFEST.sha256."
+              }
+            }
+          ]
+        }
+      ]
+    </script>
+  </head>
+  <body data-default-preset="agentic-mcp-docker">
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/">
+          <img src="/icon.svg" alt="ComplyProof logo" width="28" height="28" />
+          <span>ComplyProof</span>
+        </a>
+        <nav class="top-nav" aria-label="Primary">
+          <a href="/">Scanner</a>
+          <a href="/eu-ai-act-scanner.html">EU AI Act (2026)</a>
+          <a href="/dora-ict-register-generator.html" aria-current="page">DORA &amp; AI-BOM</a>
+          <a href="/#pricing">Pricing</a>
+          <a href="/support.html">Support</a>
+          <a href="/privacy.html">Privacy</a>
+        </nav>
+        <span class="zero-badge">0 bytes sent · verifiable in DevTools</span>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <span class="kicker">DORA Reg. (EU) 2022/2554 Art. 28–30 · CycloneDX 1.5 · SOC 2 CC8/CC9</span>
+      <h1>Free DORA ICT Third-Party Register &amp; AI-BOM Generator</h1>
+      <p class="lead">
+        EU banks, insurers, and enterprise procurement teams now require an AI Bill of Materials (<strong>AI-BOM</strong>)
+        and a <strong>DORA ICT Third-Party Register</strong> covering every LLM API, vector database, and remote MCP server
+        in your stack. Generate yours locally without uploading manifests to a $15,000/yr GRC SaaS.
+      </p>
+
+      <div class="cta-row">
+        <a class="btn btn-primary" href="/#scanner">Open Full Multi-File Scanner</a>
+        <a
+          class="btn btn-secondary"
+          href="https://buy.polar.sh/polar_cl_kaCzarfNUC0jcV74WCv0HUxutN3KXU90pgFLd2Qun1S"
+        >
+          Solo Auditor Pack + CLI ($59 One-Time)
+        </a>
+        <a
+          class="btn btn-secondary"
+          href="https://buy.polar.sh/polar_cl_TzqYeiaGlAspFTSXTxbinYHM0wW3zhs6MELt13eskYc"
+        >
+          Agency Multi-Client Pack ($149 One-Time)
+        </a>
+      </div>
+
+      <h2>SOC 2 (CC6–CC9) ↔ DORA ↔ EU AI Act Engineering Crosswalk</h2>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>SOC 2 Control</th>
+              <th>Engineering Scope</th>
+              <th>DORA Reference</th>
+              <th>EU AI Act Reference</th>
+              <th>ComplyProof Evidence Artifact</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>CC6.1 / CC6.6</code></td>
+              <td>Access Boundaries, MCP Endpoints &amp; Secret Hygiene</td>
+              <td>Art. 9 (Protection &amp; Prevention)</td>
+              <td>Art. 15 (Cybersecurity)</td>
+              <td>Static alert log + MCP/Docker boundary check</td>
+            </tr>
+            <tr>
+              <td><code>CC7.2 / CC7.3</code></td>
+              <td>AI Trace Monitoring &amp; Incident Reporting</td>
+              <td>Art. 17–19 (4h / 72h Incident SLA)</td>
+              <td>Art. 12 &amp; Art. 73</td>
+              <td>Incident SLA matrix &amp; observability inventory</td>
+            </tr>
+            <tr>
+              <td><code>CC8.1</code></td>
+              <td>Change Management for AI SDKs, Containers &amp; Prompts</td>
+              <td>Art. 8–10 (ICT Asset Control)</td>
+              <td>Art. 11 &amp; Annex IV</td>
+              <td><code>01-ai-bom-cyclonedx.json</code> + <code>MANIFEST.sha256</code></td>
+            </tr>
+            <tr>
+              <td><code>CC9.2</code></td>
+              <td>Third-Party LLM &amp; Vector Vendor Risk Management</td>
+              <td>Art. 28–30 (Register of Information)</td>
+              <td>Art. 25–26 (Value Chain)</td>
+              <td><code>04-dora-ict-third-party-register.csv</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Why CSV Formula-Injection Protection Matters for Compliance Exports</h2>
+      <div class="card">
+        <p style="margin-top:0;font-size:0.92rem;">
+          Auditors open DORA registers and AI inventories directly in Excel and LibreOffice Calc. Untrusted package names,
+          MCP server labels, or repository metadata starting with <code>=</code>, <code>+</code>, <code>-</code>,
+          <code>@</code>, or tab/CR bytes can trigger spreadsheet formula execution. ComplyProof deterministically
+          neutralizes every CSV cell and seals the entire auditor pack with a verifiable <code>MANIFEST.sha256</code>.
+        </p>
+        <p style="margin-bottom:0;font-size:0.86rem;color:var(--ink-muted);">
+          Disclaimer: Engineering readiness &amp; evidence automation toolkit — not legal advice.
+        </p>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-row">
+        <div>
+          Sébastien Borne — EI (d/b/a Oriancy) · SIREN 889 882 015 · Saint-Symphorien-d'Ozon, 69360, France ·
+          <a href="mailto:support@oriancy.com">support@oriancy.com</a>
+        </div>
+        <div class="footer-links">
+          <a href="/">Scanner</a>
+          <a href="/eu-ai-act-scanner.html">EU AI Act</a>
+          <a href="/privacy.html">Privacy</a>
+          <a href="/support.html">Support</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

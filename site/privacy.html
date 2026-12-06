@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Privacy Policy &amp; Zero-Upload Guarantee — ComplyProof</title>
+    <meta
+      name="description"
+      content="ComplyProof processes package.json, requirements.txt, pyproject.toml, mcp.json, and docker-compose.yml 100% locally in your browser or CLI. Zero uploads, zero telemetry, zero tracking cookies."
+    />
+    <link rel="canonical" href="https://complyproof.oriancy.com/privacy.html" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/">
+          <img src="/icon.svg" alt="ComplyProof logo" width="28" height="28" />
+          <span>ComplyProof</span>
+        </a>
+        <nav class="top-nav" aria-label="Primary">
+          <a href="/">Scanner</a>
+          <a href="/eu-ai-act-scanner.html">EU AI Act (2026)</a>
+          <a href="/dora-ict-register-generator.html">DORA &amp; AI-BOM</a>
+          <a href="/support.html">Support</a>
+          <a href="/privacy.html" aria-current="page">Privacy</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <span class="kicker">Zero-Telemetry Architecture</span>
+      <h1>Privacy Policy</h1>
+      <p class="lead">
+        ComplyProof is engineered so your source manifests, AI inventory, MCP configs, and compliance findings never leave
+        your machine.
+      </p>
+
+      <div class="card">
+        <h2 style="margin-top:0;">1. Zero File Upload &amp; Zero Telemetry</h2>
+        <ul>
+          <li>All scanning in the web tool runs inside your browser tab via static JavaScript (<code>complyproof-bundle.js</code>).</li>
+          <li><strong>0 bytes</strong> of your <code>package.json</code>, <code>requirements.txt</code>, <code>pyproject.toml</code>, <code>mcp.json</code>, <code>docker-compose.yml</code>, or generated reports are transmitted to Oriancy or any third party.</li>
+          <li>Our Content-Security-Policy header restricts outbound <code>connect-src</code> exclusively to <code>https://api.polar.sh</code>, which is only invoked when you explicitly validate a paid <code>CMPF-*</code> license key.</li>
+          <li>We do not set advertising cookies, third-party analytics trackers, or email gates.</li>
+        </ul>
+
+        <h2>2. License Validation &amp; Payments (Polar.sh)</h2>
+        <p>
+          Purchases of the Solo ($59) or Agency ($149) packs are processed by <strong>Polar.sh</strong> acting as Merchant
+          of Record (handling payment processing, receipts, and EU VAT). When you validate a <code>CMPF-*</code> license key
+          in the browser or via <code>complyproof-cli</code>, only the license key, organization ID, and optional machine label
+          are sent to <code>https://api.polar.sh/v1/customer-portal/license-keys/validate</code> (or <code>/activate</code>).
+        </p>
+
+        <h2>3. Legal Notice &amp; Non-Legal-Advice Disclaimer</h2>
+        <p>
+          ComplyProof is an <strong>engineering readiness &amp; evidence automation toolkit</strong>. It does not constitute
+          legal advice, legal representation, or formal regulatory certification. Always have formal EU AI Act, DORA, or
+          SOC 2 filings reviewed by qualified legal counsel or accredited auditors.
+        </p>
+
+        <h2>4. Publisher &amp; Contact</h2>
+        <p style="margin-bottom:0;">
+          <strong>Publisher:</strong> Sébastien Borne — EI (d/b/a Oriancy)<br />
+          <strong>SIREN:</strong> 889 882 015<br />
+          <strong>Location:</strong> Saint-Symphorien-d'Ozon, 69360, France<br />
+          <strong>Email:</strong> <a href="mailto:support@oriancy.com">support@oriancy.com</a>
+        </p>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-row">
+        <div>
+          Sébastien Borne — EI (d/b/a Oriancy) · SIREN 889 882 015 · Saint-Symphorien-d'Ozon, 69360, France ·
+          <a href="mailto:support@oriancy.com">support@oriancy.com</a>
+        </div>
+        <div class="footer-links">
+          <a href="/">Scanner</a>
+          <a href="/support.html">Support</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

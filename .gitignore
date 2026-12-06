@@ -1,0 +1,10 @@
+node_modules/
+dist/
+*.zip
+*.png
+.wrangler/
+.DS_Store
+.env
+.env.*
+coverage/
+tmp/
