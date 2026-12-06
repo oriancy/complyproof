@@ -474,6 +474,10 @@ tr:last-child td {
   border-bottom: none;
 }
 
+tr.row-selected td {
+  background: var(--slate-bg);
+}
+
 code {
   font-family: var(--mono);
   font-size: 0.84em;

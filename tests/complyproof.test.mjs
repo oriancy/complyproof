@@ -390,3 +390,56 @@ test("11. complyproof-cli end-to-end free export & manifest verification", () =>
   assert.ok(noticeMd.includes("Article 50"));
   fs.rmSync(tmpDir, { recursive: true, force: true });
 });
+
+test("12. Site SEO pages (AI-BOM & EU AI Act Penalty Calculator), sitemap, llms.txt & JSON-LD integrity", () => {
+  const siteDir = path.resolve("site");
+  const requiredFiles = [
+    "index.html",
+    "ai-bom-generator-2026.html",
+    "eu-ai-act-penalty-calculator-2026.html",
+    "eu-ai-act-scanner.html",
+    "dora-ict-register-generator.html",
+    "support.html",
+    "privacy.html",
+    "sitemap.xml",
+    "llms.txt",
+    "robots.txt",
+  ];
+  for (const f of requiredFiles) {
+    assert.ok(fs.existsSync(path.join(siteDir, f)), `missing site/${f}`);
+  }
+
+  const soloUrl = "https://buy.polar.sh/polar_cl_kaCzarfNUC0jcV74WCv0HUxutN3KXU90pgFLd2Qun1S";
+  const agencyUrl = "https://buy.polar.sh/polar_cl_TzqYeiaGlAspFTSXTxbinYHM0wW3zhs6MELt13eskYc";
+
+  for (const page of ["ai-bom-generator-2026.html", "eu-ai-act-penalty-calculator-2026.html"]) {
+    const html = fs.readFileSync(path.join(siteDir, page), "utf8");
+    assert.ok(html.includes(`https://complyproof.oriancy.com/${page}`), `${page} missing canonical`);
+    assert.ok(html.includes(soloUrl), `${page} missing Polar Solo $59 CTA`);
+    assert.ok(html.includes(agencyUrl), `${page} missing Polar Agency $149 CTA`);
+    assert.ok(html.includes("https://oriancy.com/"), `${page} missing Oriancy link`);
+    assert.ok(html.includes("/complyproof-bundle.js") && html.includes("/app.js"), `${page} missing local scripts`);
+    assert.ok(!/\bonclick\s*=|\bonchange\s*=/i.test(html), `${page} must have 0 inline event handlers (CSP)`);
+    assert.ok(html.toLowerCase().includes("not legal advice"), `${page} missing non-legal-advice disclaimer`);
+
+    const ldMatch = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+    assert.ok(ldMatch, `${page} missing JSON-LD`);
+    const ld = JSON.parse(ldMatch[1]);
+    assert.ok(Array.isArray(ld) && ld.some((n) => n["@type"] === "WebApplication"), `${page} missing WebApplication JSON-LD`);
+    assert.ok(ld.some((n) => n["@type"] === "FAQPage" && Array.isArray(n.mainEntity) && n.mainEntity.length >= 3), `${page} missing FAQPage JSON-LD`);
+  }
+
+  const indexHtml = fs.readFileSync(path.join(siteDir, "index.html"), "utf8");
+  assert.ok(indexHtml.includes("/ai-bom-generator-2026.html"));
+  assert.ok(indexHtml.includes("/eu-ai-act-penalty-calculator-2026.html"));
+  assert.ok(indexHtml.includes("https://oriancy.com/"));
+
+  const sitemap = fs.readFileSync(path.join(siteDir, "sitemap.xml"), "utf8");
+  assert.ok(sitemap.includes("https://complyproof.oriancy.com/ai-bom-generator-2026.html"));
+  assert.ok(sitemap.includes("https://complyproof.oriancy.com/eu-ai-act-penalty-calculator-2026.html"));
+
+  const llms = fs.readFileSync(path.join(siteDir, "llms.txt"), "utf8");
+  assert.ok(llms.includes("https://complyproof.oriancy.com/ai-bom-generator-2026.html"));
+  assert.ok(llms.includes("https://complyproof.oriancy.com/eu-ai-act-penalty-calculator-2026.html"));
+  assert.ok(llms.includes("https://oriancy.com/"));
+});

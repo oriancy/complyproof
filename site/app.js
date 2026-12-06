@@ -367,7 +367,7 @@
     applyPreset(defaultPreset);
   }
 
-  // Standalone Art. 99(6) calculator widget (for SEO pages)
+  // Standalone & Enhanced Art. 99(6) calculator widget (for SEO pages)
   function initStandaloneFineCalc() {
     const calcTier = $("calc-tier");
     const calcTurnover = $("calc-turnover");
@@ -375,12 +375,75 @@
     const calcOut = $("calc-result");
     if (!calcTier || !calcTurnover || !calcSize || !calcOut) return;
 
+    const matrixBody = $("calc-matrix-body");
+    const formulaBox = $("calc-formula-box");
+    const exportStatus = $("calc-export-status");
+
+    const ALL_TIERS = [
+      {
+        value: "Prohibited (Art. 5)",
+        label: "Prohibited AI Practices (Art. 5)",
+        article: "Art. 99(3)",
+        status: "Active Now",
+        pillClass: "pill-crimson",
+        ceiling: "€35M / 7%",
+      },
+      {
+        value: "High-Risk (Annex III)",
+        label: "Annex III High-Risk Systems",
+        article: "Art. 99(4)",
+        status: "Deferred 2 Dec 2027",
+        pillClass: "pill-amber",
+        ceiling: "€15M / 3%",
+      },
+      {
+        value: "Transparency (Art. 50 — Active)",
+        label: "Art. 50 Transparency & Marking",
+        article: "Art. 99(4)(g)",
+        status: "Active Now",
+        pillClass: "pill-crimson",
+        ceiling: "€15M / 3%",
+      },
+      {
+        value: "Minimal Risk",
+        label: "Incorrect / Misleading Info to Authorities",
+        article: "Art. 99(5)",
+        status: "Active Now",
+        pillClass: "pill-slate",
+        ceiling: "€7.5M / 1%",
+      },
+    ];
+
+    let lastCalcSnapshot = null;
+
     function update() {
-      const fine = CP.calculateArticle99Fine(
-        calcTier.value,
-        Number(calcTurnover.value) || 0,
-        calcSize.value === "sme",
-      );
+      const rawTurnover = Number(calcTurnover.value);
+      const turnover = Number.isFinite(rawTurnover) && rawTurnover >= 0 ? rawTurnover : 0;
+      const isSme = calcSize.value === "sme";
+      const selectedTier = calcTier.value;
+      const fine = CP.calculateArticle99Fine(selectedTier, turnover, isSme);
+
+      lastCalcSnapshot = {
+        schema: "complyproof.eu-ai-act-art99-estimate.v1",
+        toolVersion: CP.TOOL_VERSION,
+        generatedAtUtc: new Date().toISOString(),
+        telemetryBytesSent: 0,
+        disclaimer: CP.LEGAL_DISCLAIMER,
+        inputs: {
+          tier: selectedTier,
+          annualGlobalTurnoverEur: turnover,
+          entityClassification: isSme ? "SME / Startup (Art. 99(6))" : "Large Enterprise",
+        },
+        selectedTierResult: fine,
+        allTiersMatrix: ALL_TIERS.map((t) => ({
+          tier: t.label,
+          article: t.article,
+          enforcementStatus: t.status,
+          smeCapEur: CP.calculateArticle99Fine(t.value, turnover, true).applicableCapEur,
+          enterpriseCapEur: CP.calculateArticle99Fine(t.value, turnover, false).applicableCapEur,
+        })),
+      };
+
       calcOut.innerHTML = `
         <div class="grid-3">
           <div class="metric-box">
@@ -396,12 +459,82 @@
           <div class="metric-box">
             <div class="metric-label">Art. 99(6) SME Reduction</div>
             <div class="metric-value">${escapeHtml(CP.formatEur(fine.smeSavingsEur))}</div>
-            <div class="metric-sub">Protected under Art. 99(6)</div>
+            <div class="metric-sub">${isSme ? "Protected under Art. 99(6) MIN rule" : "Switch to SME / Startup to view Art. 99(6) cap"}</div>
           </div>
         </div>
         <p style="font-size:0.86rem;color:var(--ink-muted);margin:10px 0 0;">${escapeHtml(fine.legalBasis)}</p>
       `;
+
+      if (formulaBox) {
+        const op = isSme ? "min" : "max";
+        const pctLabel = `${(fine.percentCap * 100).toFixed(0)}%`;
+        formulaBox.innerHTML = `
+          <div class="metric-label">Deterministic Formula Breakdown (0 Bytes Uploaded)</div>
+          <p style="margin:6px 0 0;font-family:var(--mono);font-size:0.84rem;line-height:1.6;">
+            Statutory Fixed Ceiling = <strong>${escapeHtml(CP.formatEur(fine.fixedCapEur))}</strong><br/>
+            Turnover Percentage (${escapeHtml(pctLabel)} &times; ${escapeHtml(CP.formatEur(turnover))}) = <strong>${escapeHtml(CP.formatEur(fine.turnoverPercentEur))}</strong><br/>
+            Applicable Cap = <strong>${op}(${escapeHtml(CP.formatEur(fine.fixedCapEur))}, ${escapeHtml(CP.formatEur(fine.turnoverPercentEur))}) = ${escapeHtml(CP.formatEur(fine.applicableCapEur))}</strong>
+          </p>
+        `;
+      }
+
+      if (matrixBody) {
+        matrixBody.innerHTML = ALL_TIERS.map((t) => {
+          const smeRes = CP.calculateArticle99Fine(t.value, turnover, true);
+          const entRes = CP.calculateArticle99Fine(t.value, turnover, false);
+          const activeRow = t.value === selectedTier ? ' class="row-selected"' : "";
+          return `<tr${activeRow}>
+            <td><strong>${escapeHtml(t.label)}</strong><br/><code>${escapeHtml(t.article)}</code></td>
+            <td><span class="pill ${t.pillClass}">${escapeHtml(t.status)}</span></td>
+            <td><code>${escapeHtml(t.ceiling)}</code></td>
+            <td><strong>${escapeHtml(CP.formatEur(smeRes.applicableCapEur))}</strong></td>
+            <td>${escapeHtml(CP.formatEur(entRes.applicableCapEur))}</td>
+            <td>${escapeHtml(CP.formatEur(smeRes.smeSavingsEur))}</td>
+          </tr>`;
+        }).join("");
+      }
     }
+
+    document.querySelectorAll("[data-turnover-preset]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const val = btn.getAttribute("data-turnover-preset");
+        const sizePreset = btn.getAttribute("data-size-preset");
+        if (val !== null) calcTurnover.value = val;
+        if (sizePreset) calcSize.value = sizePreset;
+        update();
+      });
+    });
+
+    $("calc-export-json")?.addEventListener("click", () => {
+      if (!lastCalcSnapshot) update();
+      const body = JSON.stringify(lastCalcSnapshot, null, 2);
+      const sha256 = CP.sha256Hex(body);
+      const outJson = JSON.stringify({ ...lastCalcSnapshot, integritySha256: sha256 }, null, 2) + "\n";
+      downloadText("eu-ai-act-art99-fine-cap.json", outJson, "application/json;charset=utf-8");
+      if (exportStatus) exportStatus.textContent = `Downloaded eu-ai-act-art99-fine-cap.json (SHA-256 ${sha256.slice(0, 12)}…, 0 bytes uploaded).`;
+    });
+
+    $("calc-copy-summary")?.addEventListener("click", async () => {
+      if (!lastCalcSnapshot) update();
+      const s = lastCalcSnapshot;
+      const lines = [
+        `# EU AI Act Art. 99 Penalty Cap Summary (${s.inputs.entityClassification})`,
+        `- Annual Global Turnover: ${CP.formatEur(s.inputs.annualGlobalTurnoverEur)}`,
+        `- Selected Tier: ${s.inputs.tier}`,
+        `- Applicable Cap: ${CP.formatEur(s.selectedTierResult.applicableCapEur)} (${s.selectedTierResult.ruleApplied})`,
+        `- Enterprise Benchmark: ${CP.formatEur(s.selectedTierResult.standardEnterpriseCapEur)}`,
+        `- Art. 99(6) SME Reduction: ${CP.formatEur(s.selectedTierResult.smeSavingsEur)}`,
+        `- Legal Basis: ${s.selectedTierResult.legalBasis}`,
+        `- Disclaimer: ${CP.LEGAL_DISCLAIMER}`,
+      ].join("\n");
+      try {
+        await navigator.clipboard.writeText(lines);
+        if (exportStatus) exportStatus.textContent = "Copied Art. 99 penalty cap summary (.md) to clipboard.";
+      } catch {
+        downloadText("eu-ai-act-art99-summary.md", lines + "\n", "text/markdown;charset=utf-8");
+        if (exportStatus) exportStatus.textContent = "Downloaded eu-ai-act-art99-summary.md.";
+      }
+    });
 
     calcTier.addEventListener("change", update);
     calcTurnover.addEventListener("input", update);
@@ -409,8 +542,326 @@
     update();
   }
 
+  // Dedicated AI-BOM Generator page (CycloneDX 1.5 JSON + OWASP formula-safe CSV, 0 bytes uploaded)
+  function initAiBomGeneratorPage() {
+    const inputEl = $("aibom-input");
+    const outEl = $("aibom-results");
+    if (!inputEl || !outEl) return;
+
+    let bomFiles = [];
+    let currentFormat = "cyclonedx";
+    let lastJson = "";
+    let lastCsv = "";
+
+    function collectBomFiles() {
+      const rawText = inputEl.value || "";
+      const filenameInput = ($("aibom-filename")?.value || "package.json").trim();
+
+      if (bomFiles.length > 0 && rawText.trim() === formatMultiFilePreview(bomFiles).trim()) {
+        return bomFiles;
+      }
+      if (!rawText.trim()) return [];
+
+      const multiParts = rawText.split(/^---\s+([^\n]+?)\s+---\s*$/m);
+      if (multiParts.length > 2) {
+        const files = [];
+        for (let i = 1; i < multiParts.length; i += 2) {
+          const name = multiParts[i].trim();
+          const body = (multiParts[i + 1] || "").trim();
+          if (name && body) files.push({ filename: name, content: body });
+        }
+        return files;
+      }
+      return [{ filename: filenameInput || "package.json", content: rawText }];
+    }
+
+    function buildClientCycloneDx(report) {
+      const appName = report.projectName || "Local AI Stack";
+      const serialSeed = CP.sha256Hex(`${appName}:${report.generatedAtUtc}:${report.scan.components.length}`);
+      const uuid = `${serialSeed.slice(0, 8)}-${serialSeed.slice(8, 12)}-4${serialSeed.slice(13, 16)}-a${serialSeed.slice(17, 20)}-${serialSeed.slice(20, 32)}`;
+
+      const bomPayload = {
+        bomFormat: "CycloneDX",
+        specVersion: "1.5",
+        serialNumber: `urn:uuid:${uuid}`,
+        version: 1,
+        metadata: {
+          timestamp: report.generatedAtUtc,
+          tools: [
+            {
+              vendor: "Oriancy",
+              name: "ComplyProof AI-BOM Generator",
+              version: CP.TOOL_VERSION,
+            },
+          ],
+          component: {
+            type: "application",
+            name: appName,
+            properties: [
+              { name: "complyproof:telemetry_bytes_sent", value: "0" },
+              { name: "complyproof:eu_ai_act:omnibus_reg", value: "2026/1744" },
+              { name: "complyproof:eu_ai_act:risk_tier", value: report.classification.riskTier },
+              { name: "complyproof:files_scanned", value: String(report.scan.filesScanned.length) },
+              { name: "complyproof:documented_negatives_count", value: String(report.scan.documentedNegativesCount) },
+            ],
+          },
+        },
+        components: report.scan.components.map((c) => ({
+          type: c.category === "local-inference" || c.category === "llm-provider" ? "machine-learning-model" : "library",
+          "bom-ref": c.id,
+          name: c.rawPackage,
+          version: c.version,
+          supplier: { name: c.vendor },
+          description: `${c.name} — ${c.notes}`,
+          properties: [
+            { name: "complyproof:category", value: c.category },
+            { name: "complyproof:assumed_role", value: c.assumedRole },
+            { name: "complyproof:data_transfer_profile", value: c.dataTransferProfile },
+            { name: "complyproof:dora_criticality", value: c.doraCriticality },
+            { name: "complyproof:source_file", value: c.sourceFile },
+            { name: "complyproof:evidence", value: c.evidence },
+          ],
+        })),
+      };
+
+      const canonical = JSON.stringify(bomPayload, null, 2);
+      const digest = CP.sha256Hex(canonical);
+      return {
+        digest,
+        jsonText: JSON.stringify({ ...bomPayload, properties: [{ name: "complyproof:sha256", value: digest }] }, null, 2) + "\n",
+      };
+    }
+
+    function buildSafeAiBomCsv(report) {
+      const headers = [
+        "Component",
+        "Package",
+        "Version",
+        "Vendor",
+        "Category",
+        "Assumed Role",
+        "Data Transfer Profile",
+        "DORA Criticality",
+        "Source File",
+        "Security Alerts",
+      ];
+      const rows = report.scan.components.map((c) => [
+        c.name,
+        c.rawPackage,
+        c.version,
+        c.vendor,
+        c.category,
+        c.assumedRole,
+        c.dataTransferProfile,
+        c.doraCriticality,
+        c.sourceFile,
+        c.securityFlags.join(" | "),
+      ]);
+      const lines = [headers.map((h) => CP.sanitizeCsvCell(h)).join(",")];
+      for (const r of rows) {
+        lines.push(r.map((cell) => CP.sanitizeCsvCell(cell)).join(","));
+      }
+      return lines.join("\n") + "\n";
+    }
+
+    function updatePreviewCode() {
+      const pre = $("aibom-code-preview");
+      if (!pre) return;
+      pre.textContent = currentFormat === "cyclonedx" ? lastJson : lastCsv;
+      const btnJson = $("aibom-tab-json");
+      const btnCsv = $("aibom-tab-csv");
+      if (btnJson && btnCsv) {
+        btnJson.className = currentFormat === "cyclonedx" ? "btn btn-primary btn-sm" : "btn btn-secondary btn-sm";
+        btnCsv.className = currentFormat === "csv" ? "btn btn-primary btn-sm" : "btn btn-secondary btn-sm";
+      }
+    }
+
+    function runAiBomGeneration() {
+      const files = collectBomFiles();
+      const scan = CP.scanFiles(files);
+      const projectName = ($("aibom-project")?.value || "Local AI Stack").trim();
+      const report = CP.evaluateCompliance(scan, {
+        projectName,
+        sector: "general-saas",
+        userFacingChatbot: true,
+        generatesSyntheticContent: true,
+        annexIIIUseCase: "none",
+        prohibitedPractice: "none",
+        role: "deployer",
+        annualTurnoverEur: 2000000,
+        isSmeOrStartup: true,
+        servesEuFinancialEntities: true,
+      });
+
+      const { digest, jsonText } = buildClientCycloneDx(report);
+      lastJson = jsonText;
+      lastCsv = buildSafeAiBomCsv(report);
+
+      const externalVendors = new Set(
+        scan.components
+          .filter((c) => c.dataTransferProfile !== "Local/Zero-Egress")
+          .map((c) => c.vendor),
+      );
+
+      const rowsHtml =
+        scan.components.length > 0
+          ? scan.components
+              .map(
+                (c) => `<tr>
+                  <td><strong>${escapeHtml(c.name)}</strong><br/><code>${escapeHtml(c.rawPackage)}</code> <span style="color:var(--ink-muted)">${escapeHtml(c.version)}</span></td>
+                  <td>${escapeHtml(c.vendor)}</td>
+                  <td><code>${escapeHtml(c.category)}</code></td>
+                  <td>${escapeHtml(c.dataTransferProfile)}</td>
+                  <td><span class="pill ${c.doraCriticality === "Critical" ? "pill-crimson" : c.doraCriticality === "Important" ? "pill-amber" : "pill-green"}">${escapeHtml(c.doraCriticality)}</span></td>
+                  <td><code>${escapeHtml(c.sourceFile)}</code>${c.securityFlags.length ? `<br/><span style="color:var(--crimson);font-size:0.8rem">${escapeHtml(c.securityFlags.join(" · "))}</span>` : ""}</td>
+                </tr>`,
+              )
+              .join("")
+          : `<tr><td colspan="6">No AI/LLM dependencies detected (${scan.documentedNegativesCount} non-AI packages verified out-of-scope — Documented-Negative ready).</td></tr>`;
+
+      outEl.innerHTML = `
+        <div class="grid-4" style="margin-top:18px;">
+          <div class="metric-box">
+            <div class="metric-label">AI Components</div>
+            <div class="metric-value">${scan.components.length} detected</div>
+            <div class="metric-sub">${scan.filesScanned.length} manifest(s) parsed</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">Documented Negatives</div>
+            <div class="metric-value">${scan.documentedNegativesCount} filtered</div>
+            <div class="metric-sub">Non-AI deps verified out-of-scope</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">External AI Vendors</div>
+            <div class="metric-value">${externalVendors.size} sub-processors</div>
+            <div class="metric-sub">DORA Art. 28–30 mapped</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">CycloneDX SHA-256</div>
+            <div class="metric-value" style="font-family:var(--mono);font-size:1.15rem;">${escapeHtml(digest.slice(0, 12))}…</div>
+            <div class="metric-sub">0 bytes sent · local JS only</div>
+          </div>
+        </div>
+
+        <div class="cta-row" style="margin-top:16px;">
+          <button type="button" class="btn btn-green btn-sm" id="aibom-dl-json">Download CycloneDX 1.5 AI-BOM (.json)</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="aibom-dl-csv">Download Formula-Safe CSV (.csv)</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="aibom-copy-json">Copy CycloneDX JSON</button>
+        </div>
+        <div id="aibom-export-status" class="status-msg" aria-live="polite"></div>
+
+        <h3>AI-BOM Component Inventory (${scan.components.length})</h3>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr><th>Component &amp; Package</th><th>Supplier / Vendor</th><th>Category</th><th>Data Residency</th><th>DORA Tier</th><th>Source &amp; Alerts</th></tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+        </div>
+
+        <div class="preset-bar" style="margin-top:18px;">
+          <span class="preset-label">Live Artifact Preview:</span>
+          <button type="button" class="btn btn-primary btn-sm" id="aibom-tab-json">CycloneDX 1.5 JSON</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="aibom-tab-csv">OWASP Formula-Safe CSV</button>
+        </div>
+        <pre id="aibom-code-preview" class="code-block" style="max-height:360px;overflow:auto;"></pre>
+      `;
+
+      updatePreviewCode();
+
+      $("aibom-tab-json")?.addEventListener("click", () => {
+        currentFormat = "cyclonedx";
+        updatePreviewCode();
+      });
+
+      $("aibom-tab-csv")?.addEventListener("click", () => {
+        currentFormat = "csv";
+        updatePreviewCode();
+      });
+
+      $("aibom-dl-json")?.addEventListener("click", () => {
+        downloadText("complyproof-ai-bom-cyclonedx-1.5.json", lastJson, "application/json;charset=utf-8");
+        if ($("aibom-export-status")) {
+          $("aibom-export-status").textContent = "Downloaded complyproof-ai-bom-cyclonedx-1.5.json (CycloneDX 1.5, 0 bytes uploaded).";
+        }
+      });
+
+      $("aibom-dl-csv")?.addEventListener("click", () => {
+        downloadText("complyproof-ai-bom-inventory.csv", lastCsv, "text/csv;charset=utf-8");
+        if ($("aibom-export-status")) {
+          $("aibom-export-status").textContent = "Downloaded complyproof-ai-bom-inventory.csv (OWASP formula-injection neutralized, 0 bytes uploaded).";
+        }
+      });
+
+      $("aibom-copy-json")?.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(lastJson);
+          if ($("aibom-export-status")) $("aibom-export-status").textContent = "Copied CycloneDX 1.5 AI-BOM JSON to clipboard.";
+        } catch {
+          downloadText("complyproof-ai-bom-cyclonedx-1.5.json", lastJson, "application/json;charset=utf-8");
+          if ($("aibom-export-status")) $("aibom-export-status").textContent = "Downloaded complyproof-ai-bom-cyclonedx-1.5.json.";
+        }
+      });
+    }
+
+    function applyBomPreset(presetId) {
+      const preset = CP.SAMPLE_PRESETS.find((p) => p.id === presetId);
+      if (!preset) return;
+      bomFiles = preset.files;
+      if ($("aibom-filename")) $("aibom-filename").value = preset.files[0].filename;
+      if ($("aibom-project") && preset.defaults?.projectName) $("aibom-project").value = preset.defaults.projectName;
+      inputEl.value = formatMultiFilePreview(preset.files);
+      runAiBomGeneration();
+    }
+
+    document.querySelectorAll("[data-aibom-preset]").forEach((btn) => {
+      btn.addEventListener("click", () => applyBomPreset(btn.getAttribute("data-aibom-preset")));
+    });
+
+    $("aibom-scan-btn")?.addEventListener("click", runAiBomGeneration);
+
+    const fileInput = $("aibom-file-picker");
+    const dropzone = $("aibom-dropzone");
+
+    async function handleBomFiles(fileList) {
+      const loaded = [];
+      for (const f of Array.from(fileList)) {
+        const text = await f.text();
+        loaded.push({ filename: f.name, content: text });
+      }
+      if (loaded.length > 0) {
+        bomFiles = loaded;
+        if ($("aibom-filename")) $("aibom-filename").value = loaded[0].filename;
+        inputEl.value = formatMultiFilePreview(loaded);
+        runAiBomGeneration();
+      }
+    }
+
+    fileInput?.addEventListener("change", (e) => {
+      if (e.target.files) handleBomFiles(e.target.files);
+    });
+
+    if (dropzone) {
+      dropzone.addEventListener("dragover", (e) => {
+        e.preventDefault();
+        dropzone.classList.add("drag-over");
+      });
+      dropzone.addEventListener("dragleave", () => dropzone.classList.remove("drag-over"));
+      dropzone.addEventListener("drop", (e) => {
+        e.preventDefault();
+        dropzone.classList.remove("drag-over");
+        if (e.dataTransfer?.files) handleBomFiles(e.dataTransfer.files);
+      });
+    }
+
+    const defaultPreset = document.body.getAttribute("data-default-preset") || "ai-saas-node";
+    applyBomPreset(defaultPreset);
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
     initScannerPage();
     initStandaloneFineCalc();
+    initAiBomGeneratorPage();
   });
 })();
