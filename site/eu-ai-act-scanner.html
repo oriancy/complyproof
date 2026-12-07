@@ -24,55 +24,86 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="stylesheet" href="/styles.css" />
     <script type="application/ld+json">
-      [
-        {
-          "@context": "https://schema.org",
-          "@type": "WebApplication",
-          "name": "ComplyProof EU AI Act Scanner & Art. 50 Compliance Checker",
-          "url": "https://complyproof.oriancy.com/eu-ai-act-scanner.html",
-          "applicationCategory": "SecurityApplication",
-          "operatingSystem": "Web",
-          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
-        },
-        {
-          "@context": "https://schema.org",
-          "@type": "FAQPage",
-          "mainEntity": [
-            {
-              "@type": "Question",
-              "name": "What changed under Digital Omnibus on AI Regulation (EU) 2026/1744?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Published in the OJEU on 24 July 2026 and in force since 27 July 2026, Digital Omnibus Regulation (EU) 2026/1744 deferred Annex III High-Risk AI enforcement to 2 December 2027 while keeping Article 50 transparency active from 2 August 2026 and ending the legacy generative marking grace period on 2 December 2026."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "How does Article 99(6) protect SMEs and startups from €15M EU AI Act fines?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Under EU AI Act Article 99(6), maximum administrative fines for SMEs and startups are capped at whichever amount is LOWER between the fixed EUR ceiling and the turnover percentage. For a €2M SME under Article 50 (3% or €15M), the statutory cap is €60,000 rather than €15,000,000."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "Does ComplyProof upload my source code or package.json to a server?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "No. ComplyProof parses package.json, requirements.txt, pyproject.toml, mcp.json, and docker-compose.yml 100% locally in your browser with zero network requests during scanning, verifiable in DevTools Network."
-              }
-            }
-          ]
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "ComplyProof EU AI Act Scanner & Art. 50 Compliance Checker",
+    "url": "https://complyproof.oriancy.com/eu-ai-act-scanner.html",
+    "applicationCategory": "SecurityApplication",
+    "operatingSystem": "Web",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "@id": "https://oriancy.com/#organization",
+      "name": "Oriancy",
+      "url": "https://oriancy.com/",
+      "logo": "https://oriancy.com/og.png"
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What changed under Digital Omnibus on AI Regulation (EU) 2026/1744?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Published in the OJEU on 24 July 2026 and in force since 27 July 2026, Digital Omnibus Regulation (EU) 2026/1744 deferred Annex III High-Risk AI enforcement to 2 December 2027 while keeping Article 50 transparency active from 2 August 2026 and ending the legacy generative marking grace period on 2 December 2026."
         }
-      ]
-    </script>
+      },
+      {
+        "@type": "Question",
+        "name": "How does Article 99(6) protect SMEs and startups from €15M EU AI Act fines?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Under EU AI Act Article 99(6), maximum administrative fines for SMEs and startups are capped at whichever amount is LOWER between the fixed EUR ceiling and the turnover percentage. For a €2M SME under Article 50 (3% or €15M), the statutory cap is €60,000 rather than €15,000,000."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does ComplyProof upload my source code or package.json to a server?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. ComplyProof parses package.json, requirements.txt, pyproject.toml, mcp.json, and docker-compose.yml 100% locally in your browser with zero network requests during scanning, verifiable in DevTools Network."
+        }
+      }
+    ]
+  }
+]
+</script>
     <meta property="og:image" content="https://complyproof.oriancy.com/og.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="ComplyProof: Audit your AI stack locally in 90 seconds." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="https://complyproof.oriancy.com/og.png" />
-  </head>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://complyproof.oriancy.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Free EU AI Act Scanner & Art. 50 Compliance Checker (Post-Omnibus 2026/1744)",
+      "item": "https://complyproof.oriancy.com/eu-ai-act-scanner.html"
+    }
+  ]
+}
+  </script>
+</head>
   <body>
     <header class="site-header">
       <div class="wrap header-inner">

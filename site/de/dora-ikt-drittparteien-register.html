@@ -25,77 +25,113 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="stylesheet" href="../styles.css" />
     <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@graph": [
-          {
-            "@type": "WebApplication",
-            "name": "ComplyProof — DORA Art. 28 IKT-Drittparteienregister & CycloneDX 1.5 AI-BOM Generator",
-            "url": "https://complyproof.oriancy.com/de/dora-ikt-drittparteien-register.html",
-            "inLanguage": "de",
-            "applicationCategory": "SecurityApplication",
-            "operatingSystem": "Web, macOS, Linux, Windows",
-            "description": "100 % lokaler Browser-Generator (0 Upload) für DORA Art. 28–30 IKT-Drittparteienregister, CycloneDX-1.5-AI-BOM (JSON) und OWASP-Formel-geschützte CSV-Exporte aus package.json, requirements.txt, mcp.json und docker-compose.yml.",
-            "offers": [
-              { "@type": "Offer", "name": "Kostenloser lokaler Generator (0 Upload)", "price": "0", "priceCurrency": "USD" },
-              { "@type": "Offer", "name": "ComplyProof Pro Auditor Pack + CLI (Einmalzahlung)", "price": "59", "priceCurrency": "USD" },
-              { "@type": "Offer", "name": "ComplyProof Agency Pack 15 Plätze (Einmalzahlung)", "price": "149", "priceCurrency": "USD" }
-            ],
-            "publisher": {
-              "@type": "Organization",
-              "name": "Oriancy",
-              "url": "https://oriancy.com/",
-              "email": "support@oriancy.com"
-            }
-          },
-          {
-            "@type": "FAQPage",
-            "inLanguage": "de",
-            "mainEntity": [
-              {
-                "@type": "Question",
-                "name": "Warum verlangen Banken, Versicherer und FinTechs von SaaS-Anbietern ein DORA-IKT-Drittparteienregister?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Nach der Verordnung (EU) 2022/2554 (DORA, anwendbar seit Januar 2025) müssen Finanzunternehmen ein Informationsregister aller IKT-Drittdienstleister und Unterauftragnehmer führen, die kritische oder wichtige Funktionen unterstützen — einschließlich externer LLM-APIs (OpenAI, Anthropic, Mistral), Vektor-Clouds und Remote-MCP-Endpunkten in genutzter SaaS-Software."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "Wie unterscheidet DORA zwischen lokaler Inferenz (Ollama / vLLM) und externen LLM-APIs?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Selbst betriebene Inferenz-Runtimes wie Ollama oder vLLM im eigenen VPC weisen ein lokales Zero-Egress-Profil auf und vermeiden Konzentrationsrisiken bei Drittanbietern, während externe LLM-APIs Kritikalitätsstufen, Vorfall-SLAs (4 h / 72 h) und dokumentierte Ausstiegsstrategien im Informationsregister erfordern."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "Warum schützt ComplyProof CSV-Exporte vor OWASP-Formel-Injection?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Prüfer und Compliance-Beauftragte öffnen DORA-Register direkt in Excel oder LibreOffice Calc. Paketnamen oder MCP-Bezeichner, die mit =, +, - oder @ beginnen, können ungewollte Formeln ausführen. ComplyProof neutralisiert jede Zelle deterministisch und versiegelt das Paket mit SHA-256."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "Werden unsere Dateien mcp.json oder package.json an einen Server gesendet?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Nein. Parsing, CycloneDX-1.5-AI-BOM-Erstellung und CSV-Export laufen zu 100 % lokal in Ihrem Browser mit 0 Byte ausgehendem Datenverkehr."
-                }
-              }
-            ]
-          }
-        ]
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "ComplyProof — DORA Art. 28 IKT-Drittparteienregister & CycloneDX 1.5 AI-BOM Generator",
+      "url": "https://complyproof.oriancy.com/de/dora-ikt-drittparteien-register.html",
+      "inLanguage": "de",
+      "applicationCategory": "SecurityApplication",
+      "operatingSystem": "Web, macOS, Linux, Windows",
+      "description": "100 % lokaler Browser-Generator (0 Upload) für DORA Art. 28–30 IKT-Drittparteienregister, CycloneDX-1.5-AI-BOM (JSON) und OWASP-Formel-geschützte CSV-Exporte aus package.json, requirements.txt, mcp.json und docker-compose.yml.",
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "Kostenloser lokaler Generator (0 Upload)",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "Offer",
+          "name": "ComplyProof Pro Auditor Pack + CLI (Einmalzahlung)",
+          "price": "59",
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "Offer",
+          "name": "ComplyProof Agency Pack 15 Plätze (Einmalzahlung)",
+          "price": "149",
+          "priceCurrency": "USD"
+        }
+      ],
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://oriancy.com/#organization",
+        "name": "Oriancy",
+        "url": "https://oriancy.com/",
+        "logo": "https://oriancy.com/og.png"
       }
-    </script>
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "de",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Warum verlangen Banken, Versicherer und FinTechs von SaaS-Anbietern ein DORA-IKT-Drittparteienregister?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nach der Verordnung (EU) 2022/2554 (DORA, anwendbar seit Januar 2025) müssen Finanzunternehmen ein Informationsregister aller IKT-Drittdienstleister und Unterauftragnehmer führen, die kritische oder wichtige Funktionen unterstützen — einschließlich externer LLM-APIs (OpenAI, Anthropic, Mistral), Vektor-Clouds und Remote-MCP-Endpunkten in genutzter SaaS-Software."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Wie unterscheidet DORA zwischen lokaler Inferenz (Ollama / vLLM) und externen LLM-APIs?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Selbst betriebene Inferenz-Runtimes wie Ollama oder vLLM im eigenen VPC weisen ein lokales Zero-Egress-Profil auf und vermeiden Konzentrationsrisiken bei Drittanbietern, während externe LLM-APIs Kritikalitätsstufen, Vorfall-SLAs (4 h / 72 h) und dokumentierte Ausstiegsstrategien im Informationsregister erfordern."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Warum schützt ComplyProof CSV-Exporte vor OWASP-Formel-Injection?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Prüfer und Compliance-Beauftragte öffnen DORA-Register direkt in Excel oder LibreOffice Calc. Paketnamen oder MCP-Bezeichner, die mit =, +, - oder @ beginnen, können ungewollte Formeln ausführen. ComplyProof neutralisiert jede Zelle deterministisch und versiegelt das Paket mit SHA-256."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Werden unsere Dateien mcp.json oder package.json an einen Server gesendet?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nein. Parsing, CycloneDX-1.5-AI-BOM-Erstellung und CSV-Export laufen zu 100 % lokal in Ihrem Browser mit 0 Byte ausgehendem Datenverkehr."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
     <meta property="og:image" content="https://complyproof.oriancy.com/og.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="ComplyProof: Audit your AI stack locally in 90 seconds." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="https://complyproof.oriancy.com/og.png" />
-  </head>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://complyproof.oriancy.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "DORA Art. 28 IKT-Drittparteienregister & CycloneDX AI-BOM Generator — 100 % Lokal",
+      "item": "https://complyproof.oriancy.com/de/dora-ikt-drittparteien-register.html"
+    }
+  ]
+}
+  </script>
+</head>
   <body data-default-preset="agentic-mcp-docker">
     <header class="site-header">
       <div class="wrap header-inner">

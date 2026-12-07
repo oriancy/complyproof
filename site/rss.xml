@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>ComplyProof — EU AI Act, CycloneDX AI-BOM &amp; DORA Compliance</title>
+    <link>https://complyproof.oriancy.com/</link>
+    <description>Zero-upload EU AI Act (Reg. (EU) 2026/1744), DORA Art. 28 ICT register, and SOC 2 compliance guides and tools.</description>
+    <language>en-us</language>
+    <lastBuildDate>Mon, 07 Dec 2026 19:00:00 +0000</lastBuildDate>
+    <atom:link href="https://complyproof.oriancy.com/rss.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Free AI Bill of Materials (AI-BOM) Generator — CycloneDX JSON &amp; CSV, 0 Upload — ComplyProof</title>
+      <link>https://complyproof.oriancy.com/ai-bom-generator-2026.html</link>
+      <guid isPermaLink="true">https://complyproof.oriancy.com/ai-bom-generator-2026.html</guid>
+      <pubDate>Mon, 07 Dec 2026 19:00:00 +0000</pubDate>
+      <description>Generate a deterministic CycloneDX 1.5 AI Bill of Materials (AI-BOM) JSON and OWASP formula-safe CSV inventory locally in your browser from package.json, requirements.txt, pyproject.toml, mcp.json, and docker-compose.yml. 0 bytes uploaded.</description>
+    </item>
+    <item>
+      <title>ComplyProof vs Manual DORA/NIS2 Spreadsheets &amp; Vanta/Drata (2026 Comparison)</title>
+      <link>https://complyproof.oriancy.com/complyproof-vs-manual-dora-nis2.html</link>
+      <guid isPermaLink="true">https://complyproof.oriancy.com/complyproof-vs-manual-dora-nis2.html</guid>
+      <pubDate>Mon, 07 Dec 2026 19:00:00 +0000</pubDate>
+      <description>Honest 2026 comparison of ComplyProof vs manual DORA/NIS2 spreadsheets and Vanta/Drata for EU AI Act (Omnibus 2026/1744), CycloneDX AI-BOM &amp; DORA Art. 28 registers.</description>
+    </item>
+    <item>
+      <title>CycloneDX 1.5 AI-BOM Tutorial for Node.js &amp; Python (OpenAI, Anthropic, LangChain) | ComplyProof</title>
+      <link>https://complyproof.oriancy.com/cyclonedx-ai-bom-tutorial-nodejs-python.html</link>
+      <guid isPermaLink="true">https://complyproof.oriancy.com/cyclonedx-ai-bom-tutorial-nodejs-python.html</guid>
+      <pubDate>Mon, 07 Dec 2026 19:00:00 +0000</pubDate>
+      <description>Hands-on tutorial to generate a deterministic CycloneDX 1.5 AI-BOM JSON and OWASP formula-safe CSV for OpenAI, Anthropic, LangChain, and MCP stacks in Node.js and Python. Includes embedded 0-upload AI-BOM generator.</description>
+    </item>
+    <item>
+      <title>DORA Art. 28 IKT-Drittparteienregister &amp; CycloneDX AI-BOM Generator — 100 % Lokal | ComplyProof</title>
+      <link>https://complyproof.oriancy.com/de/dora-ikt-drittparteien-register.html</link>
+      <guid isPermaLink="true">https://complyproof.oriancy.com/de/dora-ikt-drittparteien-register.html</guid>
+      <pubDate>Mon, 07 Dec 2026 19:00:00 +0000</pubDate>
+      <description>Erstellen Sie Ihr DORA Art. 28–30 IKT-Drittparteienregister (Informationsregister) und eine CycloneDX-1.5-AI-BOM aus package.json, requirements.txt und mcp.json — 100 % lokal, 0 Upload, OWASP-sicheres CSV.</description>
+    </item>
+    <item>
+      <title>Kostenloser EU AI Act Scanner 2026 (0 Upload) — Art. 50 &amp; KMU-Bußgeldrechner Art. 99(6) | ComplyProof</title>
+      <link>https://complyproof.oriancy.com/de/eu-ai-act-checkliste-kmu-2026.html</link>
+      <guid isPermaLink="true">https://complyproof.oriancy.com/de/eu-ai-act-checkliste-kmu-2026.html</guid>
+      <pubDate>Mon, 07 Dec 2026 19:00:00 +0000</pubDate>
+      <description>Prüfen Sie Ihren KI-Stack 100 % lokal im Browser (0 Upload) auf EU-KI-Verordnung post-Omnibus 2026/1744: aktive Art.-50-Transparenzpflichten, Anhang-III-Frist (2. Dez. 2027) &amp; KMU-Bußgeldobergrenze Art. 99(6).</description>
+    </item>
+    <item>
+      <title>DORA Article 28 ICT Third-Party Register from package.json &amp; mcp.json — Live 0-Upload Scanner | ComplyProof</title>
+      <link>https://complyproof.oriancy.com/dora-article-28-ict-third-party-register.html</link>
+      <guid isPermaLink="true">https://complyproof.oriancy.com/dora-article-28-ict-third-party-register.html</guid>
+      <pubDate>Mon, 07 Dec 2026 19:00:00 +0000</pubDate>
+      <description>Automate your DORA Article 28–30 Register of Information directly from package.json, requirements.txt, mcp.json, and docker-compose.yml. Maps external LLM APIs, vector clouds, criticality tiers, and exit plans with 0 bytes uploaded.</description>
+    </item>
+    <item>
+      <title>Free DORA ICT Third-Party Register &amp; AI-BOM Generator — ComplyProof</title>
+      <link>https://complyproof.oriancy.com/dora-ict-register-generator.html</link>
+      <guid isPermaLink="true">https://complyproof.oriancy.com/dora-ict-register-generator.html</guid>
+      <pubDate>Mon, 07 Dec 2026 19:00:00 +0000</pubDate>
+      <description>Generate a DORA Art. 28–30 ICT Third-Party Register, CycloneDX 1.5 AI-BOM, and SOC 2 CC8/CC9 AI controls crosswalk locally in your browser from package.json, requirements.txt, mcp.json, and docker-compose.yml.</description>
+    </item>
+    <item>
+      <title>EU AI Act Annex IV Technical Documentation &amp; AI-BOM Engineering Guide | ComplyProof</title>
+      <link>https://complyproof.oriancy.com/eu-ai-act-annex-iv-technical-documentation.html</link>
+      <guid isPermaLink="true">https://complyproof.oriancy.com/eu-ai-act-annex-iv-technical-documentation.html</guid>
+      <pubDate>Mon, 07 Dec 2026 19:00:00 +0000</pubDate>
+      <description>Build verifiable EU AI Act Annex IV technical documentation directly from package.json, requirements.txt, pyproject.toml, and mcp.json with CycloneDX 1.5 AI-BOM and SHA-256 sealing. Free 0-upload browser scanner.</description>
+    </item>
+    <item>
+      <title>EU AI Act Article 50 SaaS Checklist (Post-Omnibus 2026/1744) — Live 0-Upload Scanner | ComplyProof</title>
+      <link>https://complyproof.oriancy.com/eu-ai-act-article-50-saas-checklist.html</link>
+      <guid isPermaLink="true">https://complyproof.oriancy.com/eu-ai-act-article-50-saas-checklist.html</guid>
+      <pubDate>Mon, 07 Dec 2026 19:00:00 +0000</pubDate>
+      <description>Engineering checklist for EU AI Act Article 50 transparency obligations active now (post-Digital Omnibus 2026/1744 &amp; 2 Dec 2026 synthetic marking grace expiry). Includes before/after SaaS code fixes and free 0-upload browser scanner.</description>
+    </item>
+    <item>
+      <title>2026 EU AI Act Penalty Calculator (Art. 99 &amp; SME Cap Art. 99(6)) — ComplyProof</title>
+      <link>https://complyproof.oriancy.com/eu-ai-act-penalty-calculator-2026.html</link>
+      <guid isPermaLink="true">https://complyproof.oriancy.com/eu-ai-act-penalty-calculator-2026.html</guid>
+      <pubDate>Mon, 07 Dec 2026 19:00:00 +0000</pubDate>
+      <description>Free 0-upload 2026 EU AI Act penalty calculator. Compute exact statutory fine caps under Article 99(3)–(5) (€35M/7%, €15M/3%, €7.5M/1%) and Article 99(6) SME/startup protective lower-cap rule.</description>
+    </item>
+    <item>
+      <title>Free EU AI Act Scanner &amp; Art. 50 Compliance Checker (Post-Omnibus 2026/1744) — ComplyProof</title>
+      <link>https://complyproof.oriancy.com/eu-ai-act-scanner.html</link>
+      <guid isPermaLink="true">https://complyproof.oriancy.com/eu-ai-act-scanner.html</guid>
+      <pubDate>Mon, 07 Dec 2026 19:00:00 +0000</pubDate>
+      <description>Free 0-upload EU AI Act scanner updated for Digital Omnibus Regulation (EU) 2026/1744. Check Art. 50 transparency obligations (active now), Annex III deferral (2 Dec 2027), and compute exact Art. 99(6) SME fine caps.</description>
+    </item>
+    <item>
+      <title>Audit EU AI Act 2026 Gratuit (0 Upload) — Article 50 &amp; Plafond PME Art. 99(6) | ComplyProof</title>
+      <link>https://complyproof.oriancy.com/fr/audit-eu-ai-act-pme-2026.html</link>
+      <guid isPermaLink="true">https://complyproof.oriancy.com/fr/audit-eu-ai-act-pme-2026.html</guid>
+      <pubDate>Mon, 07 Dec 2026 19:00:00 +0000</pubDate>
+      <description>Auditez votre stack IA localement (0 octet envoyé) face à l&apos;EU AI Act post-Omnibus 2026/1744 : obligations Article 50 déjà en vigueur, report Annexe III (2 déc. 2027) et calcul exact du plafond PME Art. 99(6).</description>
+    </item>
+    <item>
+      <title>Générateur de Registre DORA Art. 28 &amp; AI-BOM CycloneDX — 100 % Local | ComplyProof</title>
+      <link>https://complyproof.oriancy.com/fr/registre-dora-prestataires-tic.html</link>
+      <guid isPermaLink="true">https://complyproof.oriancy.com/fr/registre-dora-prestataires-tic.html</guid>
+      <pubDate>Mon, 07 Dec 2026 19:00:00 +0000</pubDate>
+      <description>Générez votre registre d&apos;information DORA Art. 28–30 des prestataires tiers TIC et votre AI-BOM CycloneDX 1.5 depuis package.json, requirements.txt et mcp.json — 100 % local, 0 upload, CSV protégé OWASP.</description>
+    </item>
+    <item>
+      <title>ComplyProof — Free 0-Upload EU AI Act (Omnibus 2026/1744), DORA &amp; SOC 2 Scanner</title>
+      <link>https://complyproof.oriancy.com/</link>
+      <guid isPermaLink="true">https://complyproof.oriancy.com/</guid>
+      <pubDate>Mon, 07 Dec 2026 19:00:00 +0000</pubDate>
+      <description>100% local, 0-upload EU AI Act (Omnibus 2026/1744), CycloneDX 1.5 AI-BOM &amp; DORA Art. 28 ICT register scanner. 84 AI detectors, SHA-256 packs from $59.</description>
+    </item>
+    <item>
+      <title>ComplyProof EU AI Act, DORA Controls &amp; 84 AI SDK Detectors Catalog | ComplyProof</title>
+      <link>https://complyproof.oriancy.com/rules.html</link>
+      <guid isPermaLink="true">https://complyproof.oriancy.com/rules.html</guid>
+      <pubDate>Mon, 07 Dec 2026 19:00:00 +0000</pubDate>
+      <description>Complete searchable reference of ComplyProof&apos;s EU AI Act (Reg. (EU) 2026/1744) milestones, DORA Art. 28–30 &amp; SOC 2 controls, and 84 deterministic local AI SDK/Docker detectors.</description>
+    </item>
+    <item>
+      <title>Support, CLI Quickstart &amp; Licensing — ComplyProof</title>
+      <link>https://complyproof.oriancy.com/support.html</link>
+      <guid isPermaLink="true">https://complyproof.oriancy.com/support.html</guid>
+      <pubDate>Mon, 07 Dec 2026 19:00:00 +0000</pubDate>
+      <description>Activate your ComplyProof Polar.sh CMPF-* license, run complyproof-cli locally or in CI, verify SHA-256 auditor manifests, and contact Oriancy engineering support.</description>
+    </item>
+  </channel>
+</rss>

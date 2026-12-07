@@ -20,75 +20,97 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="stylesheet" href="/styles.css" />
     <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@graph": [
-          {
-            "@type": "TechArticle",
-            "headline": "EU AI Act Annex IV Technical Documentation and AI-BOM Engineering Guide",
-            "description": "Step-by-step engineering guide to generating EU AI Act Annex IV technical documentation, CycloneDX 1.5 AI-BOMs, Documented-Negative dependency logs, and tamper-evident MANIFEST.sha256 seals.",
-            "url": "https://complyproof.oriancy.com/eu-ai-act-annex-iv-technical-documentation.html",
-            "datePublished": "2026-12-06",
-            "dateModified": "2026-12-06",
-            "proficiencyLevel": "Intermediate",
-            "author": {
-              "@type": "Organization",
-              "name": "Oriancy",
-              "url": "https://oriancy.com/"
-            },
-            "publisher": {
-              "@type": "Organization",
-              "name": "Oriancy",
-              "url": "https://oriancy.com/"
-            }
-          },
-          {
-            "@type": "FAQPage",
-            "mainEntity": [
-              {
-                "@type": "Question",
-                "name": "What must be included in EU AI Act Annex IV technical documentation?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Annex IV requires a general system description, intended purpose, software and AI dependency inventory (AI-BOM with exact versions), architecture and data-flow boundaries, risk management and cybersecurity controls (Art. 9 & Art. 15), validation metrics, and post-market monitoring procedures."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "Why build Annex IV technical documentation now if Digital Omnibus 2026/1744 deferred Annex III to Dec 2027?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Enterprise procurement teams, EU banks, and ISO 42001 / SOC 2 auditors already require an AI-BOM, model governance sheet, and Annex IV readiness dossier during vendor onboarding—often 12 months before statutory enforcement."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "How does ComplyProof prevent false positives in Annex IV component inventories?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "ComplyProof deterministically matches 55+ verified AI/LLM SDKs, vector stores, agent frameworks, and MCP endpoints while explicitly counting non-AI packages (like FastAPI, Express, or React) in a Documented-Negative log."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "Does ComplyProof send my Python or Node.js manifests to a remote server?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "No. Both the browser scanner and standalone complyproof-cli run 100% locally with zero telemetry and 0 bytes uploaded."
-                }
-              }
-            ]
-          }
-        ]
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "EU AI Act Annex IV Technical Documentation and AI-BOM Engineering Guide",
+      "description": "Step-by-step engineering guide to generating EU AI Act Annex IV technical documentation, CycloneDX 1.5 AI-BOMs, Documented-Negative dependency logs, and tamper-evident MANIFEST.sha256 seals.",
+      "url": "https://complyproof.oriancy.com/eu-ai-act-annex-iv-technical-documentation.html",
+      "datePublished": "2026-12-06",
+      "dateModified": "2026-12-07",
+      "proficiencyLevel": "Intermediate",
+      "author": {
+        "@type": "Organization",
+        "name": "Oriancy",
+        "url": "https://oriancy.com/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://oriancy.com/#organization",
+        "name": "Oriancy",
+        "url": "https://oriancy.com/",
+        "logo": "https://oriancy.com/og.png"
       }
-    </script>
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What must be included in EU AI Act Annex IV technical documentation?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Annex IV requires a general system description, intended purpose, software and AI dependency inventory (AI-BOM with exact versions), architecture and data-flow boundaries, risk management and cybersecurity controls (Art. 9 & Art. 15), validation metrics, and post-market monitoring procedures."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why build Annex IV technical documentation now if Digital Omnibus 2026/1744 deferred Annex III to Dec 2027?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Enterprise procurement teams, EU banks, and ISO 42001 / SOC 2 auditors already require an AI-BOM, model governance sheet, and Annex IV readiness dossier during vendor onboarding—often 12 months before statutory enforcement."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does ComplyProof prevent false positives in Annex IV component inventories?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ComplyProof deterministically matches 55+ verified AI/LLM SDKs, vector stores, agent frameworks, and MCP endpoints while explicitly counting non-AI packages (like FastAPI, Express, or React) in a Documented-Negative log."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does ComplyProof send my Python or Node.js manifests to a remote server?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Both the browser scanner and standalone complyproof-cli run 100% locally with zero telemetry and 0 bytes uploaded."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
     <meta property="og:image" content="https://complyproof.oriancy.com/og.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="ComplyProof: Audit your AI stack locally in 90 seconds." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="https://complyproof.oriancy.com/og.png" />
-  </head>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://complyproof.oriancy.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "EU AI Act Annex IV Technical Documentation & AI-BOM Engineering Guide",
+      "item": "https://complyproof.oriancy.com/eu-ai-act-annex-iv-technical-documentation.html"
+    }
+  ]
+}
+  </script>
+</head>
   <body data-default-preset="python-rag">
     <header class="site-header">
       <div class="wrap header-inner">

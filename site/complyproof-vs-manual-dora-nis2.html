@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ComplyProof vs Manual DORA/NIS2 Spreadsheets &amp; Vanta/Drata (2026 Comparison)</title>
+    <meta name="description" content="Honest 2026 comparison of ComplyProof vs manual DORA/NIS2 spreadsheets and Vanta/Drata for EU AI Act (Omnibus 2026/1744), CycloneDX AI-BOM &amp; DORA Art. 28 registers." />
+    <link rel="canonical" href="https://complyproof.oriancy.com/complyproof-vs-manual-dora-nis2.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="ComplyProof" />
+    <meta property="og:url" content="https://complyproof.oriancy.com/complyproof-vs-manual-dora-nis2.html" />
+    <meta property="og:title" content="ComplyProof vs Manual DORA/NIS2 Spreadsheets &amp; Vanta/Drata (2026 Comparison)" />
+    <meta property="og:description" content="Honest 2026 comparison of ComplyProof vs manual DORA/NIS2 spreadsheets and Vanta/Drata for EU AI Act (Omnibus 2026/1744), CycloneDX AI-BOM &amp; DORA Art. 28 registers." />
+    <meta property="og:image" content="https://complyproof.oriancy.com/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="ComplyProof vs Manual DORA/NIS2 Spreadsheets &amp; Vanta/Drata (2026 Comparison)" />
+    <meta name="twitter:description" content="Honest 2026 comparison of ComplyProof vs manual DORA/NIS2 spreadsheets and Vanta/Drata for EU AI Act (Omnibus 2026/1744), CycloneDX AI-BOM &amp; DORA Art. 28 registers." />
+    <meta name="twitter:image" content="https://complyproof.oriancy.com/og.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="stylesheet" href="/styles.css" />
+    <style>
+      .hub-toolbar { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:18px 0; padding:14px; border:1px solid var(--border,#e5e7eb); border-radius:10px; background:var(--surface,#fff); }
+      .hub-toolbar input, .hub-toolbar select { padding:8px 12px; border:1px solid var(--border,#d1d5db); border-radius:8px; font:inherit; background:var(--bg,#f9fafb); color:var(--ink,#111827); }
+      .hub-toolbar input { flex:1 1 240px; }
+      .rule-grid { display:grid; gap:14px; margin:18px 0 32px; }
+      .rule-card { border:1px solid var(--border,#e5e7eb); border-radius:10px; padding:16px 18px; background:var(--surface,#fff); scroll-margin-top:84px; }
+      .rule-card-head { display:flex; flex-wrap:wrap; gap:8px 10px; align-items:center; margin-bottom:8px; }
+      .rule-id { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-weight:700; font-size:0.9rem; padding:2px 8px; border-radius:6px; background:#141413; color:#f7f5f0; }
+      .rule-pill { font-size:0.75rem; font-weight:600; padding:2px 8px; border-radius:999px; border:1px solid var(--border,#d1d5db); text-transform:uppercase; }
+      .rule-pill-err { background:#fef2f2; color:#991b1b; border-color:#fecaca; }
+      .rule-pill-warn { background:#fffbeb; color:#92400e; border-color:#fde68a; }
+      .rule-pill-info { background:#f0f9ff; color:#075985; border-color:#bae6fd; }
+      .rule-tags { display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; }
+      .rule-tag { font-size:0.78rem; padding:2px 8px; border-radius:6px; background:var(--bg,#f3f4f6); border:1px solid var(--border,#e5e7eb); color:var(--ink-muted,#374151); }
+      .rule-copy-btn { margin-left:auto; font-size:0.78rem; padding:4px 9px; border-radius:6px; border:1px solid var(--border,#d1d5db); background:var(--bg,#f9fafb); color:var(--ink,#111827); cursor:pointer; }
+      .answer-capsule { border-left:4px solid #141413; padding:12px 16px; background:var(--surface,#fff); border-radius:0 8px 8px 0; margin:14px 0 20px; font-size:0.98rem; line-height:1.55; }
+      .vs-table-wrap { overflow-x:auto; margin:18px 0 26px; }
+      .vs-table { width:100%; border-collapse:collapse; background:var(--surface,#fff); border:1px solid var(--border,#e5e7eb); font-size:0.92rem; }
+      .vs-table th, .vs-table td { text-align:left; padding:11px 13px; border-bottom:1px solid var(--border,#e5e7eb); vertical-align:top; }
+      .vs-table th { background:var(--bg,#f3f4f6); font-weight:700; }
+      .pro-strip { border:1px solid var(--border,#d1d5db); border-radius:12px; padding:18px 20px; background:var(--surface,#fff); margin:24px 0; display:flex; flex-wrap:wrap; gap:14px; align-items:center; justify-content:space-between; }
+    </style>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "ComplyProof vs Manual DORA/NIS2 Spreadsheets & Vanta/Drata (2026)",
+      "description": "Honest cost and architecture comparison for EU AI Act, DORA Art. 28 ICT Third-Party Registers, and AI-BOM generation.",
+      "url": "https://complyproof.oriancy.com/complyproof-vs-manual-dora-nis2.html",
+      "datePublished": "2026-12-07",
+      "dateModified": "2026-12-07",
+      "author": {
+        "@type": "Organization",
+        "@id": "https://oriancy.com/#organization",
+        "name": "Oriancy",
+        "url": "https://oriancy.com/",
+        "logo": "https://oriancy.com/og.png"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://oriancy.com/#organization",
+        "name": "Oriancy",
+        "url": "https://oriancy.com/",
+        "logo": "https://oriancy.com/og.png"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://complyproof.oriancy.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "ComplyProof vs Manual DORA & Vanta",
+          "item": "https://complyproof.oriancy.com/complyproof-vs-manual-dora-nis2.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does ComplyProof replace our DORA / NIS2 legal counsel?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. ComplyProof automates the technical inventory and evidence layer (AI SDKs, vendor transfers, CycloneDX 1.5 AI-BOM, DORA Art. 28 CSV, and SHA-256 manifest) so your counsel or auditor starts from verified repository facts."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are French and German DORA ICT Register templates available?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. ComplyProof includes localized guides for French (registre-dora-prestataires-tic.html) and German (dora-ikt-drittparteien-register.html) DORA ICT third-party registers."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/">
+          <img src="/favicon.svg" alt="ComplyProof logo" width="28" height="28" />
+          <span>ComplyProof</span>
+        </a>
+        <nav class="top-nav" aria-label="Primary">
+          <a href="/">Scanner</a>
+          <a href="/rules.html">Controls &amp; Detectors</a>
+          <a href="/complyproof-vs-manual-dora-nis2.html" aria-current="page">vs Manual DORA / Vanta</a>
+          <a href="/ai-bom-generator-2026.html">AI-BOM</a>
+          <a href="/eu-ai-act-penalty-calculator-2026.html">Penalty Calc</a>
+          <a href="/dora-ict-register-generator.html">DORA</a>
+          <a href="/#pricing">Pricing</a>
+          <a href="https://github.com/sebastienborne42/complyproof" target="_blank" rel="noopener">GitHub (MIT)</a>
+        </nav>
+        <a class="header-pro-cta" href="https://buy.polar.sh/polar_cl_kaCzarfNUC0jcV74WCv0HUxutN3KXU90pgFLd2Qun1S" rel="noopener">Pro $59</a>
+      </div>
+    </header>
+
+    <main class="wrap" style="padding-top:28px;padding-bottom:44px;">
+      <nav aria-label="Breadcrumb" style="font-size:0.85rem;color:var(--ink-muted,#4b5563);margin-bottom:12px;">
+        <a href="/">Home</a> &rsaquo; <span>ComplyProof vs Manual DORA/NIS2 Spreadsheets &amp; Enterprise GRC SaaS</span>
+      </nav>
+      <p class="kicker">Factual Compliance Comparison · 2026 · Updated December 2026</p>
+      <h1>ComplyProof vs Manual DORA/NIS2 Spreadsheets &amp; Enterprise GRC SaaS</h1>
+      <p class="lead">Why scanning actual repository manifests locally beats manual spreadsheets — and exactly when enterprise GRC SaaS like Vanta or Drata is still the better choice.</p>
+      <div class="cta-row" style="display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 22px;">
+        <a class="btn btn-primary" href="/#scanner">Test Locally in Browser (0 Upload)</a>
+        <a class="btn btn-secondary" href="https://buy.polar.sh/polar_cl_kaCzarfNUC0jcV74WCv0HUxutN3KXU90pgFLd2Qun1S" rel="noopener">Unlock Pro Solo ($59 One-Time)</a>
+        <a class="btn btn-secondary" href="https://buy.polar.sh/polar_cl_TzqYeiaGlAspFTSXTxbinYHM0wW3zhs6MELt13eskYc" rel="noopener">Team Pack ($149)</a>
+      </div>
+
+      <h2>Executive Verdict: ComplyProof vs Manual DORA/NIS2 Spreadsheets vs Vanta/Drata (2026)</h2>
+      <div class="answer-capsule">
+        <strong>ComplyProof</strong> replaces brittle manual Excel registers and $10k–$30k/year GRC subscriptions for SMEs and engineering agencies: it scans <code>package.json</code>, <code>requirements.txt</code>, <code>pyproject.toml</code>, <code>mcp.json</code>, and <code>docker-compose.yml</code> locally in 90 seconds (0 upload) to output CycloneDX 1.5 AI-BOMs, OWASP-safe DORA Art. 28 registers, and FIPS 180-4 <code>MANIFEST.sha256</code> packs for a one-time $59/$149 license.
+      </div>
+      <h2>Side-by-Side Technical &amp; Cost Comparison</h2>
+      <div class="vs-table-wrap">
+        <table class="vs-table">
+          <thead>
+            <tr>
+              <th>Dimension</th>
+              <th>ComplyProof (Oriancy)</th>
+              <th>Manual DORA / NIS2 Spreadsheets</th>
+              <th>Enterprise GRC SaaS (Vanta / Drata)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Cost (Year 1)</strong></td><td><strong>$0 MIT Core</strong> · $59 Pro Solo / $149 Agency one-time (0 subscription)</td><td>$0 license + 15–40 hrs engineering/legal ops per audit cycle</td><td>Typically $10,000–$30,000+/yr multi-year SaaS contract</td></tr>
+            <tr><td><strong>Time to first DORA / AI-BOM pack</strong></td><td><strong>~90 seconds</strong> from actual repo manifests</td><td>Days to weeks of manual interviews &amp; stale spreadsheets</td><td>2–6 weeks onboarding + cloud OAuth connectors</td></tr>
+            <tr><td><strong>Data privacy / egress</strong></td><td><strong>0 bytes uploaded</strong> (100% client-side / local CLI)</td><td>Manual files emailed across teams &amp; consultants</td><td>Cloud SaaS ingesting GitHub/AWS/IdP metadata via OAuth</td></tr>
+            <tr><td><strong>EU AI Act Omnibus (<code>Reg. (EU) 2026/1744</code>)</strong></td><td>Built-in classifier + exact Art. 99(6) SME vs Enterprise fine calculator</td><td>Manual legal lookup (prone to outdated 2024 dates)</td><td>High-level policy templates; rarely parses <code>mcp.json</code>/AI SDKs</td></tr>
+            <tr><td><strong>Evidence integrity &amp; CSV safety</strong></td><td>FIPS 180-4 <code>MANIFEST.sha256</code> + OWASP CSV formula neutralization</td><td>No cryptographic seal; vulnerable to silent edits</td><td>Platform audit logs tied to active SaaS subscription</td></tr>
+            <tr><td><strong>Continuous HR/MDM/SOC 2 automation</strong></td><td>No — code/manifest evidence generator only</td><td>No</td><td><strong>Yes — full continuous compliance monitoring &amp; auditor portal</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h2>When Manual Counsel or Enterprise GRC SaaS Makes More Sense (Honest Trade-Offs)</h2>
+      <ul>
+        <li><strong>Choose Vanta / Drata</strong> when you are a 50–500+ person company needing continuous automated background checks, MDM laptop compliance, HR onboarding tracking, and a shared external SOC 2 auditor portal — and you have $15k+/year budgeted.</li>
+        <li><strong>Engage specialized EU legal counsel</strong> when you deploy high-risk Annex III AI systems (credit scoring, biometrics, medical/HR decisions) requiring formal conformity assessment and binding legal interpretation. ComplyProof is an engineering evidence toolkit, not legal advice.</li>
+        <li><strong>Choose ComplyProof</strong> when you are a SaaS team, fintech ICT supplier, or agency that needs accurate, reproducible CycloneDX 1.5 AI-BOMs, EU AI Act Art. 50 notices, and DORA Art. 28 registers directly from code — without uploading proprietary repos to a cloud GRC vendor.</li>
+      </ul>
+      <h2>Frequently Asked Questions</h2>
+      <div class="card" style="margin-bottom:12px;">
+        <h3 style="margin-top:0;">Does ComplyProof replace our DORA / NIS2 legal counsel?</h3>
+        <p style="margin-bottom:0;">No. ComplyProof automates the technical inventory and evidence layer (exact AI SDKs, external vendor data transfers, CycloneDX 1.5 AI-BOM, OWASP-safe DORA Art. 28 CSV, and SHA-256 verification) so your counsel or auditor starts from verified repository facts instead of empty spreadsheets.</p>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0;">Are French and German DORA ICT Register templates available?</h3>
+        <p style="margin-bottom:0;">Yes — see our localized guides for <a href="/fr/registre-dora-prestataires-tic.html">Registre DORA Prestataires TIC (FR)</a> and <a href="/de/dora-ikt-drittparteien-register.html">DORA IKT-Drittparteien-Register (DE)</a>.</p>
+      </div>
+      <div class="pro-strip">
+        <div>
+          <strong>Need SARIF 2.1.0, CI gates, and tamper-evident SHA-256 auditor packs?</strong>
+          <p style="margin:4px 0 0;color:var(--ink-muted,#4b5563);font-size:0.9rem;">One-time Polar.sh license · 0 subscriptions · Instant VAT invoice · 14-day money-back guarantee · Or bundle all 4 Quartet tools for $139 Solo / $249 Team.</p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <a class="btn btn-primary btn-sm" href="https://buy.polar.sh/polar_cl_kaCzarfNUC0jcV74WCv0HUxutN3KXU90pgFLd2Qun1S" rel="noopener">ComplyProof Pro $59</a>
+          <a class="btn btn-secondary btn-sm" href="https://buy.polar.sh/polar_cl_xiP6MgTNEa7FvtiUf53Vh8FB3UvMM1QYjR0mH0VbT6Y" rel="noopener">Quartet Solo $139</a>
+        </div>
+      </div>
+
+      <section id="waitlist-capture" class="capture-band" aria-label="Release notes and free rules">
+        <div class="capture-copy">
+          <p class="capture-kicker">RELEASE NOTES &amp; FREE RULES · 0 SPAM</p>
+          <h2>Get new ComplyProof rules &amp; CVE checks as they ship</h2>
+          <p>Zero-spam changelog updates when new static rules, compliance mappings, and hardened templates are released.</p>
+        </div>
+        <form
+          class="capture-form"
+          action="https://waitlist.oriancy.com/api/waitlist"
+          method="post"
+          data-waitlist-form
+          data-product="complyproof"
+          data-source="complyproof-complyproof-vs-manual-dora-nis2"
+          data-success-msg="Confirmed. Release notes &amp; new free rules are queued."
+          data-already-msg="You are already subscribed to release notes."
+          novalidate
+        >
+          <input type="hidden" name="product" value="complyproof" />
+          <input type="hidden" name="source" value="complyproof-complyproof-vs-manual-dora-nis2" />
+          <label class="sr-only" for="complyproof-complyproof-vs-manual-dora-nis2-email">Work or personal email</label>
+          <input id="complyproof-complyproof-vs-manual-dora-nis2-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@company.com" required />
+          <div class="hp-field" aria-hidden="true">
+            <label for="complyproof-complyproof-vs-manual-dora-nis2-hp">Website</label>
+            <input id="complyproof-complyproof-vs-manual-dora-nis2-hp" name="website_hp" type="text" tabindex="-1" autocomplete="off" />
+          </div>
+          <button type="submit" class="capture-submit">Get Pro release notes &amp; new rules</button>
+          <p class="capture-meta">Zero spam. Unsubscribe anytime. Stored privately on Cloudflare KV — never sold.</p>
+          <p class="capture-status" data-waitlist-status role="status" aria-live="polite"></p>
+        </form>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-row" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center;">
+          <div>
+            © 2026 <a href="https://oriancy.com/">Oriancy</a> · <a href="https://oriancy.com/legal.html">Legal notice</a> · <a href="mailto:support@oriancy.com">support@oriancy.com</a>
+          </div>
+          <div class="footer-links">
+            <a href="/rules.html">Controls &amp; Detectors</a>
+            <a href="/complyproof-vs-manual-dora-nis2.html">vs Manual DORA / Vanta</a>
+            <a href="/ai-bom-generator-2026.html">AI-BOM</a>
+            <a href="/dora-ict-register-generator.html">DORA Register</a>
+            <a href="/fr/registre-dora-prestataires-tic.html">DORA (FR)</a>
+            <a href="/de/dora-ikt-drittparteien-register.html">DORA (DE)</a>
+            <a href="/privacy.html">Privacy</a>
+            <a href="/support.html">Support</a>
+            <a href="/rss.xml">RSS</a>
+            <a href="/llms.txt">llms.txt</a>
+          </div>
+        </div>
+
+      <div class="oriancy-suite-bridge" style="margin-top:18px;padding-top:14px;border-top:1px solid var(--border,#e5e7eb);font-size:0.86rem;color:var(--ink-muted,#4b5563);display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;">
+        <strong>Oriancy Suite:</strong>
+        <a href="https://oriancy.com/">Oriancy Hub</a>
+        <a href="https://stackguard.oriancy.com/">StackGuard</a>
+        <a href="https://complyproof.oriancy.com/">ComplyProof</a>
+        <a href="https://runnerproof.oriancy.com/">RunnerProof</a>
+        <a href="https://leastproof.oriancy.com/">LeastProof</a>
+        <a href="https://freshguard.oriancy.com/">FreshGuard (Confluence)</a>
+        <a href="https://dutyproof.oriancy.com/">DutyProof (Jira SoD)</a>
+        <a href="https://incidentproof.oriancy.com/">IncidentProof (JSM DORA)</a>
+        <a href="https://stackblueprint.oriancy.com/">StackBlueprint (n8n)</a>
+        <a href="https://ledgerandlaw.oriancy.com/">Ledger &amp; Law</a>
+      </div>
+      </div>
+    </footer>
+    
+    <script defer src="/waitlist.js"></script>
+  </body>
+</html>

@@ -25,77 +25,113 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="stylesheet" href="../styles.css" />
     <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@graph": [
-          {
-            "@type": "WebApplication",
-            "name": "ComplyProof — Audit EU AI Act 2026 PME & Article 50 (0 Upload)",
-            "url": "https://complyproof.oriancy.com/fr/audit-eu-ai-act-pme-2026.html",
-            "inLanguage": "fr",
-            "applicationCategory": "SecurityApplication",
-            "operatingSystem": "Web, macOS, Linux, Windows",
-            "description": "Scanner 100 % local dans le navigateur (0 octet transmis) et calculateur du plafond PME Art. 99(6) pour auditer package.json, requirements.txt, pyproject.toml, mcp.json et docker-compose.yml face au Règlement (UE) 2024/1689 et à l'Omnibus numérique (UE) 2026/1744.",
-            "offers": [
-              { "@type": "Offer", "name": "Scanner navigateur gratuit (0 upload)", "price": "0", "priceCurrency": "USD" },
-              { "@type": "Offer", "name": "Pack Auditeur Pro + CLI (paiement unique)", "price": "59", "priceCurrency": "USD" },
-              { "@type": "Offer", "name": "Pack Agence Multi-Clients 15 postes (paiement unique)", "price": "149", "priceCurrency": "USD" }
-            ],
-            "publisher": {
-              "@type": "Organization",
-              "name": "Oriancy",
-              "url": "https://oriancy.com/",
-              "email": "support@oriancy.com"
-            }
-          },
-          {
-            "@type": "FAQPage",
-            "inLanguage": "fr",
-            "mainEntity": [
-              {
-                "@type": "Question",
-                "name": "Qu'a modifié le Règlement Omnibus numérique sur l'IA (UE) 2026/1744 pour les PME en 2026 ?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Publié au JOUE le 24 juillet 2026 et en vigueur depuis le 27 juillet 2026, le Règlement (UE) 2026/1744 a reporté l'application des systèmes d'IA à haut risque de l'Annexe III au 2 décembre 2027, tout en maintenant l'obligation de transparence de l'Article 50 active depuis le 2 août 2026 et en mettant fin le 2 décembre 2026 au délai de grâce sur le marquage lisible par machine des contenus synthétiques."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "Comment l'Article 99(6) plafonne-t-il les sanctions EU AI Act pour une PME ou une start-up ?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "L'Article 99(6) prévoit que pour les PME et start-up, le plafond légal correspond au montant le PLUS BAS entre le forfait en euros et le pourcentage du chiffre d'affaires annuel mondial. Pour une PME réalisant 2 M€ de chiffre d'affaires visée au titre de l'Article 50 (15 M€ ou 3 %), le plafond statutaire est de 60 000 € et non de 15 000 000 €."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "ComplyProof envoie-t-il notre package.json ou notre code source sur un serveur ?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Non. L'analyse de package.json, requirements.txt, pyproject.toml, mcp.json et docker-compose.yml s'exécute à 100 % en local dans votre onglet navigateur via complyproof-bundle.js, avec zéro requête réseau sortante pendant le scan (vérifiable dans l'onglet Réseau des DevTools)."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "ComplyProof remplace-t-il un avocat spécialisé en droit européen de l'IA ?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Non. ComplyProof est un outil technique de préparation à l'audit et d'automatisation de preuves (AI-BOM CycloneDX 1.5, notice Art. 50, trame Annexe IV, registre DORA et empreintes SHA-256). Il ne constitue pas un conseil juridique."
-                }
-              }
-            ]
-          }
-        ]
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "ComplyProof — Audit EU AI Act 2026 PME & Article 50 (0 Upload)",
+      "url": "https://complyproof.oriancy.com/fr/audit-eu-ai-act-pme-2026.html",
+      "inLanguage": "fr",
+      "applicationCategory": "SecurityApplication",
+      "operatingSystem": "Web, macOS, Linux, Windows",
+      "description": "Scanner 100 % local dans le navigateur (0 octet transmis) et calculateur du plafond PME Art. 99(6) pour auditer package.json, requirements.txt, pyproject.toml, mcp.json et docker-compose.yml face au Règlement (UE) 2024/1689 et à l'Omnibus numérique (UE) 2026/1744.",
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "Scanner navigateur gratuit (0 upload)",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "Offer",
+          "name": "Pack Auditeur Pro + CLI (paiement unique)",
+          "price": "59",
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "Offer",
+          "name": "Pack Agence Multi-Clients 15 postes (paiement unique)",
+          "price": "149",
+          "priceCurrency": "USD"
+        }
+      ],
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://oriancy.com/#organization",
+        "name": "Oriancy",
+        "url": "https://oriancy.com/",
+        "logo": "https://oriancy.com/og.png"
       }
-    </script>
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "fr",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Qu'a modifié le Règlement Omnibus numérique sur l'IA (UE) 2026/1744 pour les PME en 2026 ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Publié au JOUE le 24 juillet 2026 et en vigueur depuis le 27 juillet 2026, le Règlement (UE) 2026/1744 a reporté l'application des systèmes d'IA à haut risque de l'Annexe III au 2 décembre 2027, tout en maintenant l'obligation de transparence de l'Article 50 active depuis le 2 août 2026 et en mettant fin le 2 décembre 2026 au délai de grâce sur le marquage lisible par machine des contenus synthétiques."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Comment l'Article 99(6) plafonne-t-il les sanctions EU AI Act pour une PME ou une start-up ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "L'Article 99(6) prévoit que pour les PME et start-up, le plafond légal correspond au montant le PLUS BAS entre le forfait en euros et le pourcentage du chiffre d'affaires annuel mondial. Pour une PME réalisant 2 M€ de chiffre d'affaires visée au titre de l'Article 50 (15 M€ ou 3 %), le plafond statutaire est de 60 000 € et non de 15 000 000 €."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ComplyProof envoie-t-il notre package.json ou notre code source sur un serveur ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Non. L'analyse de package.json, requirements.txt, pyproject.toml, mcp.json et docker-compose.yml s'exécute à 100 % en local dans votre onglet navigateur via complyproof-bundle.js, avec zéro requête réseau sortante pendant le scan (vérifiable dans l'onglet Réseau des DevTools)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ComplyProof remplace-t-il un avocat spécialisé en droit européen de l'IA ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Non. ComplyProof est un outil technique de préparation à l'audit et d'automatisation de preuves (AI-BOM CycloneDX 1.5, notice Art. 50, trame Annexe IV, registre DORA et empreintes SHA-256). Il ne constitue pas un conseil juridique."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
     <meta property="og:image" content="https://complyproof.oriancy.com/og.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="ComplyProof: Audit your AI stack locally in 90 seconds." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="https://complyproof.oriancy.com/og.png" />
-  </head>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://complyproof.oriancy.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Audit EU AI Act 2026 Gratuit (0 Upload) — Article 50 & Plafond PME Art. 99(6)",
+      "item": "https://complyproof.oriancy.com/fr/audit-eu-ai-act-pme-2026.html"
+    }
+  ]
+}
+  </script>
+</head>
   <body data-default-preset="ai-saas-node">
     <header class="site-header">
       <div class="wrap header-inner">

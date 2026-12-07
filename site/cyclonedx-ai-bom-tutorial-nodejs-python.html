@@ -20,76 +20,98 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="stylesheet" href="/styles.css" />
     <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@graph": [
-          {
-            "@type": "TechArticle",
-            "headline": "CycloneDX 1.5 AI-BOM Tutorial for Node.js and Python (OpenAI, Anthropic, LangChain)",
-            "description": "Engineering tutorial explaining how to build a deterministic CycloneDX 1.5 AI Bill of Materials (AI-BOM) from package.json, requirements.txt, pyproject.toml, and mcp.json with Documented-Negative filtering and SHA-256 verification.",
-            "url": "https://complyproof.oriancy.com/cyclonedx-ai-bom-tutorial-nodejs-python.html",
-            "datePublished": "2026-12-06",
-            "dateModified": "2026-12-06",
-            "proficiencyLevel": "Intermediate",
-            "dependencies": "Node.js 20+, Python 3.10+, GitHub Actions",
-            "author": {
-              "@type": "Organization",
-              "name": "Oriancy",
-              "url": "https://oriancy.com/"
-            },
-            "publisher": {
-              "@type": "Organization",
-              "name": "Oriancy",
-              "url": "https://oriancy.com/"
-            }
-          },
-          {
-            "@type": "FAQPage",
-            "mainEntity": [
-              {
-                "@type": "Question",
-                "name": "How is a CycloneDX 1.5 AI-BOM different from a standard SBOM?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "A standard SBOM lists every software library without distinguishing AI model providers, data egress profiles, or regulatory roles. A CycloneDX 1.5 AI-BOM isolates LLM SDKs, agent frameworks, vector stores, local runtimes, and MCP servers with supplier, data-transfer residency, DORA criticality, and Documented-Negative counts."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "Which Node.js and Python AI libraries are detected automatically?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "ComplyProof detects 55+ AI packages across package.json, requirements.txt, pyproject.toml, mcp.json, and docker-compose.yml, including openai, @anthropic-ai/sdk, anthropic, @google/genai, langchain, llama-index, crewai, pinecone, qdrant-client, pgvector, litellm, ollama, and vllm."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "Can I generate a CycloneDX AI-BOM inside GitHub Actions with zero external API calls?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Yes. ComplyProof Pro ($59 Solo / $149 Agency one-time via Polar.sh) ships a zero-dependency Node.js CLI (complyproof-cli) and GitHub Actions workflow template that produces 01-ai-bom-cyclonedx.json and MANIFEST.sha256 completely offline."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "Does the embedded AI-BOM generator upload my package.json or requirements.txt?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "No. Parsing, CycloneDX 1.5 serialization, OWASP CSV formula neutralization, and SHA-256 hashing run 100% inside your browser tab with 0 bytes uploaded."
-                }
-              }
-            ]
-          }
-        ]
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "CycloneDX 1.5 AI-BOM Tutorial for Node.js and Python (OpenAI, Anthropic, LangChain)",
+      "description": "Engineering tutorial explaining how to build a deterministic CycloneDX 1.5 AI Bill of Materials (AI-BOM) from package.json, requirements.txt, pyproject.toml, and mcp.json with Documented-Negative filtering and SHA-256 verification.",
+      "url": "https://complyproof.oriancy.com/cyclonedx-ai-bom-tutorial-nodejs-python.html",
+      "datePublished": "2026-12-06",
+      "dateModified": "2026-12-07",
+      "proficiencyLevel": "Intermediate",
+      "dependencies": "Node.js 20+, Python 3.10+, GitHub Actions",
+      "author": {
+        "@type": "Organization",
+        "name": "Oriancy",
+        "url": "https://oriancy.com/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://oriancy.com/#organization",
+        "name": "Oriancy",
+        "url": "https://oriancy.com/",
+        "logo": "https://oriancy.com/og.png"
       }
-    </script>
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How is a CycloneDX 1.5 AI-BOM different from a standard SBOM?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A standard SBOM lists every software library without distinguishing AI model providers, data egress profiles, or regulatory roles. A CycloneDX 1.5 AI-BOM isolates LLM SDKs, agent frameworks, vector stores, local runtimes, and MCP servers with supplier, data-transfer residency, DORA criticality, and Documented-Negative counts."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which Node.js and Python AI libraries are detected automatically?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ComplyProof detects 55+ AI packages across package.json, requirements.txt, pyproject.toml, mcp.json, and docker-compose.yml, including openai, @anthropic-ai/sdk, anthropic, @google/genai, langchain, llama-index, crewai, pinecone, qdrant-client, pgvector, litellm, ollama, and vllm."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I generate a CycloneDX AI-BOM inside GitHub Actions with zero external API calls?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. ComplyProof Pro ($59 Solo / $149 Agency one-time via Polar.sh) ships a zero-dependency Node.js CLI (complyproof-cli) and GitHub Actions workflow template that produces 01-ai-bom-cyclonedx.json and MANIFEST.sha256 completely offline."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the embedded AI-BOM generator upload my package.json or requirements.txt?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Parsing, CycloneDX 1.5 serialization, OWASP CSV formula neutralization, and SHA-256 hashing run 100% inside your browser tab with 0 bytes uploaded."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
     <meta property="og:image" content="https://complyproof.oriancy.com/og.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="ComplyProof: Audit your AI stack locally in 90 seconds." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="https://complyproof.oriancy.com/og.png" />
-  </head>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://complyproof.oriancy.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "CycloneDX 1.5 AI-BOM Tutorial for Node.js & Python (OpenAI, Anthropic, LangChain)",
+      "item": "https://complyproof.oriancy.com/cyclonedx-ai-bom-tutorial-nodejs-python.html"
+    }
+  ]
+}
+  </script>
+</head>
   <body data-default-preset="ai-saas-node">
     <header class="site-header">
       <div class="wrap header-inner">

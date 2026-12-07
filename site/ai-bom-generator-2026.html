@@ -20,74 +20,110 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="stylesheet" href="/styles.css" />
     <script type="application/ld+json">
-      [
-        {
-          "@context": "https://schema.org",
-          "@type": "WebApplication",
-          "name": "ComplyProof Free AI Bill of Materials (AI-BOM) Generator",
-          "url": "https://complyproof.oriancy.com/ai-bom-generator-2026.html",
-          "applicationCategory": "SecurityApplication",
-          "operatingSystem": "Web",
-          "description": "100% client-side AI-BOM generator exporting CycloneDX 1.5 JSON and OWASP formula-safe CSV inventories from package.json, requirements.txt, pyproject.toml, mcp.json, and docker-compose.yml with 0 bytes uploaded.",
-          "offers": [
-            { "@type": "Offer", "name": "Free Browser AI-BOM Generator", "price": "0", "priceCurrency": "USD" },
-            { "@type": "Offer", "name": "ComplyProof Pro — Solo Auditor Pack + CLI", "price": "59", "priceCurrency": "USD" },
-            { "@type": "Offer", "name": "ComplyProof Agency — Multi-Client Pack + CLI", "price": "149", "priceCurrency": "USD" }
-          ],
-          "publisher": {
-            "@type": "Organization",
-            "name": "Oriancy",
-            "url": "https://oriancy.com/",
-            "email": "support@oriancy.com"
-          }
-        },
-        {
-          "@context": "https://schema.org",
-          "@type": "FAQPage",
-          "mainEntity": [
-            {
-              "@type": "Question",
-              "name": "What is an AI Bill of Materials (AI-BOM) in CycloneDX 1.5 format?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "An AI Bill of Materials (AI-BOM) is a structured inventory of every LLM SDK, agent framework, vector database, local inference runtime, AI Docker image, and Model Context Protocol (MCP) server inside a software repository. CycloneDX 1.5 standardizes each component with supplier, version, data-transfer profile, and SHA-256 integrity metadata for EU AI Act, DORA, and SOC 2 audits."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "Does this AI-BOM generator upload my package.json, requirements.txt, or mcp.json?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "No. ComplyProof parses package.json, requirements.txt, pyproject.toml, mcp.json, and docker-compose.yml 100% inside your browser tab via static JavaScript with zero outbound network requests during scanning, verifiable in DevTools Network."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "Why does ComplyProof filter non-AI packages into a Documented-Negative count?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Enterprise procurement and auditors need proof that you inspected the entire manifest—not just a cherry-picked list. Counting verified non-AI dependencies (like React, Express, or FastAPI) produces a deterministic Documented-Negative baseline with zero false positives."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "What additional evidence is included in the $59 Solo and $149 Agency Packs?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "The free browser tool exports CycloneDX 1.5 AI-BOM JSON and OWASP formula-safe CSV for pasted or dropped manifests. The one-time Solo ($59, 3 seats) and Agency ($149, 15 seats, white-label) packs add the standalone zero-dependency Node.js CLI for multi-repo CI/CD scans plus the full 8-file Auditor Pack: EU AI Act Annex IV & Art. 50 Dossier, Art. 4 AI Literacy Log, DORA ICT Third-Party Register, SOC 2 CC6-CC9 Crosswalk, 25 Enterprise AI Security RFP Answers, GitHub Actions workflow, and verifiable MANIFEST.sha256."
-              }
-            }
-          ]
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "ComplyProof Free AI Bill of Materials (AI-BOM) Generator",
+    "url": "https://complyproof.oriancy.com/ai-bom-generator-2026.html",
+    "applicationCategory": "SecurityApplication",
+    "operatingSystem": "Web",
+    "description": "100% client-side AI-BOM generator exporting CycloneDX 1.5 JSON and OWASP formula-safe CSV inventories from package.json, requirements.txt, pyproject.toml, mcp.json, and docker-compose.yml with 0 bytes uploaded.",
+    "offers": [
+      {
+        "@type": "Offer",
+        "name": "Free Browser AI-BOM Generator",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      {
+        "@type": "Offer",
+        "name": "ComplyProof Pro — Solo Auditor Pack + CLI",
+        "price": "59",
+        "priceCurrency": "USD"
+      },
+      {
+        "@type": "Offer",
+        "name": "ComplyProof Agency — Multi-Client Pack + CLI",
+        "price": "149",
+        "priceCurrency": "USD"
+      }
+    ],
+    "publisher": {
+      "@type": "Organization",
+      "@id": "https://oriancy.com/#organization",
+      "name": "Oriancy",
+      "url": "https://oriancy.com/",
+      "logo": "https://oriancy.com/og.png"
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is an AI Bill of Materials (AI-BOM) in CycloneDX 1.5 format?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "An AI Bill of Materials (AI-BOM) is a structured inventory of every LLM SDK, agent framework, vector database, local inference runtime, AI Docker image, and Model Context Protocol (MCP) server inside a software repository. CycloneDX 1.5 standardizes each component with supplier, version, data-transfer profile, and SHA-256 integrity metadata for EU AI Act, DORA, and SOC 2 audits."
         }
-      ]
-    </script>
+      },
+      {
+        "@type": "Question",
+        "name": "Does this AI-BOM generator upload my package.json, requirements.txt, or mcp.json?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. ComplyProof parses package.json, requirements.txt, pyproject.toml, mcp.json, and docker-compose.yml 100% inside your browser tab via static JavaScript with zero outbound network requests during scanning, verifiable in DevTools Network."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why does ComplyProof filter non-AI packages into a Documented-Negative count?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Enterprise procurement and auditors need proof that you inspected the entire manifest—not just a cherry-picked list. Counting verified non-AI dependencies (like React, Express, or FastAPI) produces a deterministic Documented-Negative baseline with zero false positives."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What additional evidence is included in the $59 Solo and $149 Agency Packs?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The free browser tool exports CycloneDX 1.5 AI-BOM JSON and OWASP formula-safe CSV for pasted or dropped manifests. The one-time Solo ($59, 3 seats) and Agency ($149, 15 seats, white-label) packs add the standalone zero-dependency Node.js CLI for multi-repo CI/CD scans plus the full 8-file Auditor Pack: EU AI Act Annex IV & Art. 50 Dossier, Art. 4 AI Literacy Log, DORA ICT Third-Party Register, SOC 2 CC6-CC9 Crosswalk, 25 Enterprise AI Security RFP Answers, GitHub Actions workflow, and verifiable MANIFEST.sha256."
+        }
+      }
+    ]
+  }
+]
+</script>
     <meta property="og:image" content="https://complyproof.oriancy.com/og.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="ComplyProof: Audit your AI stack locally in 90 seconds." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="https://complyproof.oriancy.com/og.png" />
-  </head>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://complyproof.oriancy.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Free AI Bill of Materials (AI-BOM) Generator — CycloneDX JSON & CSV, 0 Upload",
+      "item": "https://complyproof.oriancy.com/ai-bom-generator-2026.html"
+    }
+  ]
+}
+  </script>
+</head>
   <body data-default-preset="ai-saas-node">
     <header class="site-header">
       <div class="wrap header-inner">

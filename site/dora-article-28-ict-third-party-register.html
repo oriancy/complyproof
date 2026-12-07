@@ -20,75 +20,97 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="stylesheet" href="/styles.css" />
     <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@graph": [
-          {
-            "@type": "TechArticle",
-            "headline": "How to Generate a DORA Article 28 ICT Third-Party Register from package.json and mcp.json",
-            "description": "Engineering guide to building a DORA Regulation (EU) 2022/2554 Article 28–30 Register of Information directly from local software manifests (package.json, requirements.txt, mcp.json, docker-compose.yml) with OWASP formula-safe CSV exports and SHA-256 sealing.",
-            "url": "https://complyproof.oriancy.com/dora-article-28-ict-third-party-register.html",
-            "datePublished": "2026-12-06",
-            "dateModified": "2026-12-06",
-            "proficiencyLevel": "Intermediate",
-            "author": {
-              "@type": "Organization",
-              "name": "Oriancy",
-              "url": "https://oriancy.com/"
-            },
-            "publisher": {
-              "@type": "Organization",
-              "name": "Oriancy",
-              "url": "https://oriancy.com/"
-            }
-          },
-          {
-            "@type": "FAQPage",
-            "mainEntity": [
-              {
-                "@type": "Question",
-                "name": "Why do LLM SDKs in package.json and remote endpoints in mcp.json trigger DORA Article 28?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Under Regulation (EU) 2022/2554 (DORA, enforceable since January 2025), EU financial entities must record every ICT third-party service provider and sub-contractor supporting critical or important functions in their Register of Information—including OpenAI, Anthropic, hosted vector databases, and remote MCP servers embedded inside SaaS products."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "How does local inference (Ollama / vLLM) differ from external LLM APIs under DORA?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Self-hosted runtimes such as Ollama or vLLM running inside your VPC have a Local/Zero-Egress data transfer profile, avoiding cross-border third-party ICT dependency concentration—whereas external APIs require criticality tiering, incident SLA clauses (4h/72h), and documented exit strategies."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "Why does ComplyProof apply OWASP CSV formula-injection neutralization to DORA registers?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Compliance officers open DORA CSV exports directly in Excel. Package names or MCP labels starting with =, +, -, or @ can execute spreadsheet formulas. ComplyProof neutralizes every exported cell deterministically."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "Does the embedded DORA scanner transmit our mcp.json or package.json to a server?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "No. ComplyProof parses all manifests 100% locally in your browser with 0 bytes uploaded."
-                }
-              }
-            ]
-          }
-        ]
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "How to Generate a DORA Article 28 ICT Third-Party Register from package.json and mcp.json",
+      "description": "Engineering guide to building a DORA Regulation (EU) 2022/2554 Article 28–30 Register of Information directly from local software manifests (package.json, requirements.txt, mcp.json, docker-compose.yml) with OWASP formula-safe CSV exports and SHA-256 sealing.",
+      "url": "https://complyproof.oriancy.com/dora-article-28-ict-third-party-register.html",
+      "datePublished": "2026-12-06",
+      "dateModified": "2026-12-07",
+      "proficiencyLevel": "Intermediate",
+      "author": {
+        "@type": "Organization",
+        "name": "Oriancy",
+        "url": "https://oriancy.com/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://oriancy.com/#organization",
+        "name": "Oriancy",
+        "url": "https://oriancy.com/",
+        "logo": "https://oriancy.com/og.png"
       }
-    </script>
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why do LLM SDKs in package.json and remote endpoints in mcp.json trigger DORA Article 28?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Under Regulation (EU) 2022/2554 (DORA, enforceable since January 2025), EU financial entities must record every ICT third-party service provider and sub-contractor supporting critical or important functions in their Register of Information—including OpenAI, Anthropic, hosted vector databases, and remote MCP servers embedded inside SaaS products."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does local inference (Ollama / vLLM) differ from external LLM APIs under DORA?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Self-hosted runtimes such as Ollama or vLLM running inside your VPC have a Local/Zero-Egress data transfer profile, avoiding cross-border third-party ICT dependency concentration—whereas external APIs require criticality tiering, incident SLA clauses (4h/72h), and documented exit strategies."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does ComplyProof apply OWASP CSV formula-injection neutralization to DORA registers?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Compliance officers open DORA CSV exports directly in Excel. Package names or MCP labels starting with =, +, -, or @ can execute spreadsheet formulas. ComplyProof neutralizes every exported cell deterministically."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the embedded DORA scanner transmit our mcp.json or package.json to a server?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. ComplyProof parses all manifests 100% locally in your browser with 0 bytes uploaded."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
     <meta property="og:image" content="https://complyproof.oriancy.com/og.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="ComplyProof: Audit your AI stack locally in 90 seconds." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="https://complyproof.oriancy.com/og.png" />
-  </head>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://complyproof.oriancy.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "DORA Article 28 ICT Third-Party Register from package.json & mcp.json — Live 0-Upload Scanner",
+      "item": "https://complyproof.oriancy.com/dora-article-28-ict-third-party-register.html"
+    }
+  ]
+}
+  </script>
+</head>
   <body data-default-preset="agentic-mcp-docker">
     <header class="site-header">
       <div class="wrap header-inner">

@@ -20,75 +20,97 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="stylesheet" href="/styles.css" />
     <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@graph": [
-          {
-            "@type": "TechArticle",
-            "headline": "EU AI Act Article 50 SaaS Engineering Checklist (Post-Digital Omnibus 2026/1744)",
-            "description": "Technical implementation guide for EU AI Act Article 50 transparency duties active since 2 August 2026 and post-2 December 2026 synthetic content marking rules under Regulation (EU) 2024/1689 and Digital Omnibus Regulation (EU) 2026/1744.",
-            "url": "https://complyproof.oriancy.com/eu-ai-act-article-50-saas-checklist.html",
-            "datePublished": "2026-12-06",
-            "dateModified": "2026-12-06",
-            "proficiencyLevel": "Intermediate",
-            "author": {
-              "@type": "Organization",
-              "name": "Oriancy",
-              "url": "https://oriancy.com/"
-            },
-            "publisher": {
-              "@type": "Organization",
-              "name": "Oriancy",
-              "url": "https://oriancy.com/"
-            }
-          },
-          {
-            "@type": "FAQPage",
-            "mainEntity": [
-              {
-                "@type": "Question",
-                "name": "Did Digital Omnibus Regulation (EU) 2026/1744 defer Article 50 transparency obligations?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "No. Regulation (EU) 2026/1744 deferred Annex III High-Risk AI enforcement to 2 December 2027, while keeping Article 50 transparency active from 2 August 2026 and ending the legacy generative machine-readable marking grace period on 2 December 2026."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "What must a B2B SaaS copilot or chatbot ship to satisfy Article 50(1) and 50(2)?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Interactive AI systems must inform EU natural persons at first contact that they are interacting with an AI system (Art. 50(1)), and generative outputs must carry machine-readable provenance metadata or watermarking (Art. 50(2), e.g., C2PA manifests or structured HTTP/JSON provenance headers) alongside accessible UI notices."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "What is the maximum Article 50 fine for an EU SaaS SME under Article 99(6)?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Article 50 falls under the €15M or 3% turnover tier (Art. 99(4)(g)). Under Article 99(6), SMEs and startups are capped at whichever figure is LOWER—for a €2M annual turnover SaaS startup, the statutory ceiling is €60,000 rather than €15,000,000."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "Does the embedded ComplyProof scanner upload my package.json or mcp.json?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "No. ComplyProof runs 100% locally inside your browser tab via complyproof-bundle.js with zero outbound network requests during scanning."
-                }
-              }
-            ]
-          }
-        ]
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "EU AI Act Article 50 SaaS Engineering Checklist (Post-Digital Omnibus 2026/1744)",
+      "description": "Technical implementation guide for EU AI Act Article 50 transparency duties active since 2 August 2026 and post-2 December 2026 synthetic content marking rules under Regulation (EU) 2024/1689 and Digital Omnibus Regulation (EU) 2026/1744.",
+      "url": "https://complyproof.oriancy.com/eu-ai-act-article-50-saas-checklist.html",
+      "datePublished": "2026-12-06",
+      "dateModified": "2026-12-07",
+      "proficiencyLevel": "Intermediate",
+      "author": {
+        "@type": "Organization",
+        "name": "Oriancy",
+        "url": "https://oriancy.com/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://oriancy.com/#organization",
+        "name": "Oriancy",
+        "url": "https://oriancy.com/",
+        "logo": "https://oriancy.com/og.png"
       }
-    </script>
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Did Digital Omnibus Regulation (EU) 2026/1744 defer Article 50 transparency obligations?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Regulation (EU) 2026/1744 deferred Annex III High-Risk AI enforcement to 2 December 2027, while keeping Article 50 transparency active from 2 August 2026 and ending the legacy generative machine-readable marking grace period on 2 December 2026."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What must a B2B SaaS copilot or chatbot ship to satisfy Article 50(1) and 50(2)?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Interactive AI systems must inform EU natural persons at first contact that they are interacting with an AI system (Art. 50(1)), and generative outputs must carry machine-readable provenance metadata or watermarking (Art. 50(2), e.g., C2PA manifests or structured HTTP/JSON provenance headers) alongside accessible UI notices."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the maximum Article 50 fine for an EU SaaS SME under Article 99(6)?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Article 50 falls under the €15M or 3% turnover tier (Art. 99(4)(g)). Under Article 99(6), SMEs and startups are capped at whichever figure is LOWER—for a €2M annual turnover SaaS startup, the statutory ceiling is €60,000 rather than €15,000,000."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the embedded ComplyProof scanner upload my package.json or mcp.json?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. ComplyProof runs 100% locally inside your browser tab via complyproof-bundle.js with zero outbound network requests during scanning."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
     <meta property="og:image" content="https://complyproof.oriancy.com/og.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="ComplyProof: Audit your AI stack locally in 90 seconds." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="https://complyproof.oriancy.com/og.png" />
-  </head>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://complyproof.oriancy.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "EU AI Act Article 50 SaaS Checklist (Post-Omnibus 2026/1744) — Live 0-Upload Scanner",
+      "item": "https://complyproof.oriancy.com/eu-ai-act-article-50-saas-checklist.html"
+    }
+  ]
+}
+  </script>
+</head>
   <body data-default-preset="ai-saas-node">
     <header class="site-header">
       <div class="wrap header-inner">

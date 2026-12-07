@@ -51,3 +51,10 @@ It deterministically detects 55+ AI/LLM SDKs, agent frameworks, vector databases
 - Support & CLI Quickstart: https://complyproof.oriancy.com/support.html
 - Privacy Policy (Zero-Upload Architecture): https://complyproof.oriancy.com/privacy.html
 - Oriancy Hub: https://oriancy.com/
+
+## Full Reference, Rule Hub & Comparisons
+
+- [Complete Full-Text Reference (llms-full.txt)](https://complyproof.oriancy.com/llms-full.txt): Full compiled documentation, rules, and structured summaries for AI coding agents
+- [ComplyProof Complete Rules & Controls Hub](https://complyproof.oriancy.com/rules.html): Searchable catalog with exact IDs, remediation, and compliance mappings
+- [ComplyProof vs Manual DORA / Vanta](https://complyproof.oriancy.com/complyproof-vs-manual-dora-nis2.html): Honest side-by-side technical & pricing comparison
+- [RSS 2.0 Feed](https://complyproof.oriancy.com/rss.xml): Official updates and guides feed

@@ -4,13 +4,32 @@
 
 [![CI](https://github.com/sebastienborne42/complyproof/actions/workflows/ci.yml/badge.svg)](https://github.com/sebastienborne42/complyproof/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Release: v1.0.0](https://img.shields.io/badge/Release-v1.0.0-1e3a5f.svg)](https://github.com/sebastienborne42/complyproof/releases/tag/v1.0.0)
+[![Detectors: 55+ AI SDKs](https://img.shields.io/badge/AI%20Detectors-55%2B%20SDKs-0f172a.svg)](https://complyproof.oriancy.com/rules.html)
 [![Zero Telemetry](https://img.shields.io/badge/Egress-0%20bytes-brightgreen.svg)](https://complyproof.oriancy.com/#scanner)
 
-> **[Try Free 0-Upload Browser Scanner (90s Audit, 0 Signup)](https://complyproof.oriancy.com/#scanner)** · [CycloneDX AI-BOM Generator](https://complyproof.oriancy.com/ai-bom-generator-2026.html) · [Art. 99(6) SME Penalty Calculator](https://complyproof.oriancy.com/eu-ai-act-penalty-calculator-2026.html)
+> **[Try Free 0-Upload Browser Scanner (90s Audit, 0 Signup)](https://complyproof.oriancy.com/#scanner)** · **[Full Controls & 55+ Detectors Hub (`/rules.html`)](https://complyproof.oriancy.com/rules.html)** · **[ComplyProof vs Manual DORA / Vanta](https://complyproof.oriancy.com/complyproof-vs-manual-dora-nis2.html)** · **[Unlock Pro Auditor Pack ($59 Solo / $149 Agency · Polar.sh)](https://buy.polar.sh/polar_cl_kaCzarfNUC0jcV74WCv0HUxutN3KXU90pgFLd2Qun1S)**
 
 *Disclaimer: ComplyProof is an engineering readiness and evidence automation toolkit — not legal advice.*
 
 Verify the zero-egress guarantee yourself: open **DevTools → Network** on [complyproof.oriancy.com](https://complyproof.oriancy.com/#scanner) and drop or paste any manifest — **0 bytes** leave your browser (enforced by a strict `Content-Security-Policy` and `0` runtime dependencies).
+
+---
+
+## Free Core (MIT) vs. Pro Auditor Pack ($59 Solo / $149 Agency)
+
+| Capability | Free Core (MIT · `$0`) | Pro Solo (`$59` one-time) / Agency (`$149`) |
+|---|---|---|
+| Browser 0-upload scanner & Digital Omnibus `Reg. (EU) 2026/1744` classifier | **Included** | **Included** |
+| Exact Art. 99(6) SME / Startup vs. Enterprise penalty calculator | **Included** | **Included** |
+| Risk Summary JSON (SHA-256) & Art. 50 Transparency Notice Markdown | **Included** | **Included** |
+| Standalone MIT CLI (`complyproof-cli --free`) & GitHub Action | **Included** | **Included** |
+| Full 8-file Auditor Pack (CycloneDX 1.5 AI-BOM, OWASP-safe CSVs, Annex IV scaffold, Art. 4 Literacy Log, DORA ICT Register, SOC 2 Crosswalk, 25 RFP Answers) | Preview | **Included + `MANIFEST.sha256`** |
+| Agency white-label (`--client-name`, `--org-name`) & seats | MIT (`$0`) | **3 seats (`$59`) / 15 seats (`$149`)** |
+
+- **ComplyProof Pro Solo (`$59` one-time, 3 seats):** [Buy via Polar.sh](https://buy.polar.sh/polar_cl_kaCzarfNUC0jcV74WCv0HUxutN3KXU90pgFLd2Qun1S) · [See pricing details](https://complyproof.oriancy.com/#pricing)
+- **ComplyProof Agency Multi-Client (`$149` one-time, 15 seats):** [Buy via Polar.sh](https://buy.polar.sh/polar_cl_TzqYeiaGlAspFTSXTxbinYHM0wW3zhs6MELt13eskYc)
+- **Oriancy DevSecOps Quartet Bundle** ([StackGuard](https://github.com/sebastienborne42/stackguard) + ComplyProof + [RunnerProof](https://github.com/sebastienborne42/runnerproof) + [LeastProof](https://github.com/sebastienborne42/leastproof)): [Solo `$139` (save `$47`)](https://buy.polar.sh/polar_cl_xiP6MgTNEa7FvtiUf53Vh8FB3UvMM1QYjR0mH0VbT6Y) · [Team `$249` (save `$147`)](https://buy.polar.sh/polar_cl_hnJpkutnVnBghDVEi8mMHl9kWItLkTCf6kN440UiWh1) · Instant Polar.sh MoR VAT invoice · **14-day money-back guarantee**.
 
 ---
 
@@ -74,27 +93,6 @@ node dist/cli.js --verify-manifest ./auditor-pack
 | **Art. 99(6) Fine Cap Engine** | Exact SME vs. Enterprise math | Computes SME/Startup protective ceiling `min(fixed_eur, %_turnover)` vs. Enterprise `max(...)` (e.g., `€60,000` vs. `€15M` for a `€2M` SME under Art. 50) |
 | **DORA & SOC 2 Crosswalk** | Art. 28–30 & CC6–CC9 | Maps detected cloud/local AI vendors to DORA ICT Third-Party Register fields (jurisdiction, exit/portability posture, sub-processors) and SOC 2 `CC6.1` / `CC8.1` / `CC9.2` controls |
 | **Supply-Chain & Evidence Integrity** | CycloneDX 1.5 + FIPS 180-4 | CycloneDX 1.5 AI-BOM JSON, OWASP CSV formula-injection neutralization (`=`, `+`, `-`, `@`, TAB, CR), and verifiable `MANIFEST.sha256` |
-
----
-
-## Free Core (MIT) vs. Pro Auditor Pack
-
-| Capability | Free Core (MIT) | Pro Solo (`$59`) / Agency (`$149`) |
-|---|---|---|
-| Browser 0-upload scanner & Omnibus 2026/1744 classifier | **Included** | **Included** |
-| Exact Art. 99(6) SME / Startup vs. Enterprise penalty calculator | **Included** | **Included** |
-| Risk Summary JSON (SHA-256) & Art. 50 Transparency Notice Markdown | **Included** | **Included** |
-| Standalone CLI (`complyproof-cli --free`) | **Included** | **Included** |
-| Full 8-file Auditor Pack (CycloneDX 1.5 AI-BOM, OWASP-safe CSVs, Annex IV scaffold, Art. 4 Literacy Log, DORA ICT Register, SOC 2 Crosswalk, 25 Enterprise RFP Answers) | — | **Included** |
-| Tamper-evident `MANIFEST.sha256` + `--verify-manifest` CI verification | — | **Included** |
-| Agency white-label (`--client-name`, `--org-name`) | — | **Agency (`$149`, 15 seats)** |
-| License model (one-time via Polar.sh, no subscription, 14-day offline grace) | MIT (0 $) | **3 seats (`$59`) / 15 seats (`$149`)** |
-
-- **ComplyProof Pro Solo (`$59` one-time, 3 seats):** [Buy via Polar.sh](https://buy.polar.sh/polar_cl_kaCzarfNUC0jcV74WCv0HUxutN3KXU90pgFLd2Qun1S)
-- **ComplyProof Agency Multi-Client (`$149` one-time, 15 seats):** [Buy via Polar.sh](https://buy.polar.sh/polar_cl_TzqYeiaGlAspFTSXTxbinYHM0wW3zhs6MELt13eskYc)
-- **Oriancy DevSecOps Quartet Bundle** ([StackGuard](https://github.com/sebastienborne42/stackguard) + ComplyProof + RunnerProof + LeastProof — all 4 local CLIs & auditor packs, one-time):
-  - **Quartet Solo (`$139`, save `$47`):** [Buy via Polar.sh](https://buy.polar.sh/polar_cl_xiP6MgTNEa7FvtiUf53Vh8FB3UvMM1QYjR0mH0VbT6Y)
-  - **Quartet Team (`$249`, save `$147`):** [Buy via Polar.sh](https://buy.polar.sh/polar_cl_hnJpkutnVnBghDVEi8mMHl9kWItLkTCf6kN440UiWh1)
 
 ---
 

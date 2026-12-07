@@ -25,77 +25,113 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="stylesheet" href="../styles.css" />
     <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@graph": [
-          {
-            "@type": "WebApplication",
-            "name": "ComplyProof — Générateur de Registre DORA Art. 28 & AI-BOM CycloneDX 1.5",
-            "url": "https://complyproof.oriancy.com/fr/registre-dora-prestataires-tic.html",
-            "inLanguage": "fr",
-            "applicationCategory": "SecurityApplication",
-            "operatingSystem": "Web, macOS, Linux, Windows",
-            "description": "Générateur 100 % local (0 upload) de registre des prestataires tiers TIC DORA Art. 28–30, d'AI-BOM CycloneDX 1.5 JSON et d'inventaire CSV neutralisé OWASP à partir de package.json, requirements.txt, mcp.json et docker-compose.yml.",
-            "offers": [
-              { "@type": "Offer", "name": "Générateur navigateur gratuit (0 upload)", "price": "0", "priceCurrency": "USD" },
-              { "@type": "Offer", "name": "Pack Auditeur Pro + CLI (paiement unique)", "price": "59", "priceCurrency": "USD" },
-              { "@type": "Offer", "name": "Pack Agence Multi-Clients 15 postes (paiement unique)", "price": "149", "priceCurrency": "USD" }
-            ],
-            "publisher": {
-              "@type": "Organization",
-              "name": "Oriancy",
-              "url": "https://oriancy.com/",
-              "email": "support@oriancy.com"
-            }
-          },
-          {
-            "@type": "FAQPage",
-            "inLanguage": "fr",
-            "mainEntity": [
-              {
-                "@type": "Question",
-                "name": "Pourquoi les banques et assureurs européens exigent-ils un registre DORA Art. 28 de leurs éditeurs SaaS IA ?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "En vertu du Règlement (UE) 2022/2554 (DORA, en vigueur depuis janvier 2025), les entités financières doivent tenir un registre d'information couvrant leurs prestataires tiers de services TIC et leurs sous-traitants critiques — ce qui inclut les API LLM (OpenAI, Anthropic, Mistral), les bases vectorielles managées et les serveurs MCP distants intégrés dans les SaaS."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "Quelle différence DORA fait-il entre une inférence locale (Ollama / vLLM) et une API LLM externe ?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Un moteur d'inférence auto-hébergé dans votre VPC (Ollama ou vLLM) présente un profil de transfert local sans sortie de données vers un tiers, limitant le risque de concentration TIC — tandis qu'une API externe nécessite une classification de criticité, des clauses SLA incident (4 h / 72 h) et une stratégie de sortie documentée."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "Pourquoi la protection OWASP contre l'injection de formules CSV est-elle importante pour les exports DORA ?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Les auditeurs et RSSI ouvrent les registres DORA directement dans Excel ou LibreOffice Calc. Un nom de paquet ou d'endpoint MCP commençant par =, +, - ou @ peut déclencher l'exécution de formules. ComplyProof neutralise chaque cellule exportée et scelle le pack avec une empreinte SHA-256."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "Nos fichiers mcp.json ou package.json sont-ils téléversés pendant la génération ?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Non. L'analyse des manifestes et la génération du CycloneDX 1.5 JSON comme du CSV DORA s'exécutent entièrement en local dans votre navigateur avec 0 octet envoyé."
-                }
-              }
-            ]
-          }
-        ]
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "ComplyProof — Générateur de Registre DORA Art. 28 & AI-BOM CycloneDX 1.5",
+      "url": "https://complyproof.oriancy.com/fr/registre-dora-prestataires-tic.html",
+      "inLanguage": "fr",
+      "applicationCategory": "SecurityApplication",
+      "operatingSystem": "Web, macOS, Linux, Windows",
+      "description": "Générateur 100 % local (0 upload) de registre des prestataires tiers TIC DORA Art. 28–30, d'AI-BOM CycloneDX 1.5 JSON et d'inventaire CSV neutralisé OWASP à partir de package.json, requirements.txt, mcp.json et docker-compose.yml.",
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "Générateur navigateur gratuit (0 upload)",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "Offer",
+          "name": "Pack Auditeur Pro + CLI (paiement unique)",
+          "price": "59",
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "Offer",
+          "name": "Pack Agence Multi-Clients 15 postes (paiement unique)",
+          "price": "149",
+          "priceCurrency": "USD"
+        }
+      ],
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://oriancy.com/#organization",
+        "name": "Oriancy",
+        "url": "https://oriancy.com/",
+        "logo": "https://oriancy.com/og.png"
       }
-    </script>
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "fr",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Pourquoi les banques et assureurs européens exigent-ils un registre DORA Art. 28 de leurs éditeurs SaaS IA ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "En vertu du Règlement (UE) 2022/2554 (DORA, en vigueur depuis janvier 2025), les entités financières doivent tenir un registre d'information couvrant leurs prestataires tiers de services TIC et leurs sous-traitants critiques — ce qui inclut les API LLM (OpenAI, Anthropic, Mistral), les bases vectorielles managées et les serveurs MCP distants intégrés dans les SaaS."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quelle différence DORA fait-il entre une inférence locale (Ollama / vLLM) et une API LLM externe ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Un moteur d'inférence auto-hébergé dans votre VPC (Ollama ou vLLM) présente un profil de transfert local sans sortie de données vers un tiers, limitant le risque de concentration TIC — tandis qu'une API externe nécessite une classification de criticité, des clauses SLA incident (4 h / 72 h) et une stratégie de sortie documentée."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Pourquoi la protection OWASP contre l'injection de formules CSV est-elle importante pour les exports DORA ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Les auditeurs et RSSI ouvrent les registres DORA directement dans Excel ou LibreOffice Calc. Un nom de paquet ou d'endpoint MCP commençant par =, +, - ou @ peut déclencher l'exécution de formules. ComplyProof neutralise chaque cellule exportée et scelle le pack avec une empreinte SHA-256."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Nos fichiers mcp.json ou package.json sont-ils téléversés pendant la génération ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Non. L'analyse des manifestes et la génération du CycloneDX 1.5 JSON comme du CSV DORA s'exécutent entièrement en local dans votre navigateur avec 0 octet envoyé."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
     <meta property="og:image" content="https://complyproof.oriancy.com/og.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="ComplyProof: Audit your AI stack locally in 90 seconds." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="https://complyproof.oriancy.com/og.png" />
-  </head>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://complyproof.oriancy.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Générateur de Registre DORA Art. 28 & AI-BOM CycloneDX — 100 % Local",
+      "item": "https://complyproof.oriancy.com/fr/registre-dora-prestataires-tic.html"
+    }
+  ]
+}
+  </script>
+</head>
   <body data-default-preset="agentic-mcp-docker">
     <header class="site-header">
       <div class="wrap header-inner">

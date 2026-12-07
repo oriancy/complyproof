@@ -321,6 +321,14 @@ async function main(): Promise<void> {
       console.log(`  [${g.priority}] ${g.framework} ${g.controlRef}: ${g.title}`);
     }
   }
+  const tipDir = fs.statSync(target).isDirectory() ? target : path.dirname(target);
+  if (fs.existsSync(path.join(tipDir, ".github", "workflows"))) {
+    console.log("\nTip: .github/workflows detected — audit GitHub Actions supply-chain & SHA pinning locally with RunnerProof (https://runnerproof.oriancy.com/)");
+  } else if (fs.existsSync(path.join(tipDir, "mcp.json")) || fs.existsSync(path.join(tipDir, "docker-compose.yml"))) {
+    console.log("\nTip: MCP/Docker configs detected — audit 72 security rules locally with StackGuard (https://stackguard.oriancy.com/)");
+  } else {
+    console.log("\nTip: Oriancy DevSecOps Quartet (StackGuard · RunnerProof · LeastProof) — 100% local CLI tools → https://oriancy.com/#quartet-bundles");
+  }
 }
 
 main().catch((err) => {

@@ -170,6 +170,7 @@
           <button type="button" class="btn btn-green btn-sm" id="cp-dl-free-json">Download Risk Summary (.json)</button>
           <button type="button" class="btn btn-secondary btn-sm" id="cp-copy-art50">Copy Article 50 Notice (.md)</button>
           <button type="button" class="btn btn-secondary btn-sm" id="cp-dl-art50">Download Article 50 Notice (.md)</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="cp-copy-pr-badge">Copy README Badge &amp; PR Security Summary</button>
         </div>
         <div id="cp-export-status" class="status-msg" aria-live="polite"></div>
       </div>
@@ -226,6 +227,31 @@
       const md = CP.generateArt50TransparencyNoticeMd(report);
       downloadText("article-50-transparency-notice.md", md, "text/markdown;charset=utf-8");
       if ($("cp-export-status")) $("cp-export-status").textContent = "Downloaded article-50-transparency-notice.md.";
+    });
+
+    $("cp-copy-pr-badge")?.addEventListener("click", async () => {
+      const badgeColor = report.readinessScore.overall >= 80 ? "16a34a" : "d97706";
+      const badgeLabel = encodeURIComponent(`Readiness ${report.readinessScore.overall}/100`);
+      const md = [
+        `[![ComplyProof AI-BOM](https://img.shields.io/badge/ComplyProof-${badgeLabel}-${badgeColor})](https://complyproof.oriancy.com?utm_source=github&utm_medium=readme_badge)`,
+        "",
+        `### ComplyProof Local Compliance Summary — Readiness ${report.readinessScore.overall}/100`,
+        "| Dimension | Result |",
+        "| --- | --- |",
+        `| EU AI Act Tier (Reg. (EU) 2026/1744) | ${report.classification.riskTier} |`,
+        `| AI Components Detected | ${report.scan.components.length} (${report.scan.documentedNegativesCount} non-AI filtered) |`,
+        `| Readiness Breakdown | EU AI Act ${report.readinessScore.euAiAct}/100 · DORA ${report.readinessScore.dora}/100 · SOC 2 ${report.readinessScore.soc2}/100 |`,
+        `| Priority Gaps | ${report.gaps.length} |`,
+        "",
+        "*Audited 100% locally (0 bytes uploaded) with [ComplyProof](https://complyproof.oriancy.com?utm_source=pr_comment) · [Controls & Detectors Catalog](https://complyproof.oriancy.com/rules.html)*",
+      ].join("\n");
+      try {
+        await navigator.clipboard.writeText(md);
+        if ($("cp-export-status")) $("cp-export-status").textContent = "Copied README badge & PR Security Summary Markdown to clipboard.";
+      } catch {
+        downloadText("complyproof-pr-summary.md", md, "text/markdown;charset=utf-8");
+        if ($("cp-export-status")) $("cp-export-status").textContent = "Downloaded complyproof-pr-summary.md.";
+      }
     });
 
     renderProPreview(report);

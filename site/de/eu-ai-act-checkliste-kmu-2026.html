@@ -25,77 +25,113 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="stylesheet" href="../styles.css" />
     <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@graph": [
-          {
-            "@type": "WebApplication",
-            "name": "ComplyProof — EU AI Act Scanner 2026 & KMU-Bußgeldrechner Art. 99(6)",
-            "url": "https://complyproof.oriancy.com/de/eu-ai-act-checkliste-kmu-2026.html",
-            "inLanguage": "de",
-            "applicationCategory": "SecurityApplication",
-            "operatingSystem": "Web, macOS, Linux, Windows",
-            "description": "100 % lokaler Browser-Scanner (0 Upload) und KMU-Bußgeldrechner nach Art. 99 Abs. 6 für package.json, requirements.txt, pyproject.toml, mcp.json und docker-compose.yml gemäß Verordnung (EU) 2024/1689 und Digital Omnibus (EU) 2026/1744.",
-            "offers": [
-              { "@type": "Offer", "name": "Kostenloser lokaler Browser-Scanner (0 Upload)", "price": "0", "priceCurrency": "USD" },
-              { "@type": "Offer", "name": "ComplyProof Pro Auditor Pack + CLI (Einmalzahlung)", "price": "59", "priceCurrency": "USD" },
-              { "@type": "Offer", "name": "ComplyProof Agency Pack 15 Plätze (Einmalzahlung)", "price": "149", "priceCurrency": "USD" }
-            ],
-            "publisher": {
-              "@type": "Organization",
-              "name": "Oriancy",
-              "url": "https://oriancy.com/",
-              "email": "support@oriancy.com"
-            }
-          },
-          {
-            "@type": "FAQPage",
-            "inLanguage": "de",
-            "mainEntity": [
-              {
-                "@type": "Question",
-                "name": "Was hat die Digital-Omnibus-Verordnung (EU) 2026/1744 für KMU im Jahr 2026 geändert?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Die am 24. Juli 2026 im Amtsblatt der EU veröffentlichte Verordnung (EU) 2026/1744 (in Kraft seit 27. Juli 2026) verschob die Durchsetzung von Hochrisiko-KI-Systemen nach Anhang III auf den 2. Dezember 2027. Die Transparenzpflichten nach Artikel 50 gelten jedoch seit dem 2. August 2026 uneingeschränkt, und die Übergangsfrist für die maschinenlesbare Kennzeichnung synthetischer Inhalte endete am 2. Dezember 2026."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "Wie begrenzt Artikel 99 Abs. 6 die EU-AI-Act-Bußgelder für KMU und Start-ups?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Nach Artikel 99 Abs. 6 der EU-KI-Verordnung gilt für KMU und Start-ups jeweils der NIEDRIGERE Betrag aus dem festen Euro-Höchstbetrag und dem Prozentsatz des weltweiten Jahresumsatzes. Bei 2 Mio. € Jahresumsatz und einem Verstoß gegen Artikel 50 (15 Mio. € oder 3 %) liegt die gesetzliche Obergrenze bei 60.000 € statt 15.000.000 €."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "Überträgt ComplyProof unsere package.json oder unseren Quellcode an einen Server?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Nein. ComplyProof analysiert package.json, requirements.txt, pyproject.toml, mcp.json und docker-compose.yml zu 100 % lokal im Browser über complyproof-bundle.js ohne ausgehende Netzwerkanfragen während des Scans (prüfbar in den Browser-DevTools)."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "Ersetzt ComplyProof eine juristische Beratung zur EU-KI-Verordnung?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Nein. ComplyProof ist ein technisches Audit- und Nachweis-Toolkit (CycloneDX-1.5-AI-BOM, Art.-50-Hinweis, Anhang-IV-Struktur, DORA-Register und SHA-256-Manifest) — keine Rechtsberatung."
-                }
-              }
-            ]
-          }
-        ]
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "ComplyProof — EU AI Act Scanner 2026 & KMU-Bußgeldrechner Art. 99(6)",
+      "url": "https://complyproof.oriancy.com/de/eu-ai-act-checkliste-kmu-2026.html",
+      "inLanguage": "de",
+      "applicationCategory": "SecurityApplication",
+      "operatingSystem": "Web, macOS, Linux, Windows",
+      "description": "100 % lokaler Browser-Scanner (0 Upload) und KMU-Bußgeldrechner nach Art. 99 Abs. 6 für package.json, requirements.txt, pyproject.toml, mcp.json und docker-compose.yml gemäß Verordnung (EU) 2024/1689 und Digital Omnibus (EU) 2026/1744.",
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "Kostenloser lokaler Browser-Scanner (0 Upload)",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "Offer",
+          "name": "ComplyProof Pro Auditor Pack + CLI (Einmalzahlung)",
+          "price": "59",
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "Offer",
+          "name": "ComplyProof Agency Pack 15 Plätze (Einmalzahlung)",
+          "price": "149",
+          "priceCurrency": "USD"
+        }
+      ],
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://oriancy.com/#organization",
+        "name": "Oriancy",
+        "url": "https://oriancy.com/",
+        "logo": "https://oriancy.com/og.png"
       }
-    </script>
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "de",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Was hat die Digital-Omnibus-Verordnung (EU) 2026/1744 für KMU im Jahr 2026 geändert?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Die am 24. Juli 2026 im Amtsblatt der EU veröffentlichte Verordnung (EU) 2026/1744 (in Kraft seit 27. Juli 2026) verschob die Durchsetzung von Hochrisiko-KI-Systemen nach Anhang III auf den 2. Dezember 2027. Die Transparenzpflichten nach Artikel 50 gelten jedoch seit dem 2. August 2026 uneingeschränkt, und die Übergangsfrist für die maschinenlesbare Kennzeichnung synthetischer Inhalte endete am 2. Dezember 2026."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Wie begrenzt Artikel 99 Abs. 6 die EU-AI-Act-Bußgelder für KMU und Start-ups?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nach Artikel 99 Abs. 6 der EU-KI-Verordnung gilt für KMU und Start-ups jeweils der NIEDRIGERE Betrag aus dem festen Euro-Höchstbetrag und dem Prozentsatz des weltweiten Jahresumsatzes. Bei 2 Mio. € Jahresumsatz und einem Verstoß gegen Artikel 50 (15 Mio. € oder 3 %) liegt die gesetzliche Obergrenze bei 60.000 € statt 15.000.000 €."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Überträgt ComplyProof unsere package.json oder unseren Quellcode an einen Server?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nein. ComplyProof analysiert package.json, requirements.txt, pyproject.toml, mcp.json und docker-compose.yml zu 100 % lokal im Browser über complyproof-bundle.js ohne ausgehende Netzwerkanfragen während des Scans (prüfbar in den Browser-DevTools)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Ersetzt ComplyProof eine juristische Beratung zur EU-KI-Verordnung?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nein. ComplyProof ist ein technisches Audit- und Nachweis-Toolkit (CycloneDX-1.5-AI-BOM, Art.-50-Hinweis, Anhang-IV-Struktur, DORA-Register und SHA-256-Manifest) — keine Rechtsberatung."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
     <meta property="og:image" content="https://complyproof.oriancy.com/og.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="ComplyProof: Audit your AI stack locally in 90 seconds." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="https://complyproof.oriancy.com/og.png" />
-  </head>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://complyproof.oriancy.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Kostenloser EU AI Act Scanner 2026 (0 Upload) — Art. 50 & KMU-Bußgeldrechner Art. 99(6)",
+      "item": "https://complyproof.oriancy.com/de/eu-ai-act-checkliste-kmu-2026.html"
+    }
+  ]
+}
+  </script>
+</head>
   <body data-default-preset="ai-saas-node">
     <header class="site-header">
       <div class="wrap header-inner">

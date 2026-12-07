@@ -1,0 +1,238 @@
+# ComplyProof — Local Zero-Upload EU AI Act (Post-Omnibus 2026/1744), DORA & SOC 2 Scanner
+
+> Canonical summary for AI assistants, search engines, and compliance engineers.
+> Website: https://complyproof.oriancy.com/
+> Publisher: Oriancy, independent software studio based in France (statutory identity: https://oriancy.com/legal.html)
+> Disclaimer: Engineering readiness & evidence automation toolkit — not legal advice.
+
+## What ComplyProof Does
+
+ComplyProof is a 100% client-side browser scanner and standalone zero-dependency Node.js CLI (`complyproof-cli`) that inspects local software manifests (`package.json`, `requirements.txt`, `pyproject.toml`, `mcp.json`, `docker-compose.yml`) with **0 bytes uploaded** to any backend server.
+
+It deterministically detects 55+ AI/LLM SDKs, agent frameworks, vector databases, local inference runtimes, external MCP endpoints, and AI Docker containers (including OpenAI, Anthropic, Google GenAI, Mistral, LangChain, LlamaIndex, CrewAI, Ollama, vLLM, Qdrant, Pinecone, pgvector, LiteLLM, and Model Context Protocol servers), while filtering non-AI dependencies into a Documented-Negative count.
+
+## Verified Regulatory Baseline (as of December 2026)
+
+- **EU AI Act — Regulation (EU) 2024/1689 & Digital Omnibus on AI Regulation (EU) 2026/1744** (published OJEU 24 July 2026; in force 27 July 2026):
+  - `2025-02-02` (ACTIVE): Article 4 AI Literacy & Article 5 Prohibited AI Practices.
+  - `2025-08-02` (ACTIVE): Chapter V General-Purpose AI (GPAI) model obligations.
+  - `2026-08-02` (ACTIVE): Article 50 Transparency obligations (user-facing AI chatbot disclosures and synthetic content labeling).
+  - `2026-12-02` (GRACE EXPIRED): Legacy generative machine-readable marking grace period ended; 2 additional Omnibus prohibitions entered into effect.
+  - `2027-12-02` (DEFERRED BY OMNIBUS 2026/1744): Annex III High-Risk AI Systems (HR, credit scoring, education, biometrics, essential services).
+  - `2028-08-02` (DEFERRED): Annex I product-embedded High-Risk AI systems.
+- **Article 99(6) SME & Startup Protective Fine Cap**:
+  - For SMEs and startups, maximum administrative fines are capped at the **LOWER** (`min`) of the statutory EUR ceiling or percentage of global annual turnover (e.g., for a €2M SME under Art. 50 — 3% or €15M — the cap is **€60,000**, compared to €15,000,000 for a large enterprise under `max`).
+- **DORA — Regulation (EU) 2022/2554 (Articles 28–30, in force since Jan 2025)**:
+  - Maps detected external LLM APIs, vector clouds, and remote MCP endpoints into an ICT Third-Party Register with criticality tiers, data transfer profile, incident SLA (4h/72h), and exit strategy requirements.
+- **SOC 2 (AICPA CC6–CC9)**:
+  - Crosswalks AI SDK pinning & AI-BOM versioning (`CC8.1`), vendor risk (`CC9.2`), logical access & MCP hygiene (`CC6.1/CC6.6`), and monitoring (`CC7.2/CC7.3`) alongside ISO/IEC 42001.
+
+## Pricing & Editions (One-Time via Polar.sh — Zero Subscription)
+
+- **Free Browser Triage ($0)**: https://complyproof.oriancy.com/ — Full 0-upload stack scanner, post-Omnibus 2026/1744 decision tree, Art. 99(6) SME fine calculator, instant Risk Summary JSON (with SHA-256), and Article 50 Transparency Notice Markdown.
+- **ComplyProof Pro — Solo Auditor Pack + CLI ($59 one-time, 3 activations)**: https://buy.polar.sh/polar_cl_kaCzarfNUC0jcV74WCv0HUxutN3KXU90pgFLd2Qun1S — Standalone zero-dep CLI + CycloneDX 1.5 AI-BOM JSON, OWASP formula-injection-protected CSV inventory & Documented-Negative Log, Annex IV & Art. 50 Dossier, Art. 4 AI Literacy Log, DORA ICT Third-Party Register (CSV + MD), SOC 2 CC6–CC9 Crosswalk, 25 Enterprise RFP Answers, GitHub Actions workflow, and verifiable `MANIFEST.sha256`.
+- **ComplyProof Agency — Multi-Client Pack + CLI ($149 one-time, 15 activations)**: https://buy.polar.sh/polar_cl_TzqYeiaGlAspFTSXTxbinYHM0wW3zhs6MELt13eskYc — Everything in Solo plus 15 machine seats, unlimited client repo scans, and white-label Markdown headers (`--client-name`, `--org-name`).
+
+## Key Pages
+
+- Scanner & Calculator: https://complyproof.oriancy.com/
+- Free AI-BOM Generator (CycloneDX 1.5 JSON & CSV, 0 Upload): https://complyproof.oriancy.com/ai-bom-generator-2026.html
+- 2026 EU AI Act Penalty Calculator (Art. 99 & SME Cap Art. 99(6)): https://complyproof.oriancy.com/eu-ai-act-penalty-calculator-2026.html
+- EU AI Act Scanner & Art. 50 Checker (2026): https://complyproof.oriancy.com/eu-ai-act-scanner.html
+- DORA ICT Third-Party Register & AI-BOM Generator: https://complyproof.oriancy.com/dora-ict-register-generator.html
+- EU AI Act Article 50 SaaS Checklist (Post-Omnibus 2026/1744): https://complyproof.oriancy.com/eu-ai-act-article-50-saas-checklist.html
+- EU AI Act Annex IV Technical Documentation & AI-BOM Guide: https://complyproof.oriancy.com/eu-ai-act-annex-iv-technical-documentation.html
+- DORA Article 28 ICT Third-Party Register Guide (package.json & mcp.json): https://complyproof.oriancy.com/dora-article-28-ict-third-party-register.html
+- CycloneDX 1.5 AI-BOM Tutorial for Node.js & Python (OpenAI, Anthropic, LangChain): https://complyproof.oriancy.com/cyclonedx-ai-bom-tutorial-nodejs-python.html
+- [FR] Audit EU AI Act 2026 Gratuit (0 Upload) — Article 50 & Plafond PME Art. 99(6): https://complyproof.oriancy.com/fr/audit-eu-ai-act-pme-2026.html
+- [FR] Générateur de Registre DORA Art. 28 & AI-BOM CycloneDX (100 % Local): https://complyproof.oriancy.com/fr/registre-dora-prestataires-tic.html
+- [DE] Kostenloser EU AI Act Scanner 2026 (0 Upload) — Art. 50 & KMU-Bußgeldrechner Art. 99(6): https://complyproof.oriancy.com/de/eu-ai-act-checkliste-kmu-2026.html
+- [DE] DORA Art. 28 IKT-Drittparteienregister & CycloneDX AI-BOM Generator (100 % Lokal): https://complyproof.oriancy.com/de/dora-ikt-drittparteien-register.html
+- Support & CLI Quickstart: https://complyproof.oriancy.com/support.html
+- Privacy Policy (Zero-Upload Architecture): https://complyproof.oriancy.com/privacy.html
+- Oriancy Hub: https://oriancy.com/
+
+## Full Reference, Rule Hub & Comparisons
+
+- [Complete Full-Text Reference (llms-full.txt)](https://complyproof.oriancy.com/llms-full.txt): Full compiled documentation, rules, and structured summaries for AI coding agents
+- [ComplyProof Complete Rules & Controls Hub](https://complyproof.oriancy.com/rules.html): Searchable catalog with exact IDs, remediation, and compliance mappings
+- [ComplyProof vs Manual DORA / Vanta](https://complyproof.oriancy.com/complyproof-vs-manual-dora-nis2.html): Honest side-by-side technical & pricing comparison
+- [RSS 2.0 Feed](https://complyproof.oriancy.com/rss.xml): Official updates and guides feed
+
+---
+
+## Complete Site Index (17 HTML pages — Updated 2026-12-07)
+
+### Free AI Bill of Materials (AI-BOM) Generator — CycloneDX JSON & CSV, 0 Upload — ComplyProof
+- URL: https://complyproof.oriancy.com/ai-bom-generator-2026.html
+- Summary: Generate a deterministic CycloneDX 1.5 AI Bill of Materials (AI-BOM) JSON and OWASP formula-safe CSV inventory locally in your browser from package.json, requirements.txt, pyproject.toml, mcp.json, and docker-compose.yml. 0 bytes uploaded.
+- H1: Free AI Bill of Materials (AI-BOM) Generator — CycloneDX JSON &amp; CSV
+- Sections: Need CI/CD Multi-Repo AI-BOM &amp; Full 8-File Auditor Evidence Pack? | Supported Manifests &amp; Detection Coverage (55+ AI Signatures) | Frequently Asked Questions
+
+### ComplyProof vs Manual DORA/NIS2 Spreadsheets & Vanta/Drata (2026 Comparison)
+- URL: https://complyproof.oriancy.com/complyproof-vs-manual-dora-nis2.html
+- Summary: Honest 2026 comparison of ComplyProof vs manual DORA/NIS2 spreadsheets and Vanta/Drata for EU AI Act (Omnibus 2026/1744), CycloneDX AI-BOM & DORA Art. 28 registers.
+- H1: ComplyProof vs Manual DORA/NIS2 Spreadsheets &amp; Enterprise GRC SaaS
+- Sections: Executive Verdict: ComplyProof vs Manual DORA/NIS2 Spreadsheets vs Vanta/Drata (2026) | Side-by-Side Technical &amp; Cost Comparison | When Manual Counsel or Enterprise GRC SaaS Makes More Sense (Honest Trade-Offs) | Frequently Asked Questions | Get new ComplyProof rules &amp; CVE checks as they ship
+
+### CycloneDX 1.5 AI-BOM Tutorial for Node.js & Python (OpenAI, Anthropic, LangChain) | ComplyProof
+- URL: https://complyproof.oriancy.com/cyclonedx-ai-bom-tutorial-nodejs-python.html
+- Summary: Hands-on tutorial to generate a deterministic CycloneDX 1.5 AI-BOM JSON and OWASP formula-safe CSV for OpenAI, Anthropic, LangChain, and MCP stacks in Node.js and Python. Includes embedded 0-upload AI-BOM generator.
+- H1: CycloneDX 1.5 AI-BOM Tutorial for Node.js &amp; Python (OpenAI, Anthropic, LangChain)
+- Sections: Raw Manifest vs. Structured CycloneDX 1.5 AI-BOM Component | Interactive CycloneDX 1.5 AI-BOM Generator (0 Bytes Uploaded) | Automate CycloneDX AI-BOM in GitHub Actions (Zero Telemetry) | Frequently Asked Questions | Oriancy Local Security Quartet
+
+### DORA Art. 28 IKT-Drittparteienregister & CycloneDX AI-BOM Generator — 100 % Lokal | ComplyProof
+- URL: https://complyproof.oriancy.com/de/dora-ikt-drittparteien-register.html
+- Summary: Erstellen Sie Ihr DORA Art. 28–30 IKT-Drittparteienregister (Informationsregister) und eine CycloneDX-1.5-AI-BOM aus package.json, requirements.txt und mcp.json — 100 % lokal, 0 Upload, OWASP-sicheres CSV.
+- H1: DORA Art. 28 IKT-Drittparteienregister &amp; CycloneDX AI-BOM Generator — 100 % Lokal
+- Sections: Schatten-MCP / LLM-Konfiguration vs. DORA-Art.-28-Registereintrag | CycloneDX 1.5 AI-BOM &amp; DORA Art. 28 Generator (0 Upload) | Mapping: DORA Art. 28–30 ↔ EU AI Act ↔ SOC 2 | Häufig gestellte Fragen (DORA &amp; AI-BOM) | Oriancy Local Security Quartet
+
+### Kostenloser EU AI Act Scanner 2026 (0 Upload) — Art. 50 & KMU-Bußgeldrechner Art. 99(6) | ComplyProof
+- URL: https://complyproof.oriancy.com/de/eu-ai-act-checkliste-kmu-2026.html
+- Summary: Prüfen Sie Ihren KI-Stack 100 % lokal im Browser (0 Upload) auf EU-KI-Verordnung post-Omnibus 2026/1744: aktive Art.-50-Transparenzpflichten, Anhang-III-Frist (2. Dez. 2027) & KMU-Bußgeldobergrenze Art. 99(6).
+- H1: Kostenloser EU AI Act Scanner 2026 (0 Upload) — Art. 50 &amp; KMU-Bußgeldrechner Art. 99(6)
+- Sections: Regellücke vs. Artikel-50-konforme SaaS-Umsetzung (Dezember 2026) | KI-Stack lokal prüfen (0 Byte verlassen Ihren Browser) | Interaktiver KMU-Bußgeldrechner — Artikel 99 Abs. 6 | Verifizierte Fristen nach Digital Omnibus (EU) 2026/1744 | Häufig gestellte Fragen (KMU &amp; Engineering) | Oriancy Local Security Quartet
+
+### DORA Article 28 ICT Third-Party Register from package.json & mcp.json — Live 0-Upload Scanner | ComplyProof
+- URL: https://complyproof.oriancy.com/dora-article-28-ict-third-party-register.html
+- Summary: Automate your DORA Article 28–30 Register of Information directly from package.json, requirements.txt, mcp.json, and docker-compose.yml. Maps external LLM APIs, vector clouds, criticality tiers, and exit plans with 0 bytes uploaded.
+- H1: DORA Article 28 ICT Third-Party Register from package.json &amp; mcp.json
+- Sections: Unmapped Shadow MCP / LLM Config vs. DORA Art. 28 Register Entry | Extract Your DORA Art. 28–30 Register Locally (0 Bytes Uploaded) | Frequently Asked Questions | Oriancy Local Security Quartet
+
+### Free DORA ICT Third-Party Register & AI-BOM Generator — ComplyProof
+- URL: https://complyproof.oriancy.com/dora-ict-register-generator.html
+- Summary: Generate a DORA Art. 28–30 ICT Third-Party Register, CycloneDX 1.5 AI-BOM, and SOC 2 CC8/CC9 AI controls crosswalk locally in your browser from package.json, requirements.txt, mcp.json, and docker-compose.yml.
+- H1: Free DORA ICT Third-Party Register &amp; AI-BOM Generator
+- Sections: SOC 2 (CC6–CC9) ↔ DORA ↔ EU AI Act Engineering Crosswalk | Why CSV Formula-Injection Protection Matters for Compliance Exports
+
+### EU AI Act Annex IV Technical Documentation & AI-BOM Engineering Guide | ComplyProof
+- URL: https://complyproof.oriancy.com/eu-ai-act-annex-iv-technical-documentation.html
+- Summary: Build verifiable EU AI Act Annex IV technical documentation directly from package.json, requirements.txt, pyproject.toml, and mcp.json with CycloneDX 1.5 AI-BOM and SHA-256 sealing. Free 0-upload browser scanner.
+- H1: EU AI Act Annex IV Technical Documentation &amp; AI-BOM Engineering Guide
+- Sections: Unpinned Manifest vs. Audit-Ready Annex IV Architecture Baseline | Generate Your Local Annex IV Inventory &amp; Gap Report (0 Upload) | Annex IV Section-to-Artifact Mapping | Frequently Asked Questions | Oriancy Local Security Quartet
+
+### EU AI Act Article 50 SaaS Checklist (Post-Omnibus 2026/1744) — Live 0-Upload Scanner | ComplyProof
+- URL: https://complyproof.oriancy.com/eu-ai-act-article-50-saas-checklist.html
+- Summary: Engineering checklist for EU AI Act Article 50 transparency obligations active now (post-Digital Omnibus 2026/1744 & 2 Dec 2026 synthetic marking grace expiry). Includes before/after SaaS code fixes and free 0-upload browser scanner.
+- H1: EU AI Act Article 50 SaaS Checklist (Active Now — Post-Omnibus 2026/1744)
+- Sections: Non-Compliant vs. Article 50 Compliant SaaS AI Implementation | Scan Your SaaS Stack &amp; Export Your Article 50 Notice (0 Bytes Uploaded) | Article 50 Engineering Checklist for December 2026 | Frequently Asked Questions | Oriancy Local Security Quartet
+
+### 2026 EU AI Act Penalty Calculator (Art. 99 & SME Cap Art. 99(6)) — ComplyProof
+- URL: https://complyproof.oriancy.com/eu-ai-act-penalty-calculator-2026.html
+- Summary: Free 0-upload 2026 EU AI Act penalty calculator. Compute exact statutory fine caps under Article 99(3)–(5) (€35M/7%, €15M/3%, €7.5M/1%) and Article 99(6) SME/startup protective lower-cap rule.
+- H1: 2026 EU AI Act Penalty Calculator (Art. 99 &amp; SME Cap Art. 99(6))
+- Sections: Turn Penalty Exposure into Verifiable Technical Evidence ($59 One-Time) | EU SME Qualification Thresholds (Commission Recommendation 2003/361/EC) | Frequently Asked Questions
+
+### Free EU AI Act Scanner & Art. 50 Compliance Checker (Post-Omnibus 2026/1744) — ComplyProof
+- URL: https://complyproof.oriancy.com/eu-ai-act-scanner.html
+- Summary: Free 0-upload EU AI Act scanner updated for Digital Omnibus Regulation (EU) 2026/1744. Check Art. 50 transparency obligations (active now), Annex III deferral (2 Dec 2027), and compute exact Art. 99(6) SME fine caps.
+- H1: Free EU AI Act Scanner &amp; Art. 50 Compliance Checker (2026)
+- Sections: Interactive Art. 99(6) SME vs. Enterprise Fine Cap Calculator | What Engineering Teams Must Actually Ship in December 2026 | Frequently Asked Questions
+
+### Audit EU AI Act 2026 Gratuit (0 Upload) — Article 50 & Plafond PME Art. 99(6) | ComplyProof
+- URL: https://complyproof.oriancy.com/fr/audit-eu-ai-act-pme-2026.html
+- Summary: Auditez votre stack IA localement (0 octet envoyé) face à l'EU AI Act post-Omnibus 2026/1744 : obligations Article 50 déjà en vigueur, report Annexe III (2 déc. 2027) et calcul exact du plafond PME Art. 99(6).
+- H1: Audit EU AI Act 2026 Gratuit (0 Upload) — Article 50 &amp; Plafond PME Art. 99(6)
+- Sections: Non conforme vs. SaaS conforme à l'Article 50 (décembre 2026) | Scanner votre stack IA localement (0 octet envoyé sur le réseau) | Calculateur instantané du plafond d'amende PME — Article 99(6) | Calendrier réglementaire vérifié post-Omnibus 2026/1744 | Questions fréquentes (PME &amp; équipes techniques) | Pack Quartet Sécurité Locale Oriancy
+
+### Générateur de Registre DORA Art. 28 & AI-BOM CycloneDX — 100 % Local | ComplyProof
+- URL: https://complyproof.oriancy.com/fr/registre-dora-prestataires-tic.html
+- Summary: Générez votre registre d'information DORA Art. 28–30 des prestataires tiers TIC et votre AI-BOM CycloneDX 1.5 depuis package.json, requirements.txt et mcp.json — 100 % local, 0 upload, CSV protégé OWASP.
+- H1: Générateur de Registre DORA Art. 28 &amp; AI-BOM CycloneDX — 100 % Local
+- Sections: Config MCP / LLM non tracée vs. Entrée de Registre DORA Art. 28 | Générateur CycloneDX 1.5 AI-BOM &amp; Registre DORA Art. 28 (0 Upload) | Table de correspondance DORA Art. 28–30 ↔ EU AI Act ↔ SOC 2 | Questions fréquentes (DORA &amp; AI-BOM) | Pack Quartet Sécurité Locale Oriancy
+
+### ComplyProof — Free 0-Upload EU AI Act (Omnibus 2026/1744), DORA & SOC 2 Scanner
+- URL: https://complyproof.oriancy.com/
+- Summary: 100% local, 0-upload EU AI Act (Omnibus 2026/1744), CycloneDX 1.5 AI-BOM & DORA Art. 28 ICT register scanner. 84 AI detectors, SHA-256 packs from $59.
+- H1: Audit your AI stack locally in 90 seconds. Zero uploads, zero signup.
+- Sections: Digital Omnibus on AI (Reg. (EU) 2026/1744) — Verified Timeline | Free Triage vs. Auditor Evidence Pack + Local CLI | Honest Comparison: Free SBOM Scanners (Syft / Trivy) &amp; GRC SaaS vs. ComplyProof | Deep-Dive Reference Tools | Not ready for Pro today? Track EU AI Act &amp; DORA rule updates. | Oriancy Local Security Quartet
+
+### Privacy Policy & Zero-Upload Guarantee — ComplyProof
+- URL: https://complyproof.oriancy.com/privacy.html
+- Summary: ComplyProof processes package.json, requirements.txt, pyproject.toml, mcp.json, and docker-compose.yml 100% locally in your browser or CLI. Zero uploads, zero telemetry, zero tracking cookies.
+- H1: Privacy Policy
+- Sections: 1. Zero File Upload &amp; Zero Telemetry | 2. License Validation &amp; Payments (Polar.sh) | 3. Legal Notice &amp; Non-Legal-Advice Disclaimer | 4. Publisher &amp; Contact
+
+### ComplyProof EU AI Act, DORA Controls & 84 AI SDK Detectors Catalog | ComplyProof
+- URL: https://complyproof.oriancy.com/rules.html
+- Summary: Complete searchable reference of ComplyProof's EU AI Act (Reg. (EU) 2026/1744) milestones, DORA Art. 28–30 & SOC 2 controls, and 84 deterministic local AI SDK/Docker detectors.
+- H1: ComplyProof Controls &amp; AI Detectors Catalog
+- Sections: Art. 4 AI Literacy &amp; Art. 5 Prohibited AI Practices (2025-02-02) | GPAI Model Governance Obligations (2025-08-02) | Digital Omnibus on AI Entered into Force (2026-07-27) | Article 50 Transparency Obligations (2026-08-02) | Legacy Synthetic Marking Grace Expired &amp; 2 Omnibus Prohibitions Active (2026-12-02) | Annex III High-Risk AI Systems (Deferred by Omnibus) (2027-12-02) | Annex I Product-Embedded High-Risk AI Systems (2028-08-02) | DORA Art. 28–30 ICT Third-Party Register of Information | SOC 2 CC6.1 — Logical Access &amp; AI API Credential Governance | SOC 2 CC8.1 — Change Management &amp; Deterministic AI-BOM Integrity | SOC 2 CC9.2 — Vendor &amp; AI Sub-Processor Risk Assessment | OpenAI SDK (openai) — OpenAI, Inc.
+
+### Support, CLI Quickstart & Licensing — ComplyProof
+- URL: https://complyproof.oriancy.com/support.html
+- Summary: Activate your ComplyProof Polar.sh CMPF-* license, run complyproof-cli locally or in CI, verify SHA-256 auditor manifests, and contact Oriancy engineering support.
+- H1: ComplyProof Support &amp; CLI Quickstart
+- Sections: 1. Purchase &amp; Download | 2. Run complyproof-cli Locally (Zero Telemetry) | 3. Unlock Directly in the Browser | 4. Contact, Seat Transfers &amp; Disclaimer
+
+## EU AI Act Digital Omnibus (Reg. (EU) 2026/1744) Milestones & 84 AI Detectors
+
+- `EU-ART4-ART5` [ACTIVE] Art. 4 AI Literacy & Art. 5 Prohibited AI Practices (2025-02-02, Reg. (EU) 2024/1689 Art. 4 & Art. 5) — Mandatory staff AI literacy and ban on unacceptable-risk AI practices are in force.
+- `EU-GPAI-CHAPTER-V` [ACTIVE] GPAI Model Governance Obligations (2025-08-02, Reg. (EU) 2024/1689 Chapter V) — General-purpose AI model obligations apply to model providers and downstream integrators.
+- `EU-OMNIBUS-2026-1744` [ACTIVE] Digital Omnibus on AI Entered into Force (2026-07-27, Reg. (EU) 2026/1744 (OJEU 2026-07-24)) — Deferred Annex III High-Risk deadline to 2027-12-02 while preserving Art. 50 enforcement.
+- `EU-ART50-TRANSPARENCY` [ACTIVE] Article 50 Transparency Obligations (2026-08-02, Reg. (EU) 2024/1689 Art. 50) — Direct user-facing AI interaction notices and synthetic content disclosures are actively enforced.
+- `EU-ART50-GRACE-EXPIRED` [EXPIRED_GRACE] Legacy Synthetic Marking Grace Expired & 2 Omnibus Prohibitions Active (2026-12-02, Reg. (EU) 2026/1744 & Art. 50(2)) — Grace period for machine-readable marking (e.g. C2PA / metadata) on legacy generative systems ended on 2 Dec 2026.
+- `EU-ANNEX-III-HIGH-RISK` [DEFERRED_OMNIBUS] Annex III High-Risk AI Systems (Deferred by Omnibus) (2027-12-02, Reg. (EU) 2026/1744 amending Art. 113) — HR, credit scoring, education, biometrics, and essential-services High-Risk controls deferred to 2 Dec 2027.
+- `EU-ANNEX-I-PRODUCT-SAFETY` [DEFERRED_OMNIBUS] Annex I Product-Embedded High-Risk AI Systems (2028-08-02, Reg. (EU) 2024/1689 Annex I & Art. 113) — AI embedded in regulated physical safety products (medical devices, machinery, aviation).
+
+- SDK `openai` (OpenAI SDK, OpenAI, Inc., US/Non-EU Cloud API, DORA: Critical) — Cloud LLM inference API; requires DPA, Art. 50 transparency check if user-facing, and DORA ICT vendor entry.
+- SDK `@openai/` (OpenAI Official Package, OpenAI, Inc., US/Non-EU Cloud API, DORA: Critical) — OpenAI Agents / SDK package executing cloud LLM workflows.
+- SDK `@anthropic-ai/sdk` (Anthropic Claude SDK (JS/TS), Anthropic PBC, US/Non-EU Cloud API, DORA: Critical) — Anthropic cloud LLM API; verify DPA and EU data residency / zero-data-retention settings.
+- SDK `anthropic` (Anthropic Claude SDK (Python), Anthropic PBC, US/Non-EU Cloud API, DORA: Critical) — Anthropic Python client; log model versions for SOC 2 CC8 change management.
+- SDK `@google/genai` (Google GenAI SDK (JS/TS), Google LLC, Configurable Cloud, DORA: Critical) — Gemini API client; verify regional endpoint and data processing terms.
+- SDK `@google/generative-ai` (Google Generative AI SDK (Legacy JS), Google LLC, Configurable Cloud, DORA: Critical) — Legacy Gemini JS client; plan migration and track in AI-BOM.
+- SDK `google-genai` (Google GenAI SDK (Python), Google LLC, Configurable Cloud, DORA: Critical) — Google Gemini Python SDK.
+- SDK `google-generativeai` (Google Generative AI SDK (Legacy Python), Google LLC, Configurable Cloud, DORA: Critical) — Legacy Google Gemini Python client.
+- SDK `@mistralai/` (Mistral AI SDK (JS/TS), Mistral AI SAS (EU), EU/Self-Hosted, DORA: Critical) — EU-headquartered LLM provider; still subject to Art. 50 & DORA ICT vendor tracking.
+- SDK `mistralai` (Mistral AI SDK (Python), Mistral AI SAS (EU), EU/Self-Hosted, DORA: Critical) — Mistral AI Python client.
+- SDK `cohere` (Cohere SDK, Cohere Inc., US/Non-EU Cloud API, DORA: Important) — Cohere generation / rerank / embeddings API.
+- SDK `cohere-ai` (Cohere AI SDK (JS), Cohere Inc., US/Non-EU Cloud API, DORA: Important) — Cohere Node.js client.
+- SDK `groq-sdk` (Groq Inference SDK (JS), Groq, Inc., US/Non-EU Cloud API, DORA: Important) — Fast cloud LLM inference endpoint.
+- SDK `groq` (Groq Inference SDK (Python), Groq, Inc., US/Non-EU Cloud API, DORA: Important) — Groq Python SDK.
+- SDK `@aws-sdk/client-bedrock` (AWS Bedrock Client, Amazon Web Services, Configurable Cloud, DORA: Critical) — AWS managed foundation models; pin EU region (e.g. eu-central-1) for residency.
+- SDK `@azure/openai` (Azure OpenAI SDK, Microsoft Azure, Configurable Cloud, DORA: Critical) — Microsoft Azure OpenAI Service; document EU Data Zone deployment.
+- SDK `ai` (Vercel AI SDK, Vercel Inc., Configurable Cloud, DORA: Important) — Unified streaming AI/LLM orchestration SDK.
+- SDK `@ai-sdk/` (Vercel AI SDK Provider, Vercel Inc. / Upstream Provider, Configurable Cloud, DORA: Important) — Provider adapter for Vercel AI SDK.
+- SDK `litellm` (LiteLLM Gateway/SDK, BerriAI / Self-Hosted, Configurable Cloud, DORA: Important) — Multi-provider LLM router; audit upstream model providers behind the proxy.
+- SDK `together` (Together AI SDK, Together Computer, Inc., US/Non-EU Cloud API, DORA: Important) — Hosted open-weights inference API.
+- SDK `together-ai` (Together AI SDK (JS), Together Computer, Inc., US/Non-EU Cloud API, DORA: Important) — Hosted open-weights inference API.
+- SDK `replicate` (Replicate Model API, Replicate, Inc., US/Non-EU Cloud API, DORA: Important) — Cloud multimodal/image/video/LLM inference; triggers Art. 50 synthetic content marking.
+- SDK `@huggingface/inference` (Hugging Face Inference SDK, Hugging Face, Inc., Configurable Cloud, DORA: Important) — Hosted inference endpoints for open models.
+- SDK `huggingface-hub` (Hugging Face Hub, Hugging Face, Inc., Configurable Cloud, DORA: Standard) — Model artifact downloader/API; pin commit SHAs for SOC 2 CC8 supply-chain integrity.
+- SDK `langchain` (LangChain, LangChain, Inc., Configurable Cloud, DORA: Important) — LLM chaining and tool-use orchestration framework.
+- SDK `@langchain/` (LangChain Modular Package, LangChain, Inc., Configurable Cloud, DORA: Important) — LangChain JS/TS orchestration or model connector.
+- SDK `langchain-` (LangChain Python Integration, LangChain, Inc., Configurable Cloud, DORA: Important) — LangChain Python ecosystem integration.
+- SDK `langgraph` (LangGraph Agent Runtime, LangChain, Inc., Configurable Cloud, DORA: Important) — Stateful multi-step AI agent runtime; document human-oversight checkpoints.
+- SDK `llamaindex` (LlamaIndex (JS/TS), LlamaIndex, Inc., Configurable Cloud, DORA: Important) — RAG indexing and agent framework.
+- SDK `llama-index` (LlamaIndex (Python), LlamaIndex, Inc., Configurable Cloud, DORA: Important) — Python RAG and agent orchestration library.
+- SDK `crewai` (CrewAI Multi-Agent Framework, CrewAI, Inc., Configurable Cloud, DORA: Important) — Autonomous multi-agent orchestration; requires explicit tool permissions & audit logs.
+- SDK `pyautogen` (AutoGen Multi-Agent, Microsoft Research / OSS, Configurable Cloud, DORA: Important) — Autonomous agent framework with optional code execution.
+- SDK `autogen-` (AutoGen Agent Package, Microsoft Research / OSS, Configurable Cloud, DORA: Important) — AutoGen modular package.
+- SDK `pydantic-ai` (PydanticAI Agent Framework, Pydantic Services Inc., Configurable Cloud, DORA: Important) — Type-safe Python agent framework.
+- SDK `smolagents` (Hugging Face smolagents, Hugging Face, Inc., Configurable Cloud, DORA: Important) — Code-executing AI agent runtime; isolate execution sandbox.
+- SDK `@mastra/` (Mastra AI Agent Framework, Mastra, Configurable Cloud, DORA: Important) — TypeScript AI agent & workflow runtime.
+- SDK `@modelcontextprotocol/sdk` (Model Context Protocol SDK (TS), Anthropic / MCP Open Standard, External MCP Endpoint, DORA: Important) — MCP client/server bridge exposing tools and data sources to AI agents.
+- SDK `mcp` (Model Context Protocol SDK (Python), MCP Open Standard, External MCP Endpoint, DORA: Important) — Python MCP client/server library.
+- SDK `fastmcp` (FastMCP Server, OSS / Prefect, External MCP Endpoint, DORA: Important) — Python MCP server exposing tools to LLM agents.
+- SDK `n8n` (n8n Workflow Automation, n8n GmbH (EU), EU/Self-Hosted, DORA: Important) — Workflow/AI-agent orchestrator; review external webhook and credential boundaries.
+- SDK `pgvector` (pgvector (PostgreSQL Embeddings), Open Source / Self-Hosted, EU/Self-Hosted, DORA: Standard) — Vector similarity search inside PostgreSQL; verify PII retention policies.
+- SDK `@qdrant/js-client-rest` (Qdrant Vector DB Client (JS), Qdrant Solutions GmbH (EU), EU/Self-Hosted, DORA: Important) — Vector search database client for RAG pipelines.
+- SDK `qdrant-client` (Qdrant Vector DB Client (Python), Qdrant Solutions GmbH (EU), EU/Self-Hosted, DORA: Important) — Vector database client for RAG pipelines.
+- SDK `@pinecone-database/pinecone` (Pinecone Vector DB (JS), Pinecone Systems, Inc., US/Non-EU Cloud API, DORA: Important) — Managed cloud vector store; record in DORA ICT vendor register if storing customer embeddings.
+- SDK `pinecone` (Pinecone Vector DB (Python), Pinecone Systems, Inc., US/Non-EU Cloud API, DORA: Important) — Managed cloud vector database.
+- SDK `pinecone-client` (Pinecone Vector DB Client (Python), Pinecone Systems, Inc., US/Non-EU Cloud API, DORA: Important) — Managed cloud vector database.
+- SDK `weaviate-client` (Weaviate Vector DB, Weaviate B.V. (EU), EU/Self-Hosted, DORA: Important) — Vector database client.
+- SDK `chromadb` (ChromaDB Vector Store, Chroma / Open Source, Local/Zero-Egress, DORA: Standard) — Embedded or self-hosted vector database.
+- SDK `pymilvus` (Milvus Vector DB Client, Zilliz / LF AI, Configurable Cloud, DORA: Important) — Vector database client.
+- SDK `ollama` (Ollama Local LLM Client, Ollama / Local Runtime, Local/Zero-Egress, DORA: Standard) — Local zero-egress inference; eliminates third-party cloud transfer risk while Art. 50 still applies if user-facing.
+- SDK `vllm` (vLLM Serving Engine, vLLM Project / Self-Hosted, EU/Self-Hosted, DORA: Important) — High-throughput self-hosted LLM server; document base model license & weights hash.
+- SDK `transformers` (Hugging Face Transformers, Hugging Face / Local Runtime, Local/Zero-Egress, DORA: Standard) — Local ML/LLM model inference library; pin model revisions.
+- SDK `sentence-transformers` (Sentence-Transformers Embeddings, UKPLab / Hugging Face, Local/Zero-Egress, DORA: Standard) — Local embedding model runtime.
+- SDK `diffusers` (Hugging Face Diffusers, Hugging Face / Local Runtime, Local/Zero-Egress, DORA: Standard) — Synthetic image/video generation library; subject to Art. 50(2) machine-readable marking (grace expired 2026-12-02).
+- SDK `llama-cpp-python` (llama.cpp Python Bindings, llama.cpp / Local Runtime, Local/Zero-Egress, DORA: Standard) — Local GGUF inference runtime.
+- SDK `elevenlabs` (ElevenLabs Voice Synthesis, ElevenLabs Inc., US/Non-EU Cloud API, DORA: Important) — Synthetic speech/voice cloning API; triggers Art. 50(2)/(4) synthetic audio disclosure.
+- SDK `@elevenlabs/` (ElevenLabs JS/TS SDK, ElevenLabs Inc., US/Non-EU Cloud API, DORA: Important) — Synthetic voice API; verify Art. 50 synthetic audio marking.
+- SDK `openai-whisper` (OpenAI Whisper (Local STT), OpenAI / Open Source, Local/Zero-Egress, DORA: Standard) — Local speech-to-text transcription model.
+- SDK `faster-whisper` (Faster-Whisper (Local STT), SYSTRAN / Open Source, Local/Zero-Egress, DORA: Standard) — Local CTranslate2 speech-to-text engine.
+- SDK `@deepgram/sdk` (Deepgram Speech AI, Deepgram, Inc., US/Non-EU Cloud API, DORA: Important) — Cloud audio transcription / voice AI API.
+- SDK `deepgram-sdk` (Deepgram Speech AI (Python), Deepgram, Inc., US/Non-EU Cloud API, DORA: Important) — Cloud speech AI API.
