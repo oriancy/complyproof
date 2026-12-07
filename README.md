@@ -91,4 +91,4 @@ npm audit --omit=dev
 
 MIT License — see [LICENSE](LICENSE).
 
-Sébastien Borne — EI (d/b/a [Oriancy](https://oriancy.com/)) · SIREN 889 882 015 · Saint-Symphorien-d'Ozon, 69360, France · `support@oriancy.com`
+Published by [Oriancy](https://oriancy.com/) · [Legal notice](https://oriancy.com/legal.html) · `support@oriancy.com`

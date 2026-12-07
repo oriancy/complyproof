@@ -171,8 +171,10 @@ nav.top-nav a[aria-current="page"] {
 }
 
 /* Main */
+main.wrap,
 main {
-  padding: 40px 0 64px;
+  padding-top: 40px;
+  padding-bottom: 64px;
 }
 
 .kicker {
@@ -702,8 +704,10 @@ footer.site-footer {
     display: none;
   }
 
+  main.wrap,
   main {
-    padding: 16px 0 44px;
+    padding-top: 16px;
+    padding-bottom: 44px;
   }
 
   .kicker {
