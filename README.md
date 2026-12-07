@@ -32,6 +32,31 @@ node dist/cli.js . --free --json
 
 For Pro / Agency teams (full 8-file Auditor Pack + verifiable FIPS 180-4 `MANIFEST.sha256`):
 
+### GitHub Action & `pre-commit`
+
+Use the built-in `action.yml` in any workflow (Node 20 native, 0 external action dependencies):
+
+```yaml
+- name: ComplyProof EU AI Act & AI-BOM Audit
+  uses: sebastienborne42/complyproof@v1 # pin to full 40-char commit SHA in production
+  with:
+    path: "."
+    sector: "general-saas"
+    out: "./complyproof-out"
+    # Optional Pro input for full 8-file SHA-256 Auditor Pack:
+    # license-key: ${{ secrets.COMPLYPROOF_LICENSE_KEY }}
+```
+
+Or enable shift-left scanning via `.pre-commit-config.yaml`:
+
+```yaml
+repos:
+  - repo: https://github.com/sebastienborne42/complyproof
+    rev: v1.0.0
+    hooks:
+      - id: complyproof
+```
+
 ```bash
 COMPLYPROOF_LICENSE_KEY="CMPF-..." node dist/cli.js . --pro --chatbot --financial --out ./auditor-pack
 node dist/cli.js --verify-manifest ./auditor-pack

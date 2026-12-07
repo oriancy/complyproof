@@ -1,5 +1,5 @@
 {
-  "name": "complyproof",
+  "name": "@oriancy/complyproof",
   "version": "1.0.0",
   "description": "100% local, zero-telemetry EU AI Act (post-Digital Omnibus 2026/1744), DORA ICT Third-Party Register & SOC 2 AI readiness scanner, AI-BOM generator, and auditor pack CLI.",
   "license": "MIT",
@@ -8,19 +8,29 @@
     "type": "git",
     "url": "https://github.com/sebastienborne42/complyproof"
   },
-  "author": "Oriancy (Sébastien Borne — EI)",
+  "author": "Oriancy",
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "dist/cli.js",
+    "README.md",
+    "LICENSE"
+  ],
   "engines": {
     "node": ">=20.0.0"
   },
   "bin": {
+    "complyproof": "./dist/cli.js",
     "complyproof-cli": "./dist/cli.js"
   },
   "scripts": {
     "typecheck": "tsc --noEmit",
     "build:core": "esbuild src/index.ts --bundle --main-fields=module,main --outfile=dist/core.cjs --format=cjs --platform=node --target=node20",
     "build:cli": "esbuild src/cli/index.ts --bundle --minify --main-fields=module,main --outfile=dist/cli.js --format=cjs --platform=node --target=node20 --banner:js=\"#!/usr/bin/env node\"",
+    "build:action": "esbuild src/action/index.ts --bundle --minify --main-fields=module,main --outfile=dist/action.js --format=cjs --platform=node --target=node20",
     "build:web": "esbuild src/web/browserEngine.ts --bundle --minify --main-fields=browser,module,main --outfile=site/complyproof-bundle.js --format=iife --global-name=ComplyProof --platform=browser --target=es2020",
-    "build": "npm run build:core && npm run build:cli && npm run build:web",
+    "build": "npm run build:core && npm run build:cli && npm run build:action && npm run build:web",
     "test": "npm run build && node --test tests/*.test.mjs"
   },
   "devDependencies": {

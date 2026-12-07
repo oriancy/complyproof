@@ -1,0 +1,7 @@
+- id: complyproof
+  name: ComplyProof EU AI Act & AI-BOM Check
+  description: 100% local, zero-telemetry AI SDK discovery, EU AI Act risk classification & DORA/SOC 2 readiness check.
+  entry: complyproof-cli .
+  language: node
+  files: (?i)(package\.json$|requirements.*\.txt$|pyproject\.toml$|mcp\.json$|claude_desktop_config\.json$|docker-compose.*\.ya?ml$)
+  pass_filenames: false

@@ -6,6 +6,7 @@
 
   let activeFiles = [];
   let lastReport = null;
+  let activePreviewTab = "aibom";
 
   function $(id) {
     return document.getElementById(id);
@@ -226,6 +227,106 @@
       downloadText("article-50-transparency-notice.md", md, "text/markdown;charset=utf-8");
       if ($("cp-export-status")) $("cp-export-status").textContent = "Downloaded article-50-transparency-notice.md.";
     });
+
+    renderProPreview(report);
+  }
+
+  function renderProPreview(report) {
+    const proPreviewEl = $("pro-preview-shell");
+    if (!proPreviewEl || !report || typeof CP.generateProAuditorPack !== "function") return;
+    proPreviewEl.hidden = false;
+
+    const pack = CP.generateProAuditorPack(report, {
+      clientName: report.projectName,
+      organizationName: "Preview Mode",
+      licenseKeyMasked: "CMPF-****-PREVIEW",
+    });
+
+    const aiBomFile = pack.files.find((f) => f.path === "01-ai-bom-cyclonedx.json");
+    const dossierFile = pack.files.find((f) => f.path === "02-eu-ai-act-annex-iv-and-art50.md");
+
+    const truncateLines = (text, maxLines, label) => {
+      const lines = String(text || "").split("\n");
+      if (lines.length <= maxLines) return text;
+      return lines.slice(0, maxLines).join("\n") + `\n\n... (+${lines.length - maxLines} more lines in full Pro ${label})`;
+    };
+
+    const aiBomSnippet = truncateLines(aiBomFile ? aiBomFile.content : "{}", 30, "CycloneDX 1.5 AI-BOM");
+    const dossierSnippet = truncateLines(dossierFile ? dossierFile.content : "", 26, "EU AI Act Annex IV & Art. 50 Dossier");
+    const manifestSnippet = pack.manifestContent || "";
+
+    const content =
+      activePreviewTab === "aibom"
+        ? aiBomSnippet
+        : activePreviewTab === "dossier"
+          ? dossierSnippet
+          : manifestSnippet;
+
+    proPreviewEl.innerHTML = "";
+
+    const head = document.createElement("div");
+    head.className = "pro-preview-head";
+    const titleWrap = document.createElement("div");
+    const h3 = document.createElement("h3");
+    h3.textContent = "Preview Pro Output — Generated Live from Your Scan";
+    const sub = document.createElement("p");
+    sub.className = "pro-preview-sub";
+    sub.textContent =
+      "Inspect the exact CycloneDX 1.5 AI-BOM, EU AI Act Annex IV & DORA dossier, and 8-file SHA-256 manifest unlocked by ComplyProof Pro ($59 Solo / $149 Agency).";
+    titleWrap.appendChild(h3);
+    titleWrap.appendChild(sub);
+    head.appendChild(titleWrap);
+    proPreviewEl.appendChild(head);
+
+    const tabs = document.createElement("div");
+    tabs.className = "pro-preview-tabs";
+    tabs.setAttribute("role", "tablist");
+    const tabDefs = [
+      { id: "aibom", label: "CycloneDX 1.5 AI-BOM (.json)" },
+      { id: "dossier", label: "EU AI Act Annex IV & Art. 50 (.md)" },
+      { id: "manifest", label: "MANIFEST.sha256 (8-File Seal)" },
+    ];
+    for (const td of tabDefs) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "pro-tab-btn" + (activePreviewTab === td.id ? " is-active" : "");
+      btn.setAttribute("role", "tab");
+      btn.setAttribute("aria-selected", activePreviewTab === td.id ? "true" : "false");
+      btn.textContent = td.label;
+      btn.addEventListener("click", () => {
+        activePreviewTab = td.id;
+        renderProPreview(lastReport);
+      });
+      tabs.appendChild(btn);
+    }
+    proPreviewEl.appendChild(tabs);
+
+    const pre = document.createElement("pre");
+    pre.className = "pro-preview-code";
+    pre.textContent = content;
+    proPreviewEl.appendChild(pre);
+
+    const foot = document.createElement("div");
+    foot.className = "pro-preview-foot";
+    const note = document.createElement("span");
+    note.textContent = "One-time Polar.sh license (MoR VAT invoice, 0 subscription, 14-day refund).";
+    const ctaWrap = document.createElement("div");
+    ctaWrap.className = "pro-preview-cta";
+
+    const soloA = document.createElement("a");
+    soloA.className = "btn btn-secondary btn-sm";
+    soloA.href = "https://buy.polar.sh/polar_cl_kaCzarfNUC0jcV74WCv0HUxutN3KXU90pgFLd2Qun1S";
+    soloA.textContent = "Unlock Solo ($59)";
+    const teamA = document.createElement("a");
+    teamA.className = "btn btn-primary btn-sm";
+    teamA.href = "https://buy.polar.sh/polar_cl_TzqYeiaGlAspFTSXTxbinYHM0wW3zhs6MELt13eskYc";
+    teamA.textContent = "Unlock Agency ($149 · Expense-Ready)";
+    ctaWrap.appendChild(soloA);
+    ctaWrap.appendChild(teamA);
+
+    foot.appendChild(note);
+    foot.appendChild(ctaWrap);
+    proPreviewEl.appendChild(foot);
   }
 
   function runLocalAudit() {

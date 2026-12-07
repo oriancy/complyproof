@@ -1,0 +1,47 @@
+name: "ComplyProof EU AI Act, AI-BOM & DORA Auditor"
+description: "100% local, zero-telemetry EU AI Act (2026/1744), CycloneDX AI-BOM, DORA ICT Register & SOC 2 AI readiness auditor."
+author: "Oriancy"
+
+branding:
+  icon: "file-text"
+  color: "purple"
+
+inputs:
+  path:
+    description: "Repository root or manifest file path to scan (package.json, requirements.txt, pyproject.toml, mcp.json, docker-compose)"
+    required: false
+    default: "."
+  project:
+    description: "Optional project or AI system name for reports"
+    required: false
+    default: ""
+  sector:
+    description: "Industry sector: general-saas, financial-services, healthcare, hr-recruitment, education, critical-infrastructure, public-sector"
+    required: false
+    default: "general-saas"
+  out:
+    description: "Output directory for generated compliance artifacts (Free summary or Pro 8-file Auditor Pack + MANIFEST.sha256)"
+    required: false
+    default: "./complyproof-out"
+  fail-on:
+    description: "Fail the workflow on compliance gaps: error, warning, or none"
+    required: false
+    default: "none"
+  license-key:
+    description: "Optional Polar.sh ComplyProof Pro/Agency license key (CMPF-...) to generate the full 8-file SHA-256 Auditor Pack"
+    required: false
+    default: ""
+
+outputs:
+  risk-tier:
+    description: "Classified EU AI Act risk tier"
+  readiness-score:
+    description: "Overall compliance readiness score (0-100)"
+  findings-count:
+    description: "Number of compliance gaps identified"
+  out-dir:
+    description: "Directory containing generated compliance artifacts"
+
+runs:
+  using: "node20"
+  main: "dist/action.js"
