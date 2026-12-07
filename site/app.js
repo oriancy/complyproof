@@ -257,6 +257,22 @@
     renderProPreview(report);
   }
 
+  const PREVIEW_LINE_LIMIT = 3;
+  const POLAR_SOLO_URL = "https://buy.polar.sh/polar_cl_kaCzarfNUC0jcV74WCv0HUxutN3KXU90pgFLd2Qun1S";
+  const POLAR_AGENCY_URL = "https://buy.polar.sh/polar_cl_TzqYeiaGlAspFTSXTxbinYHM0wW3zhs6MELt13eskYc";
+  const POLAR_QUARTET_URL = "https://buy.polar.sh/polar_cl_xiP6MgTNEa7FvtiUf53Vh8FB3UvMM1QYjR0mH0VbT6Y";
+
+  function slicePreviewLines(fullText, maxLines) {
+    const allLines = String(fullText || "").split("\n");
+    const visible = allLines.slice(0, maxLines);
+    const hiddenLines = Math.max(0, allLines.length - visible.length);
+    return {
+      previewText: visible.join("\n"),
+      totalLines: allLines.length,
+      hiddenLines,
+    };
+  }
+
   function renderProPreview(report) {
     const proPreviewEl = $("pro-preview-shell");
     if (!proPreviewEl || !report || typeof CP.generateProAuditorPack !== "function") return;
@@ -271,22 +287,13 @@
     const aiBomFile = pack.files.find((f) => f.path === "01-ai-bom-cyclonedx.json");
     const dossierFile = pack.files.find((f) => f.path === "02-eu-ai-act-annex-iv-and-art50.md");
 
-    const truncateLines = (text, maxLines, label) => {
-      const lines = String(text || "").split("\n");
-      if (lines.length <= maxLines) return text;
-      return lines.slice(0, maxLines).join("\n") + `\n\n... (+${lines.length - maxLines} more lines in full Pro ${label})`;
-    };
-
-    const aiBomSnippet = truncateLines(aiBomFile ? aiBomFile.content : "{}", 30, "CycloneDX 1.5 AI-BOM");
-    const dossierSnippet = truncateLines(dossierFile ? dossierFile.content : "", 26, "EU AI Act Annex IV & Art. 50 Dossier");
-    const manifestSnippet = pack.manifestContent || "";
-
-    const content =
+    const fullContent =
       activePreviewTab === "aibom"
-        ? aiBomSnippet
+        ? (aiBomFile ? aiBomFile.content : "{}")
         : activePreviewTab === "dossier"
-          ? dossierSnippet
-          : manifestSnippet;
+          ? (dossierFile ? dossierFile.content : "")
+          : (pack.manifestContent || "");
+    const sliced = slicePreviewLines(fullContent, PREVIEW_LINE_LIMIT);
 
     proPreviewEl.innerHTML = "";
 
@@ -294,11 +301,13 @@
     head.className = "pro-preview-head";
     const titleWrap = document.createElement("div");
     const h3 = document.createElement("h3");
-    h3.textContent = "Preview Pro Output — Generated Live from Your Scan";
+    h3.textContent = "Preview Pro Output (First 3 Lines) — Generated Live from Your Scan";
     const sub = document.createElement("p");
     sub.className = "pro-preview-sub";
     sub.textContent =
-      "Inspect the exact CycloneDX 1.5 AI-BOM, EU AI Act Annex IV & DORA dossier, and 8-file SHA-256 manifest unlocked by ComplyProof Pro ($59 Solo / $149 Agency).";
+      report.gaps.length > 0
+        ? `${report.scan.components.length} AI component(s) & ${report.gaps.length} priority compliance gap(s) detected — ComplyProof Pro exports the full 8-file CycloneDX 1.5 AI-BOM, EU AI Act Annex IV & DORA Register pack ($59 one-time).`
+        : "Browser diagnostics above stay 100% free and instant. Full CycloneDX 1.5 AI-BOM, EU AI Act Annex IV & DORA dossier, and 8-file SHA-256 manifest are unlocked with ComplyProof Pro.";
     titleWrap.appendChild(h3);
     titleWrap.appendChild(sub);
     head.appendChild(titleWrap);
@@ -318,6 +327,7 @@
       btn.className = "pro-tab-btn" + (activePreviewTab === td.id ? " is-active" : "");
       btn.setAttribute("role", "tab");
       btn.setAttribute("aria-selected", activePreviewTab === td.id ? "true" : "false");
+      btn.setAttribute("data-pro-tab", td.id);
       btn.textContent = td.label;
       btn.addEventListener("click", () => {
         activePreviewTab = td.id;
@@ -329,31 +339,88 @@
 
     const pre = document.createElement("pre");
     pre.className = "pro-preview-code";
-    pre.textContent = content;
+    pre.setAttribute("data-testid", "pro-preview-code");
+    pre.textContent = sliced.previewText;
     proPreviewEl.appendChild(pre);
 
-    const foot = document.createElement("div");
-    foot.className = "pro-preview-foot";
-    const note = document.createElement("span");
-    note.textContent = "One-time Polar.sh license (MoR VAT invoice, 0 subscription, 14-day refund).";
-    const ctaWrap = document.createElement("div");
-    ctaWrap.className = "pro-preview-cta";
+    const gateBox = document.createElement("div");
+    gateBox.className = "pro-gate-box";
+    gateBox.setAttribute("data-testid", "pro-export-gate");
+
+    const gateMeta = document.createElement("div");
+    gateMeta.className = "pro-gate-meta";
+    const gateSummary = document.createElement("span");
+    const gateBadge = document.createElement("span");
+    gateBadge.className = "pro-gate-badge";
+    gateBadge.textContent = "Pro Export";
+    gateSummary.appendChild(gateBadge);
+
+    const tabLabel =
+      activePreviewTab === "aibom"
+        ? "CycloneDX 1.5 AI-BOM"
+        : activePreviewTab === "dossier"
+          ? "EU AI Act Annex IV & Art. 50 Dossier"
+          : "MANIFEST.sha256";
+    gateSummary.appendChild(
+      document.createTextNode(
+        `Showing first ${PREVIEW_LINE_LIMIT} of ${sliced.totalLines} ${tabLabel} lines (${report.scan.components.length} AI component(s), ${report.gaps.length} gap(s)). +${sliced.hiddenLines} lines locked in browser preview.`
+      )
+    );
+    gateMeta.appendChild(gateSummary);
+    gateBox.appendChild(gateMeta);
+
+    const actions = document.createElement("div");
+    actions.className = "pro-gate-actions";
 
     const soloA = document.createElement("a");
-    soloA.className = "btn btn-secondary btn-sm";
-    soloA.href = "https://buy.polar.sh/polar_cl_kaCzarfNUC0jcV74WCv0HUxutN3KXU90pgFLd2Qun1S";
-    soloA.textContent = "Unlock Solo ($59)";
-    const teamA = document.createElement("a");
-    teamA.className = "btn btn-primary btn-sm";
-    teamA.href = "https://buy.polar.sh/polar_cl_TzqYeiaGlAspFTSXTxbinYHM0wW3zhs6MELt13eskYc";
-    teamA.textContent = "Unlock Agency ($149 · Expense-Ready)";
-    ctaWrap.appendChild(soloA);
-    ctaWrap.appendChild(teamA);
+    soloA.className = "btn btn-primary btn-sm";
+    soloA.href = POLAR_SOLO_URL;
+    soloA.rel = "noopener";
+    soloA.setAttribute("data-cta", "scanner-unlock-pro-59");
+    soloA.textContent = "Unlock Full 8-File Auditor Pack — $59";
 
-    foot.appendChild(note);
-    foot.appendChild(ctaWrap);
-    proPreviewEl.appendChild(foot);
+    const agencyA = document.createElement("a");
+    agencyA.className = "btn btn-secondary btn-sm";
+    agencyA.href = POLAR_AGENCY_URL;
+    agencyA.rel = "noopener";
+    agencyA.setAttribute("data-cta", "scanner-unlock-pro-149");
+    agencyA.textContent = "Agency (Unlimited Audits) — $149";
+
+    const quartetA = document.createElement("a");
+    quartetA.className = "btn btn-secondary btn-sm";
+    quartetA.href = POLAR_QUARTET_URL;
+    quartetA.rel = "noopener";
+    quartetA.textContent = "All 4 DevSecOps Tools — $139";
+
+    actions.appendChild(soloA);
+    actions.appendChild(agencyA);
+    actions.appendChild(quartetA);
+    gateBox.appendChild(actions);
+
+    const guarantee = document.createElement("p");
+    guarantee.className = "pro-gate-guarantee";
+    guarantee.textContent =
+      "One-time payment via Polar.sh (no subscription) · Instant MoR VAT invoice · 14-day money-back guarantee · Includes offline CLI, GitHub Action & pre-commit hook.";
+    gateBox.appendChild(guarantee);
+    proPreviewEl.appendChild(gateBox);
   }
+
+  // Dynamic local checklist enrichment for waitlist.js v2 (0 bytes uploaded)
+  window.OriancyUnlockProviders = window.OriancyUnlockProviders || {};
+  window.OriancyUnlockProviders.complyproof = ({ email, defaultPack }) => {
+    const base = defaultPack.buildMarkdown();
+    if (!lastReport) {
+      return `${base}\n\n---\nPrepared locally for: ${email}\n`;
+    }
+    const summaryBlock = [
+      "## Your Local Browser Compliance Snapshot (0 Bytes Uploaded)",
+      `- **Readiness Score**: ${lastReport.readinessScore.overall}/100 (EU AI Act ${lastReport.readinessScore.euAiAct} · DORA ${lastReport.readinessScore.dora} · SOC 2 ${lastReport.readinessScore.soc2})`,
+      `- **EU AI Act Tier**: ${lastReport.classification.riskTier}`,
+      `- **AI Components Detected**: ${lastReport.scan.components.length} (${lastReport.gaps.length} priority remediation gap(s))`,
+      "",
+    ].join("\n");
+    return `${summaryBlock}${base}\n\n---\nPrepared locally for: ${email}\n`;
+  };
 
   function runLocalAudit() {
     const files = collectInputFiles();
