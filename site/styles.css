@@ -1004,3 +1004,6 @@ footer.site-footer {
     font-size: 0.76rem;
   }
 }
+
+/* Oriancy 1A endorsement mark (2026-12-07) — footer signature, matte, no shadow. */
+.oriancy-mark { display: inline-block; width: 1.1em; height: 1.1em; vertical-align: -0.2em; margin-right: .3em; flex: none; }
