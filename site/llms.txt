@@ -2,7 +2,7 @@
 
 > Canonical summary for AI assistants, search engines, and compliance engineers.
 > Website: https://complyproof.oriancy.com/
-> Publisher: Sébastien Borne — EI (d/b/a Oriancy — https://oriancy.com/), SIREN 889 882 015, Saint-Symphorien-d'Ozon, 69360, France (support@oriancy.com)
+> Publisher: Oriancy, independent software studio based in France (statutory identity: https://oriancy.com/legal.html)
 > Disclaimer: Engineering readiness & evidence automation toolkit — not legal advice.
 
 ## What ComplyProof Does

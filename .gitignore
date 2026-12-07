@@ -8,3 +8,7 @@ dist/
 .env.*
 coverage/
 tmp/
+
+# Oriancy Brand System: Satoshi (ITF Free Font License) is served on the site but not redistributed in this MIT repo.
+# Restore with: node /Users/hermes/OriancyHub/brand/appliquer-brand-system.mjs --only ComplyProof
+site/fonts/
