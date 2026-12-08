@@ -320,6 +320,33 @@ test("10. Polar.sh client-side license validation & 14-day offline grace (mocked
   assert.equal(sentUrl, "https://api.polar.sh/v1/customer-portal/license-keys/validate");
   assert.equal(sentBody.organization_id, "72a6eaf3-66b1-4f2a-aa01-a299d40b95db");
 
+  // DevSecOps Quartet ORIQ-* universal key accepted and validated
+  assert.equal(core.isValidKeyFormat("ORIQ-QUARTET-1234-EFGH"), true);
+  assert.equal(core.maskLicenseKey("ORIQ-123"), "ORIQ-****");
+  let quartetBody = null;
+  const quartetRes = await core.validatePolarLicenseKey("ORIQ-QUARTET-1234-EFGH", {
+    fetchFn: async (_url, init) => {
+      quartetBody = JSON.parse(init.body);
+      return {
+        ok: true,
+        status: 200,
+        json: async () => ({ status: "granted", expires_at: null }),
+      };
+    },
+  });
+  assert.equal(quartetRes.valid, true);
+  assert.equal(quartetBody.key, "ORIQ-QUARTET-1234-EFGH");
+  assert.equal(quartetBody.organization_id, "72a6eaf3-66b1-4f2a-aa01-a299d40b95db");
+  const quartetActivated = await core.activatePolarLicenseKey("ORIQ-QUARTET-1234-EFGH", "ci-node", {
+    fetchFn: async () => ({
+      ok: true,
+      status: 200,
+      json: async () => ({ id: "act_oriq_cp", license_key: { status: "granted", expires_at: null } }),
+    }),
+  });
+  assert.equal(quartetActivated.activationId, "act_oriq_cp");
+  assert.equal(quartetActivated.key, "ORIQ-QUARTET-1234-EFGH");
+
   // Revoked key rejected
   const revokedRes = await core.validatePolarLicenseKey("CMPF-REVOKED-9999", {
     fetchFn: async () => ({
@@ -424,8 +451,9 @@ test("12. Site SEO pages (AI-BOM & EU AI Act Penalty Calculator), sitemap, llms.
 
     const ldMatch = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
     assert.ok(ldMatch, `${page} missing JSON-LD`);
-    const ld = JSON.parse(ldMatch[1]);
-    assert.ok(Array.isArray(ld) && ld.some((n) => n["@type"] === "WebApplication"), `${page} missing WebApplication JSON-LD`);
+    const ldRaw = JSON.parse(ldMatch[1]);
+    const ld = Array.isArray(ldRaw) ? ldRaw : Array.isArray(ldRaw["@graph"]) ? ldRaw["@graph"] : [ldRaw];
+    assert.ok(ld.some((n) => n["@type"] === "WebApplication"), `${page} missing WebApplication JSON-LD`);
     assert.ok(ld.some((n) => n["@type"] === "FAQPage" && Array.isArray(n.mainEntity) && n.mainEntity.length >= 3), `${page} missing FAQPage JSON-LD`);
   }
 

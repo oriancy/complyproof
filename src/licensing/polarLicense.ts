@@ -1,6 +1,8 @@
 export const POLAR_ORGANIZATION_ID = "72a6eaf3-66b1-4f2a-aa01-a299d40b95db";
 export const POLAR_API_BASE = "https://api.polar.sh/v1/customer-portal/license-keys";
 export const LICENSE_PREFIX = "CMPF-";
+export const QUARTET_LICENSE_PREFIX = "ORIQ-";
+export const ACCEPTED_LICENSE_PREFIXES = [LICENSE_PREFIX, QUARTET_LICENSE_PREFIX] as const;
 export const OFFLINE_GRACE_MS = 14 * 24 * 60 * 60 * 1000; // 14 days
 
 export interface StoredLicenseState {
@@ -33,12 +35,15 @@ function isActiveStatus(status: unknown): boolean {
 
 export function maskLicenseKey(key: string): string {
   const clean = key.trim();
-  if (clean.length <= 10) return "CMPF-****";
+  const prefix = clean.toUpperCase().startsWith(QUARTET_LICENSE_PREFIX)
+    ? QUARTET_LICENSE_PREFIX
+    : LICENSE_PREFIX;
+  if (clean.length <= 10) return `${prefix}****`;
   return `${clean.slice(0, 9)}****${clean.slice(-4)}`;
 }
 
 export function isValidKeyFormat(key: string): boolean {
-  return /^CMPF-[A-Z0-9-]{6,}$/i.test(key.trim());
+  return /^(?:CMPF|ORIQ)-[A-Z0-9-]{6,}$/i.test(key.trim());
 }
 
 /**
@@ -62,7 +67,7 @@ export async function validatePolarLicenseKey(
     return {
       valid: false,
       statusCode: 400,
-      reason: `Invalid license key format. Expected a Polar.sh key starting with ${LICENSE_PREFIX}`,
+      reason: `Invalid license key format. Expected a Polar.sh key starting with ${LICENSE_PREFIX} or ${QUARTET_LICENSE_PREFIX}`,
     };
   }
 
@@ -134,7 +139,9 @@ export async function activatePolarLicenseKey(
 ): Promise<StoredLicenseState> {
   const key = licenseKey.trim();
   if (!isValidKeyFormat(key)) {
-    throw new Error(`Invalid license key format. Expected prefix ${LICENSE_PREFIX}`);
+    throw new Error(
+      `Invalid license key format. Expected prefix ${LICENSE_PREFIX} or ${QUARTET_LICENSE_PREFIX}`,
+    );
   }
   const fetchFn = options?.fetchFn ?? (fetch as unknown as FetchLike);
   const organizationId = options?.organizationId ?? POLAR_ORGANIZATION_ID;

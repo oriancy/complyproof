@@ -9,7 +9,7 @@
 
 ComplyProof is a 100% client-side browser scanner and standalone zero-dependency Node.js CLI (`complyproof-cli`) that inspects local software manifests (`package.json`, `requirements.txt`, `pyproject.toml`, `mcp.json`, `docker-compose.yml`) with **0 bytes uploaded** to any backend server.
 
-It deterministically detects 55+ AI/LLM SDKs, agent frameworks, vector databases, local inference runtimes, external MCP endpoints, and AI Docker containers (including OpenAI, Anthropic, Google GenAI, Mistral, LangChain, LlamaIndex, CrewAI, Ollama, vLLM, Qdrant, Pinecone, pgvector, LiteLLM, and Model Context Protocol servers), while filtering non-AI dependencies into a Documented-Negative count.
+It deterministically detects 84 AI detectors (61 package SDKs, 15 Docker images, 8 env vars), agent frameworks, vector databases, local inference runtimes, external MCP endpoints, and AI Docker containers (including OpenAI, Anthropic, Google GenAI, Mistral, LangChain, LlamaIndex, CrewAI, Ollama, vLLM, Qdrant, Pinecone, pgvector, LiteLLM, and Model Context Protocol servers), while filtering non-AI dependencies into a Documented-Negative count.
 
 ## Verified Regulatory Baseline (as of December 2026)
 
@@ -58,3 +58,13 @@ It deterministically detects 55+ AI/LLM SDKs, agent frameworks, vector databases
 - [ComplyProof Complete Rules & Controls Hub](https://complyproof.oriancy.com/rules.html): Searchable catalog with exact IDs, remediation, and compliance mappings
 - [ComplyProof vs Manual DORA / Vanta](https://complyproof.oriancy.com/complyproof-vs-manual-dora-nis2.html): Honest side-by-side technical & pricing comparison
 - [RSS 2.0 Feed](https://complyproof.oriancy.com/rss.xml): Official updates and guides feed
+
+## Oriancy DevSecOps Quartet Bundle (v1.1.0)
+- **All 4 Zero-Upload Local Tools + Unified `ORIQ-*` License Key**:
+  - **ComplyProof** (`v1.0.1`, 84 AI detectors: 61 packages + 15 Docker images + 8 AI env vars) — `https://complyproof.oriancy.com/`
+  - **RunnerProof** (`v1.0.1`, 32 GitHub Actions rules `GHA001–GHA032`) — `https://runnerproof.oriancy.com/`
+  - **LeastProof** (`v1.0.1`, 36 AWS IAM & Terraform rules `IAM001–IAM018`, `TF001–TF018`) — `https://leastproof.oriancy.com/`
+  - **StackGuard** (`v0.3.1`, 74 static rules for MCP, n8n, Docker Compose, Caddy & Traefik) — `https://stackguard.oriancy.com/`
+- **Quartet Solo (Founding -20%)**: `$111.20` one-time with code `FOUNDING` (regular `$139`, 3 seats, 14-day money-back guarantee)
+- **Quartet Team**: `$249` one-time (15 seats, instant Polar.sh Merchant-of-Record VAT invoice)
+- **Direct `/go/*` Checkout Routes**: `/go/pro`, `/go/team` (or `/go/agency`), `/go/quartet` (applies `discount_code=FOUNDING`), `/go/quartet-team`, `/go/github`

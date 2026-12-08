@@ -8,7 +8,7 @@ import type {
   StackScanResult,
 } from "../types";
 
-export const TOOL_VERSION = "1.0.0";
+export const TOOL_VERSION = "1.1.0";
 export const LEGAL_DISCLAIMER =
   "Engineering readiness & evidence automation toolkit — not legal advice or formal legal certification. Validate final regulatory filings with qualified EU legal counsel.";
 

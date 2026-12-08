@@ -128,9 +128,9 @@ Usage:
 
 Options:
   --free                      Export free Risk Summary JSON + Art. 50 Notice Markdown (0 telemetry)
-  --pro                       Generate full 8-file Auditor Pack + SHA-256 Manifest (requires Polar CMPF-* key)
-  --license-key <CMPF-...>    Polar.sh Pro/Agency license key (or env COMPLYPROOF_LICENSE_KEY)
-  --activate <CMPF-...>       Activate and cache a Polar.sh license key (14-day offline grace)
+  --pro                       Generate full 8-file Auditor Pack + SHA-256 Manifest (requires Polar CMPF-* or Quartet ORIQ-* key)
+  --license-key <CMPF-...|ORIQ-...> Polar.sh Pro/Agency or Quartet license key (or env COMPLYPROOF_LICENSE_KEY)
+  --activate <CMPF-...|ORIQ-...>       Activate and cache a Polar.sh license key (14-day offline grace)
   --out <dir>                 Output directory (default: ./complyproof-out)
   --project <name>            Project or system name
   --client-name <name>        Agency white-label client name (Pro/Agency pack)
@@ -266,7 +266,7 @@ async function main(): Promise<void> {
       const check = await verifyStoredLicenseWithGrace(stored);
       if (!check.valid || !stored) {
         console.error(
-          `Pro License Required: ${check.reason}\nActivate via --activate CMPF-... or pass --license-key CMPF-...`,
+          `Pro License Required: ${check.reason}\nActivate via --activate CMPF-... (or ORIQ-...) or pass --license-key CMPF-.../ORIQ-...`,
         );
         process.exit(3);
       }

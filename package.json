@@ -1,12 +1,12 @@
 {
   "name": "@oriancy/complyproof",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "100% local, zero-telemetry EU AI Act (post-Digital Omnibus 2026/1744), DORA ICT Third-Party Register & SOC 2 AI readiness scanner, AI-BOM generator, and auditor pack CLI.",
   "license": "MIT",
   "homepage": "https://complyproof.oriancy.com/",
   "repository": {
     "type": "git",
-    "url": "https://github.com/sebastienborne42/complyproof"
+    "url": "https://github.com/oriancy/complyproof"
   },
   "author": "Oriancy",
   "publishConfig": {
@@ -31,7 +31,9 @@
     "build:action": "esbuild src/action/index.ts --bundle --minify --main-fields=module,main --outfile=dist/action.js --format=cjs --platform=node --target=node20",
     "build:web": "esbuild src/web/browserEngine.ts --bundle --minify --main-fields=browser,module,main --outfile=site/complyproof-bundle.js --format=iife --global-name=ComplyProof --platform=browser --target=es2020",
     "build": "npm run build:core && npm run build:cli && npm run build:action && npm run build:web",
-    "test": "npm run build && node --test tests/*.test.mjs"
+    "test": "npm run build && node --test tests/*.test.mjs",
+    "build:pack": "node scripts/build-pro-pack.mjs",
+    "build:quartet": "node scripts/build-quartet-pack.mjs"
   },
   "devDependencies": {
     "@types/node": "^22.10.0",

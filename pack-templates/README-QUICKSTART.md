@@ -7,10 +7,12 @@
 
 - Node.js `>= 20.0.0` (zero external `npm` dependencies required — `complyproof-cli.js` is self-contained).
 
-## 2. Activate Your Polar.sh License Key (`CMPF-*`)
+## 2. Activate Your Polar.sh License Key (`CMPF-*` or DevSecOps Quartet `ORIQ-*`)
 
 ```bash
 node complyproof-cli.js --activate CMPF-XXXX-XXXX-XXXX
+# Or with a DevSecOps Quartet universal key:
+node complyproof-cli.js --activate ORIQ-XXXX-XXXX-XXXX
 ```
 
 Your activation is cached locally in `~/.complyproof/license.json` with a **14-day offline grace window**. No code, dependency names, or compliance outputs ever leave your machine.

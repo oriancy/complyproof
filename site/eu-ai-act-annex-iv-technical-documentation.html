@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>EU AI Act Annex IV Technical Documentation &amp; AI-BOM Engineering Guide | ComplyProof</title>
+    <title>EU AI Act Annex IV Technical Docs Guide | ComplyProof</title>
     <meta
       name="description"
       content="Build verifiable EU AI Act Annex IV technical documentation directly from package.json, requirements.txt, pyproject.toml, and mcp.json with CycloneDX 1.5 AI-BOM and SHA-256 sealing. Free 0-upload browser scanner."
@@ -68,7 +68,7 @@
           "name": "How does ComplyProof prevent false positives in Annex IV component inventories?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "ComplyProof deterministically matches 55+ verified AI/LLM SDKs, vector stores, agent frameworks, and MCP endpoints while explicitly counting non-AI packages (like FastAPI, Express, or React) in a Documented-Negative log."
+            "text": "ComplyProof deterministically matches 84 verified AI detectors (61 package SDKs, 15 Docker images, 8 env vars), vector stores, agent frameworks, and MCP endpoints while explicitly counting non-AI packages (like FastAPI, Express, or React) in a Documented-Negative log."
           }
         },
         {
@@ -80,10 +80,114 @@
           }
         }
       ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "ComplyProof",
+      "applicationCategory": "DeveloperApplication",
+      "applicationSubCategory": "Compliance & AI-BOM Scanner",
+      "operatingSystem": "Windows, macOS, Linux, Web",
+      "softwareVersion": "1.0.1",
+      "url": "https://complyproof.oriancy.com/",
+      "downloadUrl": "https://github.com/oriancy/complyproof/releases/latest",
+      "description": "100% local, zero-upload EU AI Act (Omnibus 2026/1744), CycloneDX 1.5 AI-BOM, DORA Art. 28 ICT register, and SOC 2 scanner with 84 AI detectors (61 package SDKs, 15 Docker images, 8 AI env vars).",
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://oriancy.com/#organization",
+        "name": "Oriancy",
+        "url": "https://oriancy.com/",
+        "logo": "https://oriancy.com/og.png"
+      },
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "ComplyProof Free (MIT CLI & Action)",
+          "price": "0",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "url": "https://github.com/oriancy/complyproof"
+        },
+        {
+          "@type": "Offer",
+          "name": "ComplyProof Pro — Solo License (3 seats)",
+          "price": "59",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "url": "https://complyproof.oriancy.com/go/pro"
+        },
+        {
+          "@type": "Offer",
+          "name": "ComplyProof Agency — Multi-Client Pack (15 seats)",
+          "price": "149",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "url": "https://complyproof.oriancy.com/go/agency"
+        },
+        {
+          "@type": "Offer",
+          "name": "Oriancy DevSecOps Quartet Solo — Founding (-20%, reg. $139)",
+          "price": "111.20",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "url": "https://complyproof.oriancy.com/go/quartet"
+        },
+        {
+          "@type": "Offer",
+          "name": "Oriancy DevSecOps Quartet Team (15 seats)",
+          "price": "249",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "url": "https://complyproof.oriancy.com/go/quartet-team"
+        }
+      ]
+    },
+    {
+      "@type": "Product",
+      "name": "ComplyProof Pro & Oriancy DevSecOps Quartet",
+      "description": "100% local, zero-upload EU AI Act (Omnibus 2026/1744), CycloneDX 1.5 AI-BOM, DORA Art. 28 ICT register, and SOC 2 scanner with 84 AI detectors (61 package SDKs, 15 Docker images, 8 AI env vars).",
+      "brand": {
+        "@type": "Brand",
+        "name": "Oriancy"
+      },
+      "url": "https://complyproof.oriancy.com/",
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "ComplyProof Pro — Solo License (3 seats)",
+          "price": "59",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "url": "https://complyproof.oriancy.com/go/pro"
+        },
+        {
+          "@type": "Offer",
+          "name": "ComplyProof Agency — Multi-Client Pack (15 seats)",
+          "price": "149",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "url": "https://complyproof.oriancy.com/go/agency"
+        },
+        {
+          "@type": "Offer",
+          "name": "Oriancy DevSecOps Quartet Solo — Founding (-20%, reg. $139)",
+          "price": "111.20",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "url": "https://complyproof.oriancy.com/go/quartet"
+        },
+        {
+          "@type": "Offer",
+          "name": "Oriancy DevSecOps Quartet Team (15 seats)",
+          "price": "249",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "url": "https://complyproof.oriancy.com/go/quartet-team"
+        }
+      ]
     }
   ]
 }
-</script>
+  </script>
     <meta property="og:image" content="https://complyproof.oriancy.com/og.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -389,7 +493,7 @@ fastapi==0.115.6  # Logged as Documented-Negative
         </div>
         <div class="faq-item">
           <h3>How does ComplyProof avoid false positives in dependency inventories?</h3>
-          <p>It deterministically matches 55+ known AI SDKs, vector databases, runtimes, and MCP servers while recording non-AI dependencies in a Documented-Negative count.</p>
+          <p>It deterministically matches 84 known AI detectors (61 package SDKs, 15 Docker images, 8 env vars), vector databases, runtimes, and MCP servers while recording non-AI dependencies in a Documented-Negative count.</p>
         </div>
         <div class="faq-item">
           <h3>Does ComplyProof transmit my manifests over the network?</h3>
@@ -415,7 +519,7 @@ fastapi==0.115.6  # Logged as Documented-Negative
         <div class="quartet-grid">
           <a class="quartet-item" href="https://stackguard.oriancy.com/" rel="noopener">
             <strong>StackGuard</strong>
-            <span>MCP, n8n, Docker Compose, Caddy &amp; Traefik local security scanner (72 rules).</span>
+            <span>MCP, n8n, Docker Compose, Caddy &amp; Traefik local security scanner (74 rules, v0.3.1).</span>
           </a>
           <a class="quartet-item" href="https://runnerproof.oriancy.com/" rel="noopener">
             <strong>RunnerProof</strong>
@@ -429,7 +533,7 @@ fastapi==0.115.6  # Logged as Documented-Negative
         <div class="quartet-bundle">
           <span><strong>DevSecOps Quartet Bundle</strong> — All 4 local CLIs &amp; auditor packs on one-time Polar licenses · <a href="https://oriancy.com/" rel="noopener">oriancy.com</a></span>
           <div class="quartet-actions">
-            <a class="quartet-cta quartet-cta-primary" href="https://buy.polar.sh/polar_cl_xiP6MgTNEa7FvtiUf53Vh8FB3UvMM1QYjR0mH0VbT6Y" rel="noopener">Solo $139 · Save $47</a>
+            <a class="quartet-cta quartet-cta-primary" href="https://buy.polar.sh/polar_cl_xiP6MgTNEa7FvtiUf53Vh8FB3UvMM1QYjR0mH0VbT6Y?discount_code=FOUNDING" rel="noopener">Solo $111.20 Founding (-20% · reg. $139)</a>
             <a class="quartet-cta quartet-cta-green" href="https://buy.polar.sh/polar_cl_hnJpkutnVnBghDVEi8mMHl9kWItLkTCf6kN440UiWh1" rel="noopener">Team $249 · Save $147</a>
           </div>
         </div>

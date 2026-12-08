@@ -28,7 +28,7 @@ inputs:
     required: false
     default: "none"
   license-key:
-    description: "Optional Polar.sh ComplyProof Pro/Agency license key (CMPF-...) to generate the full 8-file SHA-256 Auditor Pack"
+    description: "Optional Polar.sh ComplyProof Pro/Agency (CMPF-...) or DevSecOps Quartet (ORIQ-...) license key to generate the full 8-file SHA-256 Auditor Pack"
     required: false
     default: ""
 

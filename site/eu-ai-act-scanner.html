@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Free EU AI Act Scanner &amp; Art. 50 Compliance Checker (Post-Omnibus 2026/1744) — ComplyProof</title>
+    <title>Free EU AI Act Scanner (0 Upload, 2026) | ComplyProof</title>
     <meta
       name="description"
       content="Free 0-upload EU AI Act scanner updated for Digital Omnibus Regulation (EU) 2026/1744. Check Art. 50 transparency obligations (active now), Annex III deferral (2 Dec 2027), and compute exact Art. 99(6) SME fine caps."
@@ -24,59 +24,164 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="stylesheet" href="/styles.css" />
     <script type="application/ld+json">
-[
-  {
-    "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "name": "ComplyProof EU AI Act Scanner & Art. 50 Compliance Checker",
-    "url": "https://complyproof.oriancy.com/eu-ai-act-scanner.html",
-    "applicationCategory": "SecurityApplication",
-    "operatingSystem": "Web",
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "USD"
-    },
-    "publisher": {
-      "@type": "Organization",
-      "@id": "https://oriancy.com/#organization",
-      "name": "Oriancy",
-      "url": "https://oriancy.com/",
-      "logo": "https://oriancy.com/og.png"
-    }
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "What changed under Digital Omnibus on AI Regulation (EU) 2026/1744?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Published in the OJEU on 24 July 2026 and in force since 27 July 2026, Digital Omnibus Regulation (EU) 2026/1744 deferred Annex III High-Risk AI enforcement to 2 December 2027 while keeping Article 50 transparency active from 2 August 2026 and ending the legacy generative marking grace period on 2 December 2026."
-        }
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "ComplyProof EU AI Act Scanner & Art. 50 Compliance Checker",
+      "url": "https://complyproof.oriancy.com/eu-ai-act-scanner.html",
+      "applicationCategory": "SecurityApplication",
+      "operatingSystem": "Web",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
       },
-      {
-        "@type": "Question",
-        "name": "How does Article 99(6) protect SMEs and startups from €15M EU AI Act fines?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Under EU AI Act Article 99(6), maximum administrative fines for SMEs and startups are capped at whichever amount is LOWER between the fixed EUR ceiling and the turnover percentage. For a €2M SME under Article 50 (3% or €15M), the statutory cap is €60,000 rather than €15,000,000."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Does ComplyProof upload my source code or package.json to a server?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "No. ComplyProof parses package.json, requirements.txt, pyproject.toml, mcp.json, and docker-compose.yml 100% locally in your browser with zero network requests during scanning, verifiable in DevTools Network."
-        }
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://oriancy.com/#organization",
+        "name": "Oriancy",
+        "url": "https://oriancy.com/",
+        "logo": "https://oriancy.com/og.png"
       }
-    ]
-  }
-]
-</script>
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What changed under Digital Omnibus on AI Regulation (EU) 2026/1744?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Published in the OJEU on 24 July 2026 and in force since 27 July 2026, Digital Omnibus Regulation (EU) 2026/1744 deferred Annex III High-Risk AI enforcement to 2 December 2027 while keeping Article 50 transparency active from 2 August 2026 and ending the legacy generative marking grace period on 2 December 2026."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does Article 99(6) protect SMEs and startups from €15M EU AI Act fines?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Under EU AI Act Article 99(6), maximum administrative fines for SMEs and startups are capped at whichever amount is LOWER between the fixed EUR ceiling and the turnover percentage. For a €2M SME under Article 50 (3% or €15M), the statutory cap is €60,000 rather than €15,000,000."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does ComplyProof upload my source code or package.json to a server?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. ComplyProof parses package.json, requirements.txt, pyproject.toml, mcp.json, and docker-compose.yml 100% locally in your browser with zero network requests during scanning, verifiable in DevTools Network."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "ComplyProof",
+      "applicationCategory": "DeveloperApplication",
+      "applicationSubCategory": "Compliance & AI-BOM Scanner",
+      "operatingSystem": "Windows, macOS, Linux, Web",
+      "softwareVersion": "1.0.1",
+      "url": "https://complyproof.oriancy.com/",
+      "downloadUrl": "https://github.com/oriancy/complyproof/releases/latest",
+      "description": "100% local, zero-upload EU AI Act (Omnibus 2026/1744), CycloneDX 1.5 AI-BOM, DORA Art. 28 ICT register, and SOC 2 scanner with 84 AI detectors (61 package SDKs, 15 Docker images, 8 AI env vars).",
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://oriancy.com/#organization",
+        "name": "Oriancy",
+        "url": "https://oriancy.com/",
+        "logo": "https://oriancy.com/og.png"
+      },
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "ComplyProof Free (MIT CLI & Action)",
+          "price": "0",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "url": "https://github.com/oriancy/complyproof"
+        },
+        {
+          "@type": "Offer",
+          "name": "ComplyProof Pro — Solo License (3 seats)",
+          "price": "59",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "url": "https://complyproof.oriancy.com/go/pro"
+        },
+        {
+          "@type": "Offer",
+          "name": "ComplyProof Agency — Multi-Client Pack (15 seats)",
+          "price": "149",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "url": "https://complyproof.oriancy.com/go/agency"
+        },
+        {
+          "@type": "Offer",
+          "name": "Oriancy DevSecOps Quartet Solo — Founding (-20%, reg. $139)",
+          "price": "111.20",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "url": "https://complyproof.oriancy.com/go/quartet"
+        },
+        {
+          "@type": "Offer",
+          "name": "Oriancy DevSecOps Quartet Team (15 seats)",
+          "price": "249",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "url": "https://complyproof.oriancy.com/go/quartet-team"
+        }
+      ]
+    },
+    {
+      "@type": "Product",
+      "name": "ComplyProof Pro & Oriancy DevSecOps Quartet",
+      "description": "100% local, zero-upload EU AI Act (Omnibus 2026/1744), CycloneDX 1.5 AI-BOM, DORA Art. 28 ICT register, and SOC 2 scanner with 84 AI detectors (61 package SDKs, 15 Docker images, 8 AI env vars).",
+      "brand": {
+        "@type": "Brand",
+        "name": "Oriancy"
+      },
+      "url": "https://complyproof.oriancy.com/",
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "ComplyProof Pro — Solo License (3 seats)",
+          "price": "59",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "url": "https://complyproof.oriancy.com/go/pro"
+        },
+        {
+          "@type": "Offer",
+          "name": "ComplyProof Agency — Multi-Client Pack (15 seats)",
+          "price": "149",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "url": "https://complyproof.oriancy.com/go/agency"
+        },
+        {
+          "@type": "Offer",
+          "name": "Oriancy DevSecOps Quartet Solo — Founding (-20%, reg. $139)",
+          "price": "111.20",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "url": "https://complyproof.oriancy.com/go/quartet"
+        },
+        {
+          "@type": "Offer",
+          "name": "Oriancy DevSecOps Quartet Team (15 seats)",
+          "price": "249",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "url": "https://complyproof.oriancy.com/go/quartet-team"
+        }
+      ]
+    }
+  ]
+}
+  </script>
     <meta property="og:image" content="https://complyproof.oriancy.com/og.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />

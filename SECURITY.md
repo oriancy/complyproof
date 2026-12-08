@@ -2,7 +2,7 @@
 
 ## Zero-Egress Architecture Guarantee
 
-ComplyProof is engineered as a **100% local, zero-telemetry static analyzer** (55+ AI SDK detectors, EU AI Act (Reg. (EU) 2026/1744) & DORA ICT / SOC 2 controls):
+ComplyProof is engineered as a **100% local, zero-telemetry static analyzer** (84 AI detectors (61 SDKs + 15 Docker images + 8 AI env vars), EU AI Act (Reg. (EU) 2026/1744) & DORA ICT / SOC 2 controls):
 
 - **No source code, manifests, policies, or workflow files ever leave your machine or browser.**
 - **Zero runtime npm dependencies** in the scanner core.
@@ -20,7 +20,7 @@ ComplyProof is engineered as a **100% local, zero-telemetry static analyzer** (5
 
 Please **do not** open a public GitHub issue for security vulnerabilities.
 
-1. Use **GitHub Private Vulnerability Reporting** (*Security → Advisories → Report a vulnerability*) on `sebastienborne42/complyproof`, **or**
+1. Use **GitHub Private Vulnerability Reporting** (*Security → Advisories → Report a vulnerability*) on `oriancy/complyproof`, **or**
 2. Email **support@oriancy.com** with subject `[SECURITY] ComplyProof: <short summary>`.
 
 Include:

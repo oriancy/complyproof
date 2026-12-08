@@ -1,7 +1,7 @@
 # ComplyProof — Organic Launch Pack & Pre-J0 Kill / Park / Scale Gates
 
 > **Product**: `ComplyProof` (`https://complyproof.oriancy.com/`)  
-> **Public GitHub (MIT Core & CLI)**: `https://github.com/sebastienborne42/complyproof`  
+> **Public GitHub (MIT Core & CLI)**: `https://github.com/oriancy/complyproof`  
 > **Paid SKUs (Polar.sh LIVE — 0 € fixed cost)**:  
 > - Solo Auditor Pack + CLI (`$59` one-time, 3 seats, `CMPF-*`): `https://buy.polar.sh/polar_cl_kaCzarfNUC0jcV74WCv0HUxutN3KXU90pgFLd2Qun1S`  
 > - Agency Multi-Client Pack + CLI (`$149` one-time, 15 seats, `CMPF-*`): `https://buy.polar.sh/polar_cl_TzqYeiaGlAspFTSXTxbinYHM0wW3zhs6MELt13eskYc`  
@@ -18,14 +18,14 @@
 - **First Comment (Author Context — calm, technical, transparent)**:
 
 ```text
-Hi HN, I built ComplyProof (https://complyproof.oriancy.com/ · GitHub MIT Core: https://github.com/sebastienborne42/complyproof) after noticing two annoying gaps while preparing EU AI Act / DORA security questionnaires for small B2B SaaS stacks:
+Hi HN, I built ComplyProof (https://complyproof.oriancy.com/ · GitHub MIT Core: https://github.com/oriancy/complyproof) after noticing two annoying gaps while preparing EU AI Act / DORA security questionnaires for small B2B SaaS stacks:
 
 1. Most online checklists still reflect the 2024–2025 timeline and miss the Digital Omnibus on AI (Regulation (EU) 2026/1744, published OJEU July 2026), which deferred Annex III High-Risk enforcement to Dec 2, 2027 while keeping Article 50 transparency active since Aug 2, 2026 (with the legacy synthetic marking grace period ending Dec 2, 2026).
 2. Existing compliance SaaS scanners require an email signup and want you to upload your package.json, mcp.json, or AI inventory to a third-party backend.
 
 How it works:
 - 100% static client-side JS bundle (~74 KB, zero runtime dependencies) with a strict CSP (`connect-src https://api.polar.sh` only — used strictly if you paste a paid license key). During any scan, 0 bytes leave the browser (verifiable in DevTools Network).
-- Deterministic local parsers for `package.json`, `requirements.txt`, `pyproject.toml`, `mcp.json`, and `docker-compose.yml` matching 55+ LLM SDKs, vector DBs, agent frameworks, local runtimes (Ollama/vLLM), and remote MCP endpoints — while filtering non-AI dependencies into a Documented-Negative count.
+- Deterministic local parsers for `package.json`, `requirements.txt`, `pyproject.toml`, `mcp.json`, and `docker-compose.yml` matching 84 AI detectors (61 package SDKs, 15 Docker images, 8 env vars), vector DBs, agent frameworks, local runtimes (Ollama/vLLM), and remote MCP endpoints — while filtering non-AI dependencies into a Documented-Negative count.
 - Includes an exact Article 99(6) SME vs. Enterprise fine cap calculator (SMEs are capped at `min(fixed_eur, %_turnover)` instead of `max`, e.g. €60k vs €15M for a €2M SME on Art. 50).
 - Free tier exports a SHA-256 Risk Summary JSON and an Art. 50 Transparency Notice Markdown with no login.
 
@@ -48,7 +48,7 @@ If enterprise prospects or EU financial customers have started asking your DevOp
 We built a deterministic, 100% client-side scanner at https://complyproof.oriancy.com/ (0 bytes uploaded during scans — verifiable in DevTools Network, enforced by CSP).
 
 What it parses locally:
-- `package.json`, `requirements.txt`, `pyproject.toml` (PEP 621 + Poetry): detects 55+ LLM/agent/vector SDKs (`openai`, `@anthropic-ai/sdk`, `@google/genai`, `langchain`, `llamaindex`, `vllm`, `ollama`, `qdrant`, `pinecone`, etc.) and flags unpinned versions (`latest` / `*`) for SOC 2 CC8.
+- `package.json`, `requirements.txt`, `pyproject.toml` (PEP 621 + Poetry): detects 84 LLM/agent/vector SDKs (`openai`, `@anthropic-ai/sdk`, `@google/genai`, `langchain`, `llamaindex`, `vllm`, `ollama`, `qdrant`, `pinecone`, etc.) and flags unpinned versions (`latest` / `*`) for SOC 2 CC8.
 - `mcp.json`: flags unencrypted remote HTTP MCP endpoints, unpinned `npx -y` servers, privileged tool surfaces, and potential hardcoded credentials.
 - `docker-compose.yml`: detects AI containers (`ollama`, `vllm`, `qdrant`, `litellm`, `open-webui`), public port exposures (`11434:11434`), `/var/run/docker.sock` mounts, and injected LLM API key env vars.
 
@@ -101,7 +101,7 @@ Technical design of ComplyProof (https://complyproof.oriancy.com/):
 - **Static risk detections**:
   - `mcp.json`: unencrypted remote `http://` MCP endpoints, unpinned `npx -y` servers, privileged filesystem/shell/DB tool surfaces, hardcoded `env` tokens.
   - `docker-compose.yml`: `/var/run/docker.sock` mounts, `0.0.0.0` / un-loopbacked AI service ports (`11434`, `6333`), `:latest` container tags, hardcoded `OPENAI_API_KEY` / `ANTHROPIC_API_KEY` env values.
-  - Dependency manifests (`package.json`, `requirements.txt`, `pyproject.toml`): 55+ AI/LLM/agent/vector signatures with 0 false positives on standard web dependencies.
+  - Dependency manifests (`package.json`, `requirements.txt`, `pyproject.toml`): 84 AI/LLM/agent/vector signatures with 0 false positives on standard web dependencies.
 - **Safe auditor exports**: Built-in OWASP CSV formula-injection neutralization (prefixes leading `=`, `+`, `-`, `@`, TAB, CR, including after leading whitespace) and isomorphic pure-TS FIPS 180-4 SHA-256 hashing for tamper-evident `MANIFEST.sha256` verification.
 
 Free browser triage + JSON/Markdown exports require no account. (Optional one-time $59 CLI + full CycloneDX 1.5 / DORA / SOC 2 auditor pack funds maintenance.) Feedback from AppSec/SecOps folks on additional MCP or container anti-patterns is very welcome.
