@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Vector Database Detectors (9) | ComplyProof</title>
+    <meta name="description" content="Vector store clients and embedding databases detected locally for AI-BOM lineage and cross-border transfer audits. 9 deterministic AST detectors in ComplyProo" />
+    <link rel="canonical" href="https://complyproof.oriancy.com/detectors/vector-databases.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="ComplyProof" />
+    <meta property="og:url" content="https://complyproof.oriancy.com/detectors/vector-databases.html" />
+    <meta property="og:title" content="Vector Database Detectors — 9 AST Signatures in ComplyProof" />
+    <meta property="og:description" content="Vector store clients and embedding databases detected locally for AI-BOM lineage and cross-border transfer audits. 9 deterministic AST detectors in ComplyProo" />
+    <meta property="og:image" content="https://complyproof.oriancy.com/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Vector Database Detectors — 9 AST Signatures in ComplyProof" />
+    <meta name="twitter:description" content="Vector store clients and embedding databases detected locally for AI-BOM lineage and cross-border transfer audits. 9 deterministic AST detectors in ComplyProo" />
+    <meta name="twitter:image" content="https://complyproof.oriancy.com/og.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="stylesheet" href="/styles.css" />
+    <style>
+      .answer-capsule { border-left:4px solid #141413; padding:14px 18px; background:var(--surface,#fff); border-radius:0 8px 8px 0; margin:16px 0 22px; font-size:0.98rem; line-height:1.58; }
+      .meta-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:10px; margin:16px 0 24px; }
+      .meta-box { border:1px solid var(--border,#e5e7eb); border-radius:8px; padding:11px 13px; background:var(--surface,#fff); }
+      .meta-label { font-size:0.74rem; text-transform:uppercase; letter-spacing:0.04em; color:var(--ink-muted,#4b5563); display:block; margin-bottom:4px; }
+      .meta-val { font-weight:600; font-size:0.92rem; color:var(--ink,#111827); word-break:break-word; }
+      .diff-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:16px; margin:18px 0 26px; }
+      .code-card { border:1px solid var(--border,#e5e7eb); border-radius:10px; overflow:hidden; background:var(--surface,#fff); }
+      .code-card-head { padding:9px 14px; font-size:0.82rem; font-weight:700; border-bottom:1px solid var(--border,#e5e7eb); display:flex; justify-content:space-between; align-items:center; gap:8px; }
+      .code-card-bad .code-card-head { background:#fef2f2; color:#991b1b; }
+      .code-card-good .code-card-head { background:#ecfdf5; color:#065f46; }
+      .code-card pre { margin:0; padding:14px; overflow-x:auto; font-size:0.84rem; line-height:1.5; background:#141413; color:#f7f5f0; }
+      .cli-box { background:#141413; color:#f7f5f0; padding:14px 16px; border-radius:10px; overflow-x:auto; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:0.86rem; margin:12px 0 20px; }
+      .rule-pill { display:inline-block; font-size:0.75rem; font-weight:700; padding:2px 9px; border-radius:999px; border:1px solid var(--border,#d1d5db); text-transform:uppercase; }
+      .rule-pill-err { background:#fef2f2; color:#991b1b; border-color:#fecaca; }
+      .rule-pill-warn { background:#fffbeb; color:#92400e; border-color:#fde68a; }
+      .rule-pill-info { background:#f0f9ff; color:#075985; border-color:#bae6fd; }
+      .rule-tags { display:flex; flex-wrap:wrap; gap:6px; margin:10px 0 18px; }
+      .rule-tag { font-size:0.78rem; padding:3px 9px; border-radius:6px; background:var(--bg,#f3f4f6); border:1px solid var(--border,#e5e7eb); color:var(--ink-muted,#374151); }
+      .pro-strip { border:1px solid var(--border,#d1d5db); border-radius:12px; padding:18px 20px; background:var(--surface,#fff); margin:24px 0; display:flex; flex-wrap:wrap; gap:14px; align-items:center; justify-content:space-between; }
+      .vs-table-wrap { overflow-x:auto; margin:18px 0 26px; }
+      .vs-table { width:100%; border-collapse:collapse; background:var(--surface,#fff); border:1px solid var(--border,#e5e7eb); font-size:0.9rem; }
+      .vs-table th, .vs-table td { text-align:left; padding:10px 12px; border-bottom:1px solid var(--border,#e5e7eb); vertical-align:top; }
+      .vs-table th { background:var(--bg,#f3f4f6); font-weight:700; }
+      .neighbor-nav { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; margin:24px 0; }
+      .neighbor-card { display:block; border:1px solid var(--border,#e5e7eb); border-radius:10px; padding:12px 14px; background:var(--surface,#fff); text-decoration:none; color:inherit; }
+      .neighbor-card:hover { border-color:#141413; }
+      .faq-list { display:grid; gap:12px; margin:14px 0 26px; }
+      .faq-item { border:1px solid var(--border,#e5e7eb); border-radius:10px; padding:14px 16px; background:var(--surface,#fff); }
+      .faq-item h3 { margin:0 0 6px; font-size:1rem; }
+      .faq-item p { margin:0; font-size:0.93rem; color:var(--ink-muted,#374151); line-height:1.55; }
+    </style>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Vector Database Detectors — 9 AST Signatures in ComplyProof",
+      "description": "Vector store clients and embedding databases detected locally for AI-BOM lineage and cross-border transfer audits. 9 deterministic AST detectors in ComplyProo",
+      "url": "https://complyproof.oriancy.com/detectors/vector-databases.html",
+      "datePublished": "2026-12-08",
+      "dateModified": "2026-12-08",
+      "author": {
+        "@type": "Organization",
+        "@id": "https://oriancy.com/#organization",
+        "name": "Oriancy",
+        "url": "https://oriancy.com/",
+        "logo": "https://oriancy.com/og.png"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://oriancy.com/#organization",
+        "name": "Oriancy",
+        "url": "https://oriancy.com/",
+        "logo": "https://oriancy.com/og.png"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://complyproof.oriancy.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Controls & Detectors",
+          "item": "https://complyproof.oriancy.com/rules.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Vector Database Detectors",
+          "item": "https://complyproof.oriancy.com/detectors/vector-databases.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Which vector database detectors does ComplyProof detect automatically?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ComplyProof deterministically matches 9 real package signatures in this family (including pgvector (PostgreSQL Embeddings), Qdrant Vector DB Client (JS), Qdrant Vector DB Client (Python), Pinecone Vector DB (JS)) across package.json, requirements.txt, and pyproject.toml."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What compliance outputs are generated when these packages are detected?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ComplyProof emits a CycloneDX 1.5 AI-BOM, an EU AI Act (post-Digital Omnibus Reg. (EU) 2026/1744) classification, a DORA Art. 28 ICT Third-Party Register CSV, and a SHA-256 evidence manifest."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does ComplyProof upload source code or lockfiles to any server?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Never. Detection executes 100% locally in your browser, terminal, or GitHub Actions runner with 0 bytes of network egress."
+          }
+        }
+      ]
+    }
+  ]
+}
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/">
+          <img src="/favicon.svg" alt="ComplyProof logo" width="28" height="28" />
+          <span>ComplyProof</span>
+        </a>
+        <nav class="top-nav" aria-label="Primary">
+          <a href="/">Scanner</a>
+          <a href="/rules.html">Controls &amp; Detectors</a>
+          <a href="/complyproof-vs-manual-dora-nis2.html">vs Manual DORA / Vanta</a>
+          <a href="/ai-bom-generator-2026.html">AI-BOM</a>
+          <a href="/eu-ai-act-penalty-calculator-2026.html">Penalty Calc</a>
+          <a href="/dora-ict-register-generator.html">DORA</a>
+          <a href="/#pricing">Pricing</a>
+          <a href="https://github.com/oriancy/complyproof" target="_blank" rel="noopener">GitHub (MIT)</a>
+        </nav>
+        <a class="header-pro-cta" href="https://buy.polar.sh/polar_cl_kaCzarfNUC0jcV74WCv0HUxutN3KXU90pgFLd2Qun1S" rel="noopener">Pro $59</a>
+      </div>
+    </header>
+    <main class="wrap" style="padding-top:28px;padding-bottom:48px;">
+      <nav aria-label="Breadcrumb" style="font-size:0.85rem;color:var(--ink-muted,#4b5563);margin-bottom:12px;">
+        <a href="/">Home</a> &rsaquo; <a href="/rules.html">Controls &amp; Detectors</a> &rsaquo; <span>Vector Database Detectors</span>
+      </nav>
+      
+      <p class="kicker">ComplyProof AST Detector Family · 9 Real Signatures</p>
+      <h1>Vector Database Detectors (9 Signatures)</h1>
+      <div class="answer-capsule">
+        <strong>Direct Answer:</strong> Vector store clients and embedding databases detected locally for AI-BOM lineage and cross-border transfer audits. ComplyProof scans <code>package.json</code>, <code>requirements.txt</code>, and <code>pyproject.toml</code> offline to classify vendor data transfers, EU AI Act risk tier hints, and DORA Art. 28 ICT criticality across all <strong>9 detectors</strong> below.
+      </div>
+
+      <h2>Complete AST Detector Table (9 Real Signatures)</h2>
+      <div class="vs-table-wrap">
+        <table class="vs-table">
+          <thead>
+            <tr>
+              <th>Package Pattern</th>
+              <th>Display Name &amp; Vendor</th>
+              <th>Data Transfer Profile</th>
+              <th>EU AI Act Hint</th>
+              <th>DORA Criticality</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>pgvector</code> <small>(exact)</small></td><td><strong>pgvector (PostgreSQL Embeddings)</strong><br><small>Open Source / Self-Hosted</small></td><td>EU/Self-Hosted</td><td>Minimal</td><td><span class="rule-pill rule-pill-info">Standard</span></td></tr>
+            <tr><td><code>@qdrant/js-client-rest</code> <small>(exact)</small></td><td><strong>Qdrant Vector DB Client (JS)</strong><br><small>Qdrant Solutions GmbH (EU)</small></td><td>EU/Self-Hosted</td><td>Minimal</td><td><span class="rule-pill rule-pill-warn">Important</span></td></tr>
+            <tr><td><code>qdrant-client</code> <small>(exact)</small></td><td><strong>Qdrant Vector DB Client (Python)</strong><br><small>Qdrant Solutions GmbH (EU)</small></td><td>EU/Self-Hosted</td><td>Minimal</td><td><span class="rule-pill rule-pill-warn">Important</span></td></tr>
+            <tr><td><code>@pinecone-database/pinecone</code> <small>(exact)</small></td><td><strong>Pinecone Vector DB (JS)</strong><br><small>Pinecone Systems, Inc.</small></td><td>US/Non-EU Cloud API</td><td>Minimal</td><td><span class="rule-pill rule-pill-warn">Important</span></td></tr>
+            <tr><td><code>pinecone</code> <small>(exact)</small></td><td><strong>Pinecone Vector DB (Python)</strong><br><small>Pinecone Systems, Inc.</small></td><td>US/Non-EU Cloud API</td><td>Minimal</td><td><span class="rule-pill rule-pill-warn">Important</span></td></tr>
+            <tr><td><code>pinecone-client</code> <small>(exact)</small></td><td><strong>Pinecone Vector DB Client (Python)</strong><br><small>Pinecone Systems, Inc.</small></td><td>US/Non-EU Cloud API</td><td>Minimal</td><td><span class="rule-pill rule-pill-warn">Important</span></td></tr>
+            <tr><td><code>weaviate-client</code> <small>(exact)</small></td><td><strong>Weaviate Vector DB</strong><br><small>Weaviate B.V. (EU)</small></td><td>EU/Self-Hosted</td><td>Minimal</td><td><span class="rule-pill rule-pill-warn">Important</span></td></tr>
+            <tr><td><code>chromadb</code> <small>(exact)</small></td><td><strong>ChromaDB Vector Store</strong><br><small>Chroma / Open Source</small></td><td>Local/Zero-Egress</td><td>Minimal</td><td><span class="rule-pill rule-pill-info">Standard</span></td></tr>
+            <tr><td><code>pymilvus</code> <small>(exact)</small></td><td><strong>Milvus Vector DB Client</strong><br><small>Zilliz / LF AI</small></td><td>Configurable Cloud</td><td>Minimal</td><td><span class="rule-pill rule-pill-warn">Important</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Run Local AI-BOM &amp; DORA Scan (0 Upload)</h2>
+      <pre class="cli-box"><code>brew install oriancy/tap/complyproof
+complyproof . --free</code></pre>
+      <div class="cta-row" style="display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 22px;">
+        <a class="btn btn-primary" href="/#scanner">Scan Manifests in Browser (0 Upload)</a>
+        <a class="btn btn-secondary" href="/rules.html">All 84 Detectors Hub</a>
+        <a class="btn btn-secondary" href="/go/pro" rel="noopener">Pro Auditor Pack $59</a>
+        <a class="btn btn-secondary" href="/go/quartet" rel="noopener">Quartet $111.20</a>
+      </div>
+
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <div class="faq-item"><h3>Which vector database detectors does ComplyProof detect automatically?</h3><p>ComplyProof deterministically matches 9 real package signatures in this family (including pgvector (PostgreSQL Embeddings), Qdrant Vector DB Client (JS), Qdrant Vector DB Client (Python), Pinecone Vector DB (JS)) across package.json, requirements.txt, and pyproject.toml.</p></div>
+        <div class="faq-item"><h3>What compliance outputs are generated when these packages are detected?</h3><p>ComplyProof emits a CycloneDX 1.5 AI-BOM, an EU AI Act (post-Digital Omnibus Reg. (EU) 2026/1744) classification, a DORA Art. 28 ICT Third-Party Register CSV, and a SHA-256 evidence manifest.</p></div>
+        <div class="faq-item"><h3>Does ComplyProof upload source code or lockfiles to any server?</h3><p>Never. Detection executes 100% locally in your browser, terminal, or GitHub Actions runner with 0 bytes of network egress.</p></div>
+      </div>
+    
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-row" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center;">
+          <div>
+            © 2026 <a href="https://oriancy.com/">Oriancy</a> · <a href="https://oriancy.com/legal.html">Legal notice</a> · <a href="mailto:support@oriancy.com">support@oriancy.com</a>
+          </div>
+          <div class="footer-links">
+            <a href="/rules.html">Controls &amp; Detectors</a>
+            <a href="/complyproof-vs-manual-dora-nis2.html">vs Manual DORA / Vanta</a>
+            <a href="/ai-bom-generator-2026.html">AI-BOM</a>
+            <a href="/dora-ict-register-generator.html">DORA Register</a>
+            <a href="/fr/registre-dora-prestataires-tic.html">DORA (FR)</a>
+            <a href="/de/dora-ikt-drittparteien-register.html">DORA (DE)</a>
+            <a href="/privacy.html">Privacy</a>
+            <a href="/support.html">Support</a>
+            <a href="/rss.xml">RSS</a>
+            <a href="/llms.txt">llms.txt</a>
+          </div>
+        </div>
+
+      <div class="oriancy-suite-bridge" style="margin-top:18px;padding-top:14px;border-top:1px solid var(--border,#e5e7eb);font-size:0.86rem;color:var(--ink-muted,#4b5563);display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;">
+        <strong>Oriancy Suite:</strong>
+        <a href="https://oriancy.com/">Oriancy Hub</a>
+        <a href="https://stackguard.oriancy.com/">StackGuard</a>
+        <a href="https://complyproof.oriancy.com/">ComplyProof</a>
+        <a href="https://runnerproof.oriancy.com/">RunnerProof</a>
+        <a href="https://leastproof.oriancy.com/">LeastProof</a>
+        <a href="https://freshguard.oriancy.com/">FreshGuard (Confluence)</a>
+        <a href="https://dutyproof.oriancy.com/">DutyProof (Jira SoD)</a>
+        <a href="https://incidentproof.oriancy.com/">IncidentProof (JSM DORA)</a>
+        <a href="https://stackblueprint.oriancy.com/">StackBlueprint (n8n)</a>
+        <a href="https://ledgerandlaw.oriancy.com/">Ledger &amp; Law</a>
+      </div>
+      </div>
+    </footer>
+  </body>
+</html>

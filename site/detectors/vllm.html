@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>vLLM Serving Engine EU AI Act &amp; DORA | ComplyProof</title>
+    <meta name="description" content="Detect vLLM Serving Engine (vLLM Project / Self-Hosted) locally for EU AI Act AI-BOM &amp; DORA Art. 28 (Important criticality, EU/Self-Hosted)." />
+    <link rel="canonical" href="https://complyproof.oriancy.com/detectors/vllm.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="ComplyProof" />
+    <meta property="og:url" content="https://complyproof.oriancy.com/detectors/vllm.html" />
+    <meta property="og:title" content="vLLM Serving Engine — EU AI Act &amp; DORA Art. 28 Detector" />
+    <meta property="og:description" content="Detect vLLM Serving Engine (vLLM Project / Self-Hosted) locally for EU AI Act AI-BOM &amp; DORA Art. 28 (Important criticality, EU/Self-Hosted)." />
+    <meta property="og:image" content="https://complyproof.oriancy.com/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="vLLM Serving Engine — EU AI Act &amp; DORA Art. 28 Detector" />
+    <meta name="twitter:description" content="Detect vLLM Serving Engine (vLLM Project / Self-Hosted) locally for EU AI Act AI-BOM &amp; DORA Art. 28 (Important criticality, EU/Self-Hosted)." />
+    <meta name="twitter:image" content="https://complyproof.oriancy.com/og.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="stylesheet" href="/styles.css" />
+    <style>
+      .answer-capsule { border-left:4px solid #141413; padding:14px 18px; background:var(--surface,#fff); border-radius:0 8px 8px 0; margin:16px 0 22px; font-size:0.98rem; line-height:1.58; }
+      .meta-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:10px; margin:16px 0 24px; }
+      .meta-box { border:1px solid var(--border,#e5e7eb); border-radius:8px; padding:11px 13px; background:var(--surface,#fff); }
+      .meta-label { font-size:0.74rem; text-transform:uppercase; letter-spacing:0.04em; color:var(--ink-muted,#4b5563); display:block; margin-bottom:4px; }
+      .meta-val { font-weight:600; font-size:0.92rem; color:var(--ink,#111827); word-break:break-word; }
+      .diff-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:16px; margin:18px 0 26px; }
+      .code-card { border:1px solid var(--border,#e5e7eb); border-radius:10px; overflow:hidden; background:var(--surface,#fff); }
+      .code-card-head { padding:9px 14px; font-size:0.82rem; font-weight:700; border-bottom:1px solid var(--border,#e5e7eb); display:flex; justify-content:space-between; align-items:center; gap:8px; }
+      .code-card-bad .code-card-head { background:#fef2f2; color:#991b1b; }
+      .code-card-good .code-card-head { background:#ecfdf5; color:#065f46; }
+      .code-card pre { margin:0; padding:14px; overflow-x:auto; font-size:0.84rem; line-height:1.5; background:#141413; color:#f7f5f0; }
+      .cli-box { background:#141413; color:#f7f5f0; padding:14px 16px; border-radius:10px; overflow-x:auto; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:0.86rem; margin:12px 0 20px; }
+      .rule-pill { display:inline-block; font-size:0.75rem; font-weight:700; padding:2px 9px; border-radius:999px; border:1px solid var(--border,#d1d5db); text-transform:uppercase; }
+      .rule-pill-err { background:#fef2f2; color:#991b1b; border-color:#fecaca; }
+      .rule-pill-warn { background:#fffbeb; color:#92400e; border-color:#fde68a; }
+      .rule-pill-info { background:#f0f9ff; color:#075985; border-color:#bae6fd; }
+      .rule-tags { display:flex; flex-wrap:wrap; gap:6px; margin:10px 0 18px; }
+      .rule-tag { font-size:0.78rem; padding:3px 9px; border-radius:6px; background:var(--bg,#f3f4f6); border:1px solid var(--border,#e5e7eb); color:var(--ink-muted,#374151); }
+      .pro-strip { border:1px solid var(--border,#d1d5db); border-radius:12px; padding:18px 20px; background:var(--surface,#fff); margin:24px 0; display:flex; flex-wrap:wrap; gap:14px; align-items:center; justify-content:space-between; }
+      .vs-table-wrap { overflow-x:auto; margin:18px 0 26px; }
+      .vs-table { width:100%; border-collapse:collapse; background:var(--surface,#fff); border:1px solid var(--border,#e5e7eb); font-size:0.9rem; }
+      .vs-table th, .vs-table td { text-align:left; padding:10px 12px; border-bottom:1px solid var(--border,#e5e7eb); vertical-align:top; }
+      .vs-table th { background:var(--bg,#f3f4f6); font-weight:700; }
+      .neighbor-nav { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; margin:24px 0; }
+      .neighbor-card { display:block; border:1px solid var(--border,#e5e7eb); border-radius:10px; padding:12px 14px; background:var(--surface,#fff); text-decoration:none; color:inherit; }
+      .neighbor-card:hover { border-color:#141413; }
+      .faq-list { display:grid; gap:12px; margin:14px 0 26px; }
+      .faq-item { border:1px solid var(--border,#e5e7eb); border-radius:10px; padding:14px 16px; background:var(--surface,#fff); }
+      .faq-item h3 { margin:0 0 6px; font-size:1rem; }
+      .faq-item p { margin:0; font-size:0.93rem; color:var(--ink-muted,#374151); line-height:1.55; }
+    </style>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "vLLM Serving Engine — EU AI Act & DORA Art. 28 Detector",
+      "description": "Detect vLLM Serving Engine (vLLM Project / Self-Hosted) locally for EU AI Act AI-BOM & DORA Art. 28 (Important criticality, EU/Self-Hosted).",
+      "url": "https://complyproof.oriancy.com/detectors/vllm.html",
+      "datePublished": "2026-12-08",
+      "dateModified": "2026-12-08",
+      "author": {
+        "@type": "Organization",
+        "@id": "https://oriancy.com/#organization",
+        "name": "Oriancy",
+        "url": "https://oriancy.com/",
+        "logo": "https://oriancy.com/og.png"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://oriancy.com/#organization",
+        "name": "Oriancy",
+        "url": "https://oriancy.com/",
+        "logo": "https://oriancy.com/og.png"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://complyproof.oriancy.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Controls & Detectors",
+          "item": "https://complyproof.oriancy.com/rules.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "vLLM Serving Engine",
+          "item": "https://complyproof.oriancy.com/detectors/vllm.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How does ComplyProof classify vLLM Serving Engine under EU AI Act & DORA?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ComplyProof maps vLLM Serving Engine (vLLM Project / Self-Hosted) to category 'local-inference', data transfer profile 'EU/Self-Hosted', EU AI Act tier hint 'Transparency', and DORA Art. 28 criticality 'Important'."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What compliance action is required when vllm appears in requirements.txt?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "High-throughput self-hosted LLM server; document base model license & weights hash."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I generate a CycloneDX 1.5 AI-BOM for vLLM Serving Engine offline?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Run `complyproof .` locally or drop requirements.txt into the 0-upload browser scanner to export CycloneDX 1.5 AI-BOM JSON and DORA Art. 28 CSV with 0 bytes uploaded."
+          }
+        }
+      ]
+    }
+  ]
+}
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/">
+          <img src="/favicon.svg" alt="ComplyProof logo" width="28" height="28" />
+          <span>ComplyProof</span>
+        </a>
+        <nav class="top-nav" aria-label="Primary">
+          <a href="/">Scanner</a>
+          <a href="/rules.html">Controls &amp; Detectors</a>
+          <a href="/complyproof-vs-manual-dora-nis2.html">vs Manual DORA / Vanta</a>
+          <a href="/ai-bom-generator-2026.html">AI-BOM</a>
+          <a href="/eu-ai-act-penalty-calculator-2026.html">Penalty Calc</a>
+          <a href="/dora-ict-register-generator.html">DORA</a>
+          <a href="/#pricing">Pricing</a>
+          <a href="https://github.com/oriancy/complyproof" target="_blank" rel="noopener">GitHub (MIT)</a>
+        </nav>
+        <a class="header-pro-cta" href="https://buy.polar.sh/polar_cl_kaCzarfNUC0jcV74WCv0HUxutN3KXU90pgFLd2Qun1S" rel="noopener">Pro $59</a>
+      </div>
+    </header>
+    <main class="wrap" style="padding-top:28px;padding-bottom:48px;">
+      <nav aria-label="Breadcrumb" style="font-size:0.85rem;color:var(--ink-muted,#4b5563);margin-bottom:12px;">
+        <a href="/">Home</a> &rsaquo; <a href="/rules.html">Controls &amp; Detectors</a> &rsaquo; <span>vLLM Serving Engine</span>
+      </nav>
+      
+      <p class="kicker">ComplyProof AI Detector · local-inference · vLLM Project / Self-Hosted</p>
+      <h1>vLLM Serving Engine: EU AI Act &amp; DORA Art. 28 Audit</h1>
+      <div class="rule-tags">
+        <span class="rule-pill rule-pill-warn">DORA: Important</span>
+        <span class="rule-tag">EU AI Act: Transparency</span>
+        <span class="rule-tag">Transfer: EU/Self-Hosted</span>
+        <span class="rule-tag">Pattern: <code>vllm</code></span>
+      </div>
+
+      <div class="answer-capsule">
+        <strong>Direct Answer:</strong> Detecting <code>vllm</code> (vLLM Project / Self-Hosted) flags a <strong>Important</strong> ICT third-party dependency with data transfer profile <strong>EU/Self-Hosted</strong> and EU AI Act tier hint <strong>Transparency</strong>. <strong>Auditor note:</strong> High-throughput self-hosted LLM server; document base model license &amp; weights hash.
+      </div>
+
+      <div class="meta-grid">
+        <div class="meta-box"><span class="meta-label">Signature Pattern</span><span class="meta-val"><code>vllm</code></span></div>
+        <div class="meta-box"><span class="meta-label">Vendor</span><span class="meta-val">vLLM Project / Self-Hosted</span></div>
+        <div class="meta-box"><span class="meta-label">Transfer Profile</span><span class="meta-val">EU/Self-Hosted</span></div>
+        <div class="meta-box"><span class="meta-label">EU AI Act Tier</span><span class="meta-val">Transparency</span></div>
+        <div class="meta-box"><span class="meta-label">DORA Art. 28</span><span class="meta-val">Important</span></div>
+      </div>
+
+      <h2>Detected Manifest vs. Generated CycloneDX 1.5 AI-BOM Output</h2>
+      <div class="diff-grid">
+        <div class="code-card code-card-bad">
+          <div class="code-card-head"><span>Input Manifest Detected</span><span>requirements.txt</span></div>
+          <pre><code>vllm==0.7.3
+transformers==4.49.0</code></pre>
+        </div>
+        <div class="code-card code-card-good">
+          <div class="code-card-head"><span>ComplyProof CycloneDX 1.5 AI-BOM Record</span><span>ai-bom.cdx.json</span></div>
+          <pre><code>{
+  &quot;bomFormat&quot;: &quot;CycloneDX&quot;,
+  &quot;specVersion&quot;: &quot;1.5&quot;,
+  &quot;components&quot;: [{
+    &quot;type&quot;: &quot;machine-learning-model&quot;,
+    &quot;name&quot;: &quot;vLLM Serving Engine&quot;,
+    &quot;publisher&quot;: &quot;vLLM Project / Self-Hosted&quot;,
+    &quot;properties&quot;: [
+      { &quot;name&quot;: &quot;oriancy:category&quot;, &quot;value&quot;: &quot;local-inference&quot; },
+      { &quot;name&quot;: &quot;oriancy:transferProfile&quot;, &quot;value&quot;: &quot;EU/Self-Hosted&quot; },
+      { &quot;name&quot;: &quot;oriancy:euAiActTier&quot;, &quot;value&quot;: &quot;Transparency&quot; },
+      { &quot;name&quot;: &quot;oriancy:doraCriticality&quot;, &quot;value&quot;: &quot;Important&quot; }
+    ]
+  }]
+}</code></pre>
+        </div>
+      </div>
+
+      <h2>Generate Auditor Pack Locally (0 Upload)</h2>
+      <pre class="cli-box"><code>brew install oriancy/tap/complyproof
+complyproof . --free</code></pre>
+      <div class="cta-row" style="display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 22px;">
+        <a class="btn btn-primary" href="/#scanner">Scan requirements.txt in Browser (0 Upload)</a>
+        <a class="btn btn-secondary" href="/go/pro" rel="noopener">Pro Auditor Pack $59</a>
+        <a class="btn btn-secondary" href="/go/agency" rel="noopener">Agency Pack $149</a>
+        <a class="btn btn-secondary" href="/go/quartet" rel="noopener">Quartet $111.20</a>
+      </div>
+
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list"><div class="faq-item"><h3>How does ComplyProof classify vLLM Serving Engine under EU AI Act &amp; DORA?</h3><p>ComplyProof maps vLLM Serving Engine (vLLM Project / Self-Hosted) to category 'local-inference', data transfer profile 'EU/Self-Hosted', EU AI Act tier hint 'Transparency', and DORA Art. 28 criticality 'Important'.</p></div><div class="faq-item"><h3>What compliance action is required when vllm appears in requirements.txt?</h3><p>High-throughput self-hosted LLM server; document base model license &amp; weights hash.</p></div><div class="faq-item"><h3>Can I generate a CycloneDX 1.5 AI-BOM for vLLM Serving Engine offline?</h3><p>Yes. Run `complyproof .` locally or drop requirements.txt into the 0-upload browser scanner to export CycloneDX 1.5 AI-BOM JSON and DORA Art. 28 CSV with 0 bytes uploaded.</p></div></div>
+
+      <h2>Related AI Detectors &amp; Milestones</h2>
+      <div class="neighbor-nav">
+        <a class="neighbor-card" href="/detectors/ollama.html"><span class="meta-label">Previous Detector</span><strong>ollama</strong></a>
+        
+        <a class="neighbor-card" href="/complyproof-vs-gitleaks.html"><span class="meta-label">Comparison</span><strong>ComplyProof vs Gitleaks</strong></a>
+      </div>
+    
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-row" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center;">
+          <div>
+            © 2026 <a href="https://oriancy.com/">Oriancy</a> · <a href="https://oriancy.com/legal.html">Legal notice</a> · <a href="mailto:support@oriancy.com">support@oriancy.com</a>
+          </div>
+          <div class="footer-links">
+            <a href="/rules.html">Controls &amp; Detectors</a>
+            <a href="/complyproof-vs-manual-dora-nis2.html">vs Manual DORA / Vanta</a>
+            <a href="/ai-bom-generator-2026.html">AI-BOM</a>
+            <a href="/dora-ict-register-generator.html">DORA Register</a>
+            <a href="/fr/registre-dora-prestataires-tic.html">DORA (FR)</a>
+            <a href="/de/dora-ikt-drittparteien-register.html">DORA (DE)</a>
+            <a href="/privacy.html">Privacy</a>
+            <a href="/support.html">Support</a>
+            <a href="/rss.xml">RSS</a>
+            <a href="/llms.txt">llms.txt</a>
+          </div>
+        </div>
+
+      <div class="oriancy-suite-bridge" style="margin-top:18px;padding-top:14px;border-top:1px solid var(--border,#e5e7eb);font-size:0.86rem;color:var(--ink-muted,#4b5563);display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;">
+        <strong>Oriancy Suite:</strong>
+        <a href="https://oriancy.com/">Oriancy Hub</a>
+        <a href="https://stackguard.oriancy.com/">StackGuard</a>
+        <a href="https://complyproof.oriancy.com/">ComplyProof</a>
+        <a href="https://runnerproof.oriancy.com/">RunnerProof</a>
+        <a href="https://leastproof.oriancy.com/">LeastProof</a>
+        <a href="https://freshguard.oriancy.com/">FreshGuard (Confluence)</a>
+        <a href="https://dutyproof.oriancy.com/">DutyProof (Jira SoD)</a>
+        <a href="https://incidentproof.oriancy.com/">IncidentProof (JSM DORA)</a>
+        <a href="https://stackblueprint.oriancy.com/">StackBlueprint (n8n)</a>
+        <a href="https://ledgerandlaw.oriancy.com/">Ledger &amp; Law</a>
+      </div>
+      </div>
+    </footer>
+  </body>
+</html>
