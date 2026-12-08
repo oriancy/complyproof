@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Free EU CRA, NIS2 &amp; SOC 2 CI/CD Readiness Checker (0 Upload) | ComplyProof</title>
+    <meta
+      name="description"
+      content="100% client-side EU CRA Art. 13, NIS2 Art. 21 &amp; SOC 2 CC8.1 CI/CD and dependency readiness checker. Detect 10 compliance gaps locally in your browser with 0 bytes uploaded and 0 login."
+    />
+    <link rel="canonical" href="https://complyproof.oriancy.com/checker.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://complyproof.oriancy.com/checker.html" />
+    <meta property="og:title" content="EU CRA, NIS2 &amp; SOC 2 CI/CD Readiness Checker (100% Local, 0 Upload)" />
+    <meta
+      property="og:description"
+      content="Paste package.json, Dockerfile, or GitHub Actions YAML to score 10 EU CRA Art. 13, NIS2 Art. 21 &amp; SOC 2 CC8.1 compliance controls locally. 0 egress, 0 signup."
+    />
+    <meta property="og:image" content="https://complyproof.oriancy.com/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="ComplyProof: Local EU CRA, NIS2 &amp; SOC 2 CI/CD Readiness Checker." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://complyproof.oriancy.com/og.png" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="stylesheet" href="/styles.css" />
+    <style>
+      .checker-fw-pill {
+        margin: 0 4px 4px 0;
+        white-space: nowrap;
+      }
+      .checker-detail {
+        font-size: 0.86rem;
+        color: var(--ink);
+        margin-bottom: 4px;
+      }
+      .checker-fix {
+        font-size: 0.82rem;
+        color: var(--ink-muted);
+      }
+      .checker-toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+        margin: 12px 0 18px;
+      }
+      .checker-metrics {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
+        margin: 16px 0;
+      }
+      @media (max-width: 760px) {
+        .checker-metrics {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      @media (max-width: 460px) {
+        .checker-metrics {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "ComplyProof EU CRA, NIS2 & SOC 2 CI/CD Readiness Checker",
+      "url": "https://complyproof.oriancy.com/checker.html",
+      "applicationCategory": "SecurityApplication",
+      "operatingSystem": "Web",
+      "softwareVersion": "1.1.0",
+      "description": "100% client-side, zero-egress EU CRA Art. 13, NIS2 Art. 21 & SOC 2 CC8.1 CI/CD and dependency readiness checker scoring 10 deterministic compliance controls locally in the browser.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://oriancy.com/#organization",
+        "name": "Oriancy",
+        "url": "https://oriancy.com/",
+        "logo": "https://oriancy.com/og.png"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does the EU CRA, NIS2 & SOC 2 CI/CD Checker upload my manifests or secrets?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. All 10 compliance checks execute 100% locally in your browser using external static JavaScript under a strict Content-Security-Policy with 0 bytes uploaded and 0 login required."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which regulatory controls does this CI/CD checker map to?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Every finding maps directly to EU Cyber Resilience Act (CRA) Article 13 (SBOM, vulnerability handling, secure defaults), NIS2 Article 21 (supply-chain security and access hygiene), and SOC 2 CC8.1 (change management and release provenance)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How can I automate these checks in GitHub Actions with verifiable SHA-256 evidence?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Run npx complyproof@1.1.0 locally or add uses: oriancy/complyproof@v1 in GitHub Actions to generate a CycloneDX 1.5 AI-BOM/SBOM and a tamper-evident MANIFEST.sha256 auditor pack on every pull request."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://complyproof.oriancy.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "EU CRA, NIS2 & SOC 2 CI/CD Readiness Checker",
+          "item": "https://complyproof.oriancy.com/checker.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/">
+          <img src="/favicon.svg" alt="ComplyProof logo" width="28" height="28" />
+          <span>ComplyProof</span>
+        </a>
+        <nav class="top-nav" aria-label="Primary">
+          <a href="/">Scanner</a>
+          <a href="/checker.html" aria-current="page">CRA/SOC2 Checker</a>
+          <a href="/ai-bom-generator-2026.html">AI-BOM</a>
+          <a href="/eu-ai-act-scanner.html">EU AI Act</a>
+          <a href="/dora-ict-register-generator.html">DORA</a>
+          <a href="/rules.html">Rules</a>
+          <a href="/support.html">Support</a>
+        </nav>
+        <div class="header-right">
+          <span class="zero-badge">0 bytes sent · local JS only</span>
+          <a class="header-pro-cta" href="/go/pro">Pro $59</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">ComplyProof</a> / <span>EU CRA, NIS2 &amp; SOC 2 CI/CD Checker</span>
+      </nav>
+
+      <span class="kicker">EU CRA Art. 13 · NIS2 Art. 21 · SOC 2 CC8.1 · 100% Local Browser</span>
+      <h1>EU CRA, NIS2 &amp; SOC 2 CI/CD &amp; Dependency Readiness Checker</h1>
+      <p class="lead">
+        Paste or drop your <code>package.json</code>, <code>Dockerfile</code>, or GitHub Actions YAML to audit
+        <strong>10 deterministic supply-chain &amp; CI/CD compliance controls</strong> locally in your browser.
+        Zero egress, zero OAuth, zero login.
+      </p>
+
+      <section class="scanner-panel" aria-label="EU CRA, NIS2 and SOC 2 CI/CD Readiness Checker">
+        <div class="preset-bar">
+          <span class="preset-label">1-Click Presets:</span>
+          <button
+            type="button"
+            class="btn btn-secondary btn-sm"
+            data-checker-preset="noncompliant-node-ci"
+          >
+            Load non-compliant package.json + workflow
+          </button>
+          <button
+            type="button"
+            class="btn btn-secondary btn-sm"
+            data-checker-preset="noncompliant-docker-deps"
+          >
+            Load non-compliant Dockerfile + deps
+          </button>
+          <button
+            type="button"
+            class="btn btn-secondary btn-sm"
+            data-checker-preset="ready-cra-soc2"
+          >
+            Load CRA/SOC2-ready manifest
+          </button>
+        </div>
+
+        <div id="checker-dropzone" class="dropzone">
+          <div>
+            <strong>Local File Reader (0 bytes leave your browser)</strong><br />
+            <span style="font-size:0.84rem;color:var(--ink-muted);">
+              Drop or pick <code>package.json</code>, <code>Dockerfile</code>, <code>.github/workflows/*.yml</code>,
+              or <code>SECURITY.md</code>.
+            </span>
+          </div>
+          <label class="btn btn-secondary btn-sm" for="checker-file">
+            Choose local file(s)
+            <input
+              id="checker-file"
+              type="file"
+              multiple
+              accept=".json,.yml,.yaml,.txt,.md,Dockerfile"
+              style="display:none;"
+            />
+          </label>
+        </div>
+
+        <div class="field">
+          <label for="checker-input">Manifest / CI Workflow / Dockerfile Input (Evaluated Locally)</label>
+          <textarea
+            id="checker-input"
+            spellcheck="false"
+            placeholder="Paste package.json, Dockerfile, and/or .github/workflows/ci.yml here..."
+          ></textarea>
+        </div>
+
+        <div class="checker-toolbar">
+          <button type="button" id="checker-run-btn" class="btn btn-primary btn-sm">Run 10 Local Checks</button>
+          <button type="button" id="checker-copy-json" class="btn btn-secondary btn-sm">Copy JSON Report</button>
+          <button type="button" id="checker-clear-btn" class="btn btn-secondary btn-sm">Clear</button>
+          <span id="checker-status-note" style="font-size:0.84rem;color:var(--ink-muted);" aria-live="polite">
+            Ready — 0 network calls.
+          </span>
+        </div>
+
+        <div class="checker-metrics" aria-label="Readiness Summary">
+          <div class="metric-box">
+            <div class="metric-label">Readiness Score</div>
+            <div id="checker-score-val" class="metric-value">—/100</div>
+            <div class="metric-sub">10 deterministic controls</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">Audit Status</div>
+            <div style="margin-top:4px;">
+              <span id="checker-badge" class="pill pill-slate">WAITING_INPUT</span>
+            </div>
+            <div class="metric-sub">GAP_CRITICAL · PARTIAL · AUDIT_READY</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">Controls Passed</div>
+            <div id="checker-passed-count" class="metric-value">—</div>
+            <div class="metric-sub">Verified locally</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">Compliance Gaps</div>
+            <div id="checker-gaps-count" class="metric-value">—</div>
+            <div class="metric-sub">CRA · NIS2 · SOC 2 CC8.1</div>
+          </div>
+        </div>
+
+        <div id="checker-results" aria-live="polite"></div>
+      </section>
+
+      <h2>Automate Tamper-Evident Evidence in Local CLI &amp; GitHub Actions</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3 style="margin-top:0;">1. Run Locally (Zero Telemetry CLI)</h3>
+          <p style="font-size:0.88rem;color:var(--ink-muted);">
+            Generate a deterministic Risk Summary, CycloneDX 1.5 AI-BOM/SBOM, and verifiable
+            <code>MANIFEST.sha256</code> on your workstation:
+          </p>
+          <pre id="checker-cli-code" class="code-block">npx complyproof@1.1.0 . --free --out ./complyproof-out</pre>
+          <button type="button" id="checker-copy-cli" class="btn btn-secondary btn-sm">Copy CLI Command</button>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-top:0;">2. Enforce on Every PR (GitHub Action)</h3>
+          <p style="font-size:0.88rem;color:var(--ink-muted);">
+            Add the native Node 20 action directly to <code>.github/workflows/compliance.yml</code> (no SaaS OAuth):
+          </p>
+          <pre id="checker-action-code" class="code-block">- name: ComplyProof CRA / NIS2 / SOC 2 Gate
+  uses: oriancy/complyproof@v1
+  with:
+    out-dir: ./complyproof-out</pre>
+          <button type="button" id="checker-copy-action" class="btn btn-secondary btn-sm">
+            Copy GitHub Action YAML
+          </button>
+        </div>
+      </div>
+
+      <section class="card" aria-label="ComplyProof Pro and Agency Packs">
+        <h2 style="margin-top:0;">Need Auditor-Ready Dossiers &amp; Signed <code>MANIFEST.sha256</code>?</h2>
+        <p style="font-size:0.92rem;color:var(--ink-muted);">
+          Unlock the complete offline CLI + 8-file Auditor Pack (CycloneDX 1.5 AI-BOM, OWASP-sanitized CSV inventory,
+          DORA Art. 28 ICT Register, SOC 2 CC6–CC9 Crosswalk, 25 Enterprise RFP answers, and verifiable
+          <code>MANIFEST.sha256</code>). One-time payment via Polar.sh · Instant MoR VAT invoice ·
+          <strong>14-day money-back guarantee</strong>.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-green" href="/go/pro" data-cta="paid-pro">ComplyProof Pro — $59 One-Time (3 seats)</a>
+          <a class="btn btn-primary" href="/go/agency" data-cta="paid-agency">ComplyProof Agency — $149 One-Time (15 seats)</a>
+          <a class="btn btn-secondary" href="/guides/cra-nis2-sbom-github-actions.html">Read CRA &amp; NIS2 SBOM Guide</a>
+        </div>
+      </section>
+
+      <h2>Frequently Asked Questions</h2>
+      <div class="card">
+        <h3 style="margin-top:0;">Does this checker transmit my package.json, Dockerfile, or workflow YAML?</h3>
+        <p style="font-size:0.9rem;">
+          Never. Every check executes deterministically in your local browser via <code>/checker-ui.js</code> under a
+          strict <code>Content-Security-Policy: script-src 'self'</code>. You can verify 0 outgoing network calls in
+          DevTools Network or run offline.
+        </p>
+        <h3>Which 10 compliance gaps are checked?</h3>
+        <p style="font-size:0.9rem;">
+          Unpinned dependency versions (<code>*</code>/<code>latest</code>/<code>^</code>), missing CycloneDX/SPDX
+          SBOM generation, missing SLSA/build provenance attestation, missing SPDX <code>license</code> or unreviewed
+          AGPL risk, mutable Docker <code>:latest</code> images, missing CI CVE/OSV scan, missing
+          <code>SECURITY.md</code> policy, missing <code>engines</code>/runtime pinning, hardcoded secrets/tokens,
+          and missing audit artifact retention.
+        </p>
+        <h3>Is this checker legal advice?</h3>
+        <p style="font-size:0.9rem;margin-bottom:0;">
+          No. ComplyProof is an engineering readiness &amp; evidence automation toolkit — not legal advice. Use it to
+          eliminate concrete technical gaps before formal EU CRA, NIS2, DORA, or SOC 2 auditor review.
+        </p>
+      </div>
+
+      <div class="legal-note">
+        <strong>Engineering readiness &amp; evidence automation toolkit — not legal advice.</strong> All checks run
+        100% locally in your browser (0 egress, 0 telemetry, 0 login).
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-row">
+        <div>
+          © 2026
+          <a href="https://oriancy.com/"
+            ><svg
+              class="oriancy-mark"
+              aria-hidden="true"
+              focusable="false"
+              width="14"
+              height="14"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+            >
+              <rect width="24" height="24" rx="5.5" fill="#141413" />
+              <path
+                d="M 17.61 11.42 A 6.2 6.2 0 1 1 12.58 6.39"
+                fill="none"
+                stroke="#F7F5F0"
+                stroke-width="2.3"
+                stroke-linecap="butt"
+              />
+              <line
+                x1="14.47"
+                y1="9.53"
+                x2="16.80"
+                y2="7.20"
+                stroke="#F7F5F0"
+                stroke-width="2.15"
+                stroke-linecap="butt"
+              />
+              <circle cx="11.5" cy="12.5" r="2.55" fill="#2F6CA3" /></svg
+            >Oriancy</a
+          >
+          · <a href="https://oriancy.com/legal.html">Legal notice</a> ·
+          <a href="mailto:support@oriancy.com">support@oriancy.com</a><br />
+          <span>Engineering readiness &amp; evidence automation toolkit — not legal advice.</span>
+        </div>
+        <div class="footer-links">
+          <a href="/">Scanner</a>
+          <a href="/checker.html">CRA/SOC2 Checker</a>
+          <a href="/rules.html">Controls &amp; Detectors</a>
+          <a href="/guides/soc2-cicd-evidence-automation.html">SOC 2 CI/CD Guide</a>
+          <a href="/guides/cra-nis2-sbom-github-actions.html">CRA &amp; NIS2 SBOM Guide</a>
+          <a href="/ai-bom-generator-2026.html">AI-BOM</a>
+          <a href="/eu-ai-act-scanner.html">EU AI Act</a>
+          <a href="/dora-ict-register-generator.html">DORA</a>
+          <a href="/privacy.html">Privacy</a>
+          <a href="/support.html">Support</a>
+          <a href="/llms.txt">llms.txt</a>
+        </div>
+      </div>
+    </footer>
+
+    <script defer src="/checker-ui.js"></script>
+  </body>
+</html>

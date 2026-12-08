@@ -50,6 +50,7 @@ It deterministically detects 84 AI detectors (61 package SDKs, 15 Docker images,
 ## Key Pages
 
 - Scanner & Calculator: https://complyproof.oriancy.com/
+- EU CRA, NIS2 & SOC 2 CI/CD Readiness Checker (100% Local Browser, 0 Upload): https://complyproof.oriancy.com/checker.html
 - Free AI-BOM Generator (CycloneDX 1.5 JSON & CSV, 0 Upload): https://complyproof.oriancy.com/ai-bom-generator-2026.html
 - 2026 EU AI Act Penalty Calculator (Art. 99 & SME Cap Art. 99(6)): https://complyproof.oriancy.com/eu-ai-act-penalty-calculator-2026.html
 - EU AI Act Scanner & Art. 50 Checker (2026): https://complyproof.oriancy.com/eu-ai-act-scanner.html
