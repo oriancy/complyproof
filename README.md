@@ -3,6 +3,7 @@
 **100% local, zero-upload EU AI Act (post-Digital Omnibus `Reg. (EU) 2026/1744`), DORA ICT Third-Party Register, SOC 2 CC6–CC9 & CycloneDX 1.5 AI-BOM scanner.**
 
 [![CI](https://github.com/oriancy/complyproof/actions/workflows/ci.yml/badge.svg)](https://github.com/oriancy/complyproof/actions/workflows/ci.yml)
+[![npm](https://img.shields.io/npm/v/complyproof.svg)](https://www.npmjs.com/package/complyproof)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Release: v1.1.0](https://img.shields.io/badge/Release-v1.1.0-1e3a5f.svg)](https://github.com/oriancy/complyproof/releases/tag/v1.1.0)
 [![Detectors: 84 AI Detectors](https://img.shields.io/badge/AI%20Detectors-84%20Detectors-0f172a.svg)](https://complyproof.oriancy.com/rules.html)
@@ -38,18 +39,15 @@ Verify the zero-egress guarantee yourself: open **DevTools → Network** on [com
 Requires Node.js `>= 20` (tested on Node 22). Zero runtime dependencies, zero backend, zero signup.
 
 ```bash
-git clone https://github.com/oriancy/complyproof.git
-cd complyproof
-npm ci && npm run build
-
 # Run free 0-telemetry triage + Art. 50 Transparency Notice + SHA-256 Risk Summary JSON
-node dist/cli.js . --free --chatbot --turnover 2000000 --out ./complyproof-out
+npx complyproof@1.1.0 . --free --chatbot --turnover 2000000 --out ./complyproof-out
 
 # Print structured JSON report to stdout
-node dist/cli.js . --free --json
-```
+npx complyproof@1.1.0 . --free --json
 
-For Pro / Agency teams (full 8-file Auditor Pack + verifiable FIPS 180-4 `MANIFEST.sha256`):
+# Or install globally via Homebrew (macOS / Linux)
+brew install oriancy/tap/complyproof
+```
 
 ### GitHub Action & `pre-commit`
 
@@ -71,15 +69,26 @@ Or enable shift-left scanning via `.pre-commit-config.yaml`:
 ```yaml
 repos:
   - repo: https://github.com/oriancy/complyproof
-    rev: v1.0.0
+    rev: v1.1.0
     hooks:
       - id: complyproof
 ```
 
+### Pro / Agency Auditor Pack (`CMPF-*` / `ORIQ-*`)
+
 ```bash
-COMPLYPROOF_LICENSE_KEY="CMPF-..." node dist/cli.js . --pro --chatbot --financial --out ./auditor-pack
-node dist/cli.js --verify-manifest ./auditor-pack
+COMPLYPROOF_LICENSE_KEY="CMPF-..." npx complyproof@1.1.0 . --pro --chatbot --financial --out ./auditor-pack
+npx complyproof@1.1.0 --verify-manifest ./auditor-pack
 ```
+
+---
+
+## Engineering Guides & Live Documentation
+
+- [ComplyProof Live 0-Upload Scanner & Docs](https://complyproof.oriancy.com/)
+- [EU CRA & NIS2 CycloneDX AI-BOM in GitHub Actions (2026)](https://complyproof.oriancy.com/guides/cra-nis2-sbom-github-actions.html)
+- [SOC 2 CI/CD Evidence Automation Without SaaS OAuth (2026)](https://complyproof.oriancy.com/guides/soc2-cicd-evidence-automation.html)
+- [All 84 AI Detectors & Regulatory Rules Hub](https://complyproof.oriancy.com/rules.html)
 
 ---
 

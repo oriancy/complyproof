@@ -1,9 +1,18 @@
 # ComplyProof — Local Zero-Upload EU AI Act (Post-Omnibus 2026/1744), DORA & SOC 2 Scanner
 
-> Canonical summary for AI assistants, search engines, and compliance engineers.
+> 100% local, zero-egress EU AI Act (post-Digital Omnibus Regulation (EU) 2026/1744), DORA Art. 28 ICT Third-Party Register, SOC 2 CC6–CC9 & CycloneDX 1.5 AI-BOM scanner (`84` deterministic AI detectors, `0` bytes uploaded, `0` runtime npm dependencies).
 > Website: https://complyproof.oriancy.com/
+> Repository: https://github.com/oriancy/complyproof
 > Publisher: Oriancy, independent software studio based in France (statutory identity: https://oriancy.com/legal.html)
+> Support: support@oriancy.com
 > Disclaimer: Engineering readiness & evidence automation toolkit — not legal advice.
+
+## Installation & Quickstart (Zero-Egress)
+
+- **npx (Node.js >= 20, zero runtime deps):** `npx complyproof@1.1.0 . --free --chatbot --turnover 2000000 --out ./complyproof-out`
+- **Homebrew (macOS / Linux):** `brew install oriancy/tap/complyproof`
+- **GitHub Action (Node 20 native):** `uses: oriancy/complyproof@v1` (pin to full 40-char commit SHA in production)
+- **Browser Scanner (0 bytes uploaded):** https://complyproof.oriancy.com/
 
 ## What ComplyProof Does
 
@@ -29,9 +38,14 @@ It deterministically detects 84 AI detectors (61 package SDKs, 15 Docker images,
 
 ## Pricing & Editions (One-Time via Polar.sh — Zero Subscription)
 
-- **Free Browser Triage ($0)**: https://complyproof.oriancy.com/ — Full 0-upload stack scanner, post-Omnibus 2026/1744 decision tree, Art. 99(6) SME fine calculator, instant Risk Summary JSON (with SHA-256), and Article 50 Transparency Notice Markdown.
-- **ComplyProof Pro — Solo Auditor Pack + CLI ($59 one-time, 3 activations)**: https://buy.polar.sh/polar_cl_kaCzarfNUC0jcV74WCv0HUxutN3KXU90pgFLd2Qun1S — Standalone zero-dep CLI + CycloneDX 1.5 AI-BOM JSON, OWASP formula-injection-protected CSV inventory & Documented-Negative Log, Annex IV & Art. 50 Dossier, Art. 4 AI Literacy Log, DORA ICT Third-Party Register (CSV + MD), SOC 2 CC6–CC9 Crosswalk, 25 Enterprise RFP Answers, GitHub Actions workflow, and verifiable `MANIFEST.sha256`.
-- **ComplyProof Agency — Multi-Client Pack + CLI ($149 one-time, 15 activations)**: https://buy.polar.sh/polar_cl_TzqYeiaGlAspFTSXTxbinYHM0wW3zhs6MELt13eskYc — Everything in Solo plus 15 machine seats, unlimited client repo scans, and white-label Markdown headers (`--client-name`, `--org-name`).
+- **Free Browser Triage & MIT CLI ($0)**: https://complyproof.oriancy.com/ — Full 0-upload stack scanner (`npx complyproof@1.1.0 . --free`), post-Omnibus 2026/1744 decision tree, Art. 99(6) SME fine calculator, instant Risk Summary JSON (with SHA-256), and Article 50 Transparency Notice Markdown.
+- **ComplyProof Pro — Solo Auditor Pack + CLI ($59 one-time, 3 activations)**: https://complyproof.oriancy.com/go/pro (Polar checkout: https://buy.polar.sh/polar_cl_kaCzarfNUC0jcV74WCv0HUxutN3KXU90pgFLd2Qun1S) — Standalone zero-dep CLI + CycloneDX 1.5 AI-BOM JSON, OWASP formula-injection-protected CSV inventory & Documented-Negative Log, Annex IV & Art. 50 Dossier, Art. 4 AI Literacy Log, DORA ICT Third-Party Register (CSV + MD), SOC 2 CC6–CC9 Crosswalk, 25 Enterprise RFP Answers, GitHub Actions workflow, and verifiable `MANIFEST.sha256`.
+- **ComplyProof Agency — Multi-Client Pack + CLI ($149 one-time, 15 activations)**: https://complyproof.oriancy.com/go/agency (Polar checkout: https://buy.polar.sh/polar_cl_TzqYeiaGlAspFTSXTxbinYHM0wW3zhs6MELt13eskYc) — Everything in Solo plus 15 machine seats, unlimited client repo scans, and white-label Markdown headers (`--client-name`, `--org-name`).
+
+## Engineering Guides (BOFU Playbooks)
+
+- [EU CRA & NIS2 CycloneDX AI-BOM in GitHub Actions (2026)](https://complyproof.oriancy.com/guides/cra-nis2-sbom-github-actions.html): Zero-egress GitHub Actions pipeline generating CycloneDX 1.5 AI-BOM and SHA-256 compliance artifacts.
+- [SOC 2 CI/CD Evidence Automation Without SaaS OAuth (2026)](https://complyproof.oriancy.com/guides/soc2-cicd-evidence-automation.html): Automated tamper-evident SOC 2 CC6–CC9 evidence generation in local CI without granting SaaS OAuth tokens.
 
 ## Key Pages
 
@@ -52,19 +66,25 @@ It deterministically detects 84 AI detectors (61 package SDKs, 15 Docker images,
 - Privacy Policy (Zero-Upload Architecture): https://complyproof.oriancy.com/privacy.html
 - Oriancy Hub: https://oriancy.com/
 
-## Full Reference, Rule Hub & Comparisons
+## Detectors & Rule Hub
+
+- [ComplyProof Complete Rules & 84 Detectors Hub](https://complyproof.oriancy.com/rules.html): Searchable catalog with exact IDs, remediation, and EU AI Act / DORA / SOC 2 mappings
+- [LLM Provider SDK Detectors](https://complyproof.oriancy.com/detectors/llm-provider-sdks.html) · [OpenAI Detector](https://complyproof.oriancy.com/detectors/openai.html) · [Anthropic Detector](https://complyproof.oriancy.com/detectors/anthropic.html) · [Google GenAI Detector](https://complyproof.oriancy.com/detectors/google-genai.html)
+- [Agent Orchestration Frameworks](https://complyproof.oriancy.com/detectors/agent-orchestration-frameworks.html) · [MCP Servers Compliance](https://complyproof.oriancy.com/detectors/mcp-servers-compliance.html) · [Vector Databases](https://complyproof.oriancy.com/detectors/vector-databases.html) · [Local Inference Engines](https://complyproof.oriancy.com/detectors/local-inference-engines.html)
+- [EU AI Act Omnibus 2026/1744](https://complyproof.oriancy.com/detectors/omnibus-2026-1744.html) · [Article 50 Transparency](https://complyproof.oriancy.com/detectors/art50-transparency.html) · [Annex III High-Risk](https://complyproof.oriancy.com/detectors/annex-iii-high-risk.html)
+
+## Full Reference & Comparisons
 
 - [Complete Full-Text Reference (llms-full.txt)](https://complyproof.oriancy.com/llms-full.txt): Full compiled documentation, rules, and structured summaries for AI coding agents
-- [ComplyProof Complete Rules & Controls Hub](https://complyproof.oriancy.com/rules.html): Searchable catalog with exact IDs, remediation, and compliance mappings
 - [ComplyProof vs Manual DORA / Vanta](https://complyproof.oriancy.com/complyproof-vs-manual-dora-nis2.html): Honest side-by-side technical & pricing comparison
 - [RSS 2.0 Feed](https://complyproof.oriancy.com/rss.xml): Official updates and guides feed
 
 ## Oriancy DevSecOps Quartet Bundle (v1.1.0)
 - **All 4 Zero-Upload Local Tools + Unified `ORIQ-*` License Key**:
-  - **ComplyProof** (`v1.0.1`, 84 AI detectors: 61 packages + 15 Docker images + 8 AI env vars) — `https://complyproof.oriancy.com/`
-  - **RunnerProof** (`v1.0.1`, 32 GitHub Actions rules `GHA001–GHA032`) — `https://runnerproof.oriancy.com/`
-  - **LeastProof** (`v1.0.1`, 36 AWS IAM & Terraform rules `IAM001–IAM018`, `TF001–TF018`) — `https://leastproof.oriancy.com/`
-  - **StackGuard** (`v0.3.1`, 74 static rules for MCP, n8n, Docker Compose, Caddy & Traefik) — `https://stackguard.oriancy.com/`
-- **Quartet Solo (Founding -20%)**: `$111.20` one-time with code `FOUNDING` (regular `$139`, 3 seats, 14-day money-back guarantee)
-- **Quartet Team**: `$249` one-time (15 seats, instant Polar.sh Merchant-of-Record VAT invoice)
-- **Direct `/go/*` Checkout Routes**: `/go/pro`, `/go/team` (or `/go/agency`), `/go/quartet` (applies `discount_code=FOUNDING`), `/go/quartet-team`, `/go/github`
+  - **ComplyProof** (`v1.1.0`, 84 AI detectors: 61 packages + 15 Docker images + 8 AI env vars) — https://complyproof.oriancy.com/
+  - **RunnerProof** (`v1.1.0`, 32 GitHub Actions rules `GHA001–GHA032`) — https://runnerproof.oriancy.com/
+  - **LeastProof** (`v1.1.0`, 36 AWS IAM & Terraform rules `IAM001–IAM018`, `TF001–TF018`) — https://leastproof.oriancy.com/
+  - **StackGuard** (`v0.3.1`, 74 static rules for MCP, n8n, Docker Compose, Caddy & Traefik) — https://stackguard.oriancy.com/
+- **Quartet Solo (Founding -20%)**: `$111.20` one-time with code `FOUNDING` (regular `$139`, 3 seats, 14-day money-back guarantee) — https://complyproof.oriancy.com/go/quartet
+- **Quartet Team**: `$249` one-time (15 seats, instant Polar.sh Merchant-of-Record VAT invoice) — https://complyproof.oriancy.com/go/quartet-team
+- **Direct `/go/*` Checkout Routes**: https://complyproof.oriancy.com/go/pro · https://complyproof.oriancy.com/go/agency · https://complyproof.oriancy.com/go/quartet · https://complyproof.oriancy.com/go/quartet-team · https://complyproof.oriancy.com/go/github
