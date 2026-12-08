@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>EU CRA &amp; NIS2 CycloneDX AI-BOM in GitHub Actions (2026) | ComplyProof</title>
+    <meta name="description" content="Generate EU Cyber Resilience Act (CRA), NIS2 Art. 21, DORA Art. 28, and EU AI Act CycloneDX 1.5 AI-BOMs directly in GitHub Actions with ComplyProof v1.1.0. Zero uploads." />
+    <link rel="canonical" href="https://complyproof.oriancy.com/guides/cra-nis2-sbom-github-actions.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="ComplyProof" />
+    <meta property="og:url" content="https://complyproof.oriancy.com/guides/cra-nis2-sbom-github-actions.html" />
+    <meta property="og:title" content="EU CRA &amp; NIS2 CycloneDX AI-BOM in GitHub Actions (2026)" />
+    <meta property="og:description" content="Automate EU CRA SBOM/AI-BOM, NIS2 supply-chain registers, and EU AI Act Annex IV artifacts locally in GitHub Actions with zero uploads." />
+    <meta property="og:image" content="https://complyproof.oriancy.com/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="EU CRA &amp; NIS2 CycloneDX AI-BOM in GitHub Actions (2026)" />
+    <meta name="twitter:description" content="Automate CycloneDX 1.5 AI-BOM &amp; EU CRA/NIS2/DORA evidence packs in GitHub Actions with ComplyProof v1.1.0." />
+    <meta name="twitter:image" content="https://complyproof.oriancy.com/og.png" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="stylesheet" href="/styles.css" />
+    <style>
+      .answer-capsule { border-left:4px solid #141413; padding:14px 18px; background:var(--surface,#fff); border-radius:0 8px 8px 0; margin:16px 0 22px; font-size:0.98rem; line-height:1.58; }
+      .meta-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:10px; margin:16px 0 24px; }
+      .meta-box { border:1px solid var(--border,#e5e7eb); border-radius:8px; padding:11px 13px; background:var(--surface,#fff); }
+      .meta-label { font-size:0.74rem; text-transform:uppercase; letter-spacing:0.04em; color:var(--ink-muted,#4b5563); display:block; margin-bottom:4px; }
+      .meta-val { font-weight:600; font-size:0.92rem; color:var(--ink,#111827); word-break:break-word; }
+      .diff-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px; margin:18px 0 26px; }
+      .code-card { border:1px solid var(--border,#e5e7eb); border-radius:10px; overflow:hidden; background:var(--surface,#fff); }
+      .code-card-head { padding:9px 14px; font-size:0.82rem; font-weight:700; border-bottom:1px solid var(--border,#e5e7eb); display:flex; justify-content:space-between; align-items:center; gap:8px; }
+      .code-card-bad .code-card-head { background:#fef2f2; color:#991b1b; }
+      .code-card-good .code-card-head { background:#ecfdf5; color:#065f46; }
+      .code-card pre { margin:0; padding:14px; overflow-x:auto; font-size:0.83rem; line-height:1.5; background:#141413; color:#f7f5f0; }
+      .cli-box { background:#141413; color:#f7f5f0; padding:14px 16px; border-radius:10px; overflow-x:auto; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:0.84rem; line-height:1.55; margin:12px 0 20px; }
+      .table-wrap { overflow-x:auto; margin:16px 0 24px; }
+      .vs-table { width:100%; border-collapse:collapse; background:var(--surface,#fff); border:1px solid var(--border,#e5e7eb); border-radius:10px; overflow:hidden; font-size:0.9rem; }
+      .vs-table th, .vs-table td { padding:10px 12px; border-bottom:1px solid var(--border,#e5e7eb); text-align:left; vertical-align:top; }
+      .vs-table th { background:var(--bg,#f3f4f6); font-weight:700; }
+      .pro-strip { border:1px solid var(--border,#d1d5db); border-radius:12px; padding:18px 20px; background:var(--surface,#fff); margin:28px 0; display:flex; flex-wrap:wrap; gap:14px; align-items:center; justify-content:space-between; }
+      .cta-row { display:flex; flex-wrap:wrap; gap:10px; margin:16px 0 24px; }
+      .faq-list { display:grid; gap:12px; margin:16px 0 26px; }
+      .faq-item { border:1px solid var(--border,#e5e7eb); border-radius:10px; padding:14px 16px; background:var(--surface,#fff); }
+      .faq-item h3 { margin:0 0 6px; font-size:1rem; }
+      .faq-item p { margin:0; font-size:0.93rem; line-height:1.55; color:var(--ink-muted,#374151); }
+    </style>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "EU CRA & NIS2 CycloneDX AI-BOM Automation in GitHub Actions (2026)",
+      "description": "Step-by-step engineering guide to producing machine-readable CycloneDX 1.5 AI-BOMs, NIS2 Art. 21 supplier registers, and EU AI Act Annex IV documentation inside GitHub Actions using ComplyProof v1.1.0.",
+      "url": "https://complyproof.oriancy.com/guides/cra-nis2-sbom-github-actions.html",
+      "datePublished": "2026-12-08",
+      "dateModified": "2026-12-08",
+      "author": {
+        "@type": "Organization",
+        "@id": "https://oriancy.com/#organization",
+        "name": "Oriancy",
+        "url": "https://oriancy.com/",
+        "logo": "https://oriancy.com/og.png"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://oriancy.com/#organization",
+        "name": "Oriancy",
+        "url": "https://oriancy.com/",
+        "logo": "https://oriancy.com/og.png"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "ComplyProof",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Linux, macOS, Windows, Web",
+      "softwareVersion": "1.1.0",
+      "url": "https://complyproof.oriancy.com/",
+      "offers": {
+        "@type": "Offer",
+        "price": "59",
+        "priceCurrency": "USD",
+        "url": "https://complyproof.oriancy.com/go/pro"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://complyproof.oriancy.com/" },
+        { "@type": "ListItem", "position": 2, "name": "CRA & NIS2 SBOM in GitHub Actions", "item": "https://complyproof.oriancy.com/guides/cra-nis2-sbom-github-actions.html" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why is a standard npm or pip SBOM not enough for EU CRA, NIS2, and EU AI Act audits?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Generic package SBOMs list library versions but miss external AI inference endpoints, Dockerized Ollama/vLLM weights, MCP tool servers, and AI provider environment variables. ComplyProof detects 84 AI-specific signals and emits a CycloneDX 1.5 AI-BOM alongside DORA/NIS2 supplier registers."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can EU regulated teams run ComplyProof in sovereign or air-gapped runners?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. ComplyProof executes 100% locally with zero runtime dependencies and zero telemetry. Neither repository files nor dependency manifests ever leave your GitHub runner or self-hosted EU infrastructure."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What sectors are supported in the ComplyProof GitHub Action?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The action supports general-saas, financial-services, healthcare, hr-recruitment, education, critical-infrastructure, and public-sector so Annex III and NIS2/DORA thresholds adjust automatically."
+          }
+        }
+      ]
+    }
+  ]
+}
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/">
+          <img src="/favicon.svg" alt="ComplyProof logo" width="28" height="28" />
+          <span>ComplyProof</span>
+        </a>
+        <nav class="top-nav" aria-label="Primary">
+          <a href="/">Scanner</a>
+          <a href="/rules.html">Controls &amp; Detectors</a>
+          <a href="/complyproof-vs-manual-dora-nis2.html">vs Manual DORA / Vanta</a>
+          <a href="/ai-bom-generator-2026.html">AI-BOM</a>
+          <a href="/eu-ai-act-penalty-calculator-2026.html">Penalty Calc</a>
+          <a href="/dora-ict-register-generator.html">DORA</a>
+          <a href="/#pricing">Pricing</a>
+          <a href="https://github.com/oriancy/complyproof" target="_blank" rel="noopener">GitHub (MIT)</a>
+        </nav>
+        <a class="header-pro-cta" href="/go/pro" rel="noopener">Pro $59</a>
+      </div>
+    </header>
+
+    <main class="wrap" style="padding-top:28px;padding-bottom:48px;">
+      <nav aria-label="Breadcrumb" style="font-size:0.85rem;color:var(--ink-muted,#4b5563);margin-bottom:12px;">
+        <a href="/">Home</a> &rsaquo; <a href="/ai-bom-generator-2026.html">AI-BOM &amp; EU Compliance</a> &rsaquo; <span>CRA &amp; NIS2 SBOM in GitHub Actions</span>
+      </nav>
+
+      <p style="font-size:0.82rem;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:var(--ink-muted,#4b5563);margin:0 0 8px;">BOFU Implementation Guide · EU CRA · NIS2 Art. 21 · DORA Art. 28 · ComplyProof v1.1.0</p>
+      <h1>EU CRA &amp; NIS2 CycloneDX AI-BOM Automation in GitHub Actions</h1>
+
+      <div class="answer-capsule">
+        <strong>Direct answer:</strong> European Cyber Resilience Act (CRA Annex I), NIS2 Art. 21(2)(d), and DORA Art. 28 require machine-readable dependency and third-party ICT inventories on every software release. Standard SBOM tools miss LLM APIs, vector stores, and MCP agents. Running <code>npx complyproof@1.1.0</code> in GitHub Actions generates a <strong>CycloneDX 1.5 AI-BOM + ICT Supplier Register + SHA-256 manifest</strong> locally with zero sovereign data egress.
+      </div>
+
+      <div class="meta-grid">
+        <div class="meta-box"><span class="meta-label">Standards</span><span class="meta-val">EU CRA · NIS2 · DORA · AI Act</span></div>
+        <div class="meta-box"><span class="meta-label">SBOM Format</span><span class="meta-val">CycloneDX 1.5 JSON (AI-BOM)</span></div>
+        <div class="meta-box"><span class="meta-label">Detectors</span><span class="meta-val">84 AI SDK / Docker / MCP rules</span></div>
+        <div class="meta-box"><span class="meta-label">Sovereignty</span><span class="meta-val">100% offline · 0 telemetry</span></div>
+      </div>
+
+      <div class="cta-row">
+        <a class="btn btn-primary" href="/go/pro" rel="noopener">Get ComplyProof Pro — $59 One-Time</a>
+        <a class="btn btn-secondary" href="/go/agency" rel="noopener">Consultancy White-Label Pack — $149</a>
+        <a class="btn btn-secondary" href="/ai-bom-generator-2026.html">Inspect AI-BOM Schema</a>
+      </div>
+
+      <h2>1. Generic SBOM vs. CRA / NIS2 / AI-BOM Release Evidence</h2>
+      <div class="diff-grid">
+        <div class="code-card code-card-bad">
+          <div class="code-card-head"><span>Package-Only SBOM (Blind Spots)</span><span>Incomplete for Audits</span></div>
+          <pre><code>- Lists "openai@4.72.0" as a plain npm package
+- Misses OPENAI_API_KEY / ANTHROPIC_API_KEY in .env templates
+- Ignores self-hosted Ollama / vLLM images in docker-compose.yml
+- Misses MCP tool servers in mcp.json / .cursor/mcp.json
+- No EU AI Act risk tier or NIS2/DORA supplier mapping</code></pre>
+        </div>
+        <div class="code-card code-card-good">
+          <div class="code-card-head"><span>ComplyProof CycloneDX 1.5 AI-BOM</span><span>84 Detectors</span></div>
+          <pre><code>- Inventories LLM SDKs (19), Agents (16), Vector DBs, Docker AI (15)
+- Maps every provider to DORA Art. 28 / NIS2 Art. 21 supplier CSV
+- Classifies EU AI Act risk tier (post-Omnibus 2026/1744)
+- Computes Art. 99(6) SME vs. Enterprise exposure bounds
+- Seals all 8 release artifacts into MANIFEST.sha256</code></pre>
+        </div>
+      </div>
+
+      <h2>2. Local CLI Commands for EU Release Engineering</h2>
+      <pre class="cli-box"><code># 1. Free local scan (Risk Summary JSON + Art. 50 Transparency Notice)
+npx complyproof@1.1.0 . --free --sector financial-services --out ./cra-evidence
+
+# 2. Full Pro Auditor Pack (CycloneDX 1.5 AI-BOM + DORA/NIS2 Register + Annex IV)
+npx complyproof@1.1.0 . --pro \
+  --project "EuroPay Risk Engine" \
+  --sector financial-services \
+  --turnover 18000000 \
+  --license-key "$COMPLYPROOF_LICENSE_KEY" \
+  --out ./cra-evidence
+
+# 3. Verify integrity before attaching to CRA technical file
+npx complyproof@1.1.0 --verify-manifest ./cra-evidence</code></pre>
+
+      <h2>3. GitHub Actions Release Gate (CRA + NIS2 + AI-BOM)</h2>
+      <p>Attach this workflow to every production release so your CycloneDX 1.5 AI-BOM and supplier register are archived automatically alongside your release tag:</p>
+      <pre class="cli-box"><code>name: EU CRA &amp; NIS2 AI-BOM Release Artifact
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  eu-cra-aibom:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Generate CycloneDX 1.5 AI-BOM &amp; NIS2/DORA Register
+        uses: oriancy/complyproof@v1 # pin to full 40-char commit SHA in production
+        with:
+          path: "."
+          project: "${{ github.event.repository.name }}"
+          sector: "critical-infrastructure"
+          out: "./eu-cra-aibom-pack"
+          fail-on: "error"
+          license-key: ${{ secrets.COMPLYPROOF_LICENSE_KEY }}
+
+      - name: Archive CRA / NIS2 Technical File Artifact
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: cra-nis2-aibom-${{ github.ref_name }}
+          path: ./eu-cra-aibom-pack/
+          retention-days: 90</code></pre>
+
+      <h2>4. Regulatory Mapping Across EU Directives</h2>
+      <div class="table-wrap">
+        <table class="vs-table">
+          <thead>
+            <tr>
+              <th>EU Regulation</th>
+              <th>Engineering Requirement</th>
+              <th>How ComplyProof v1.1.0 Satisfies It</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>EU CRA (Annex I Part II)</strong></td>
+              <td>Machine-readable SBOM covering top-level dependencies &amp; components</td>
+              <td>Deterministic <code>CycloneDX 1.5</code> AI-BOM JSON generated per release tag</td>
+            </tr>
+            <tr>
+              <td><strong>NIS2 Art. 21(2)(d)</strong></td>
+              <td>Supply-chain security &amp; direct third-party supplier risk assessment</td>
+              <td>Auto-extracted AI/cloud supplier inventory with jurisdiction &amp; risk notes</td>
+            </tr>
+            <tr>
+              <td><strong>DORA Art. 28</strong></td>
+              <td>Register of Information (RoI) for all ICT third-party providers</td>
+              <td>Ready-to-import <code>dora-ict-register.csv</code> covering LLM &amp; vector DB vendors</td>
+            </tr>
+            <tr>
+              <td><strong>EU AI Act (2026/1744)</strong></td>
+              <td>Art. 50 transparency &amp; Annex IV technical documentation</td>
+              <td>Automated risk classification + Art. 50 notice + Annex IV Markdown dossier</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="pro-strip">
+        <div>
+          <strong>Automate EU CRA, NIS2 &amp; DORA Release Files in 60 Seconds</strong>
+          <p style="margin:4px 0 0;font-size:0.9rem;color:var(--ink-muted,#4b5563);">One-time payment · Zero SaaS lock-in · Instant Polar.sh VAT invoice · 14-day refund guarantee.</p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <a class="btn btn-primary" href="/go/pro" rel="noopener">Solo Pro — $59</a>
+          <a class="btn btn-secondary" href="/go/agency" rel="noopener">Agency / Team — $149</a>
+          <a class="btn btn-secondary" href="/go/quartet" rel="noopener">Quartet Bundle — $111.20 (-20%)</a>
+        </div>
+      </div>
+
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <h3>Why is a standard npm or pip SBOM not enough for EU CRA and NIS2?</h3>
+          <p>Package managers only list installed libraries. They ignore remote LLM APIs configured via environment variables, self-hosted inference containers in Compose files, and MCP agent integrations. ComplyProof closes that gap with 84 dedicated AI detectors.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Can consulting firms generate white-labeled dossiers for multiple EU clients?</h3>
+          <p>Yes. The Agency / Team Pack ($149 one-time) unlocks <code>--client-name</code> and <code>--org-name</code> flags so vCISOs and compliance consultancies can export branded packs sealed with <code>MANIFEST.sha256</code>.</p>
+        </div>
+        <div class="faq-item">
+          <h3>How do we harden the CI/CD pipeline itself for EU CRA?</h3>
+          <p>Pair ComplyProof with <a href="https://runnerproof.oriancy.com/guides/prevent-pull-request-target-pwn-requests.html">RunnerProof</a> to pin every GitHub Action to an immutable 40-char commit SHA and block CI supply-chain tampering.</p>
+        </div>
+      </div>
+
+      <p style="font-size:0.92rem;color:var(--ink-muted,#4b5563);">
+        Related guide: <a href="/guides/soc2-cicd-evidence-automation.html">SOC 2 CI/CD Evidence Automation Without SaaS OAuth &rarr;</a>
+      </p>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-row" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center;">
+          <div>
+            © 2026 <a href="https://oriancy.com/">Oriancy</a> · <a href="https://oriancy.com/legal.html">Legal notice</a> · <a href="mailto:support@oriancy.com">support@oriancy.com</a>
+          </div>
+          <div class="footer-links">
+            <a href="/rules.html">Controls &amp; Detectors</a>
+            <a href="/guides/soc2-cicd-evidence-automation.html">SOC 2 CI/CD Guide</a>
+            <a href="/guides/cra-nis2-sbom-github-actions.html">CRA &amp; NIS2 SBOM Guide</a>
+            <a href="/complyproof-vs-manual-dora-nis2.html">vs Manual DORA / Vanta</a>
+            <a href="/ai-bom-generator-2026.html">AI-BOM</a>
+            <a href="/dora-ict-register-generator.html">DORA Register</a>
+            <a href="/privacy.html">Privacy</a>
+            <a href="/support.html">Support</a>
+            <a href="/rss.xml">RSS</a>
+            <a href="/llms.txt">llms.txt</a>
+          </div>
+        </div>
+        <div class="oriancy-suite-bridge" style="margin-top:18px;padding-top:14px;border-top:1px solid var(--border,#e5e7eb);font-size:0.86rem;color:var(--ink-muted,#4b5563);display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;">
+          <strong>Oriancy Suite:</strong>
+          <a href="https://oriancy.com/">Oriancy Hub</a>
+          <a href="https://stackguard.oriancy.com/">StackGuard</a>
+          <a href="https://complyproof.oriancy.com/">ComplyProof</a>
+          <a href="https://runnerproof.oriancy.com/">RunnerProof</a>
+          <a href="https://leastproof.oriancy.com/">LeastProof</a>
+          <a href="https://freshguard.oriancy.com/">FreshGuard (Confluence)</a>
+          <a href="https://dutyproof.oriancy.com/">DutyProof (Jira SoD)</a>
+          <a href="https://incidentproof.oriancy.com/">IncidentProof (JSM DORA)</a>
+          <a href="https://stackblueprint.oriancy.com/">StackBlueprint (n8n)</a>
+          <a href="https://ledgerandlaw.oriancy.com/">Ledger &amp; Law</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

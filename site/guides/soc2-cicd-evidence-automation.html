@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SOC 2 CI/CD Evidence Automation Without SaaS OAuth (2026) | ComplyProof</title>
+    <meta name="description" content="Automate SOC 2 CC6/CC7/CC8/CC9 AI &amp; vendor evidence directly inside GitHub Actions using ComplyProof v1.1.0. Zero source uploads, CycloneDX 1.5 AI-BOM, and SHA-256 auditor packs." />
+    <link rel="canonical" href="https://complyproof.oriancy.com/guides/soc2-cicd-evidence-automation.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="ComplyProof" />
+    <meta property="og:url" content="https://complyproof.oriancy.com/guides/soc2-cicd-evidence-automation.html" />
+    <meta property="og:title" content="SOC 2 CI/CD Evidence Automation Without SaaS OAuth (2026)" />
+    <meta property="og:description" content="Generate deterministic, SHA-256-sealed SOC 2 AI &amp; subprocessor evidence packs in GitHub Actions with zero external uploads." />
+    <meta property="og:image" content="https://complyproof.oriancy.com/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="SOC 2 CI/CD Evidence Automation Without SaaS OAuth (2026)" />
+    <meta name="twitter:description" content="Automate SOC 2 CC6/CC7/CC8/CC9 AI &amp; vendor evidence in GitHub Actions with ComplyProof v1.1.0 (0 upload, SHA-256 manifest)." />
+    <meta name="twitter:image" content="https://complyproof.oriancy.com/og.png" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="stylesheet" href="/styles.css" />
+    <style>
+      .answer-capsule { border-left:4px solid #141413; padding:14px 18px; background:var(--surface,#fff); border-radius:0 8px 8px 0; margin:16px 0 22px; font-size:0.98rem; line-height:1.58; }
+      .meta-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:10px; margin:16px 0 24px; }
+      .meta-box { border:1px solid var(--border,#e5e7eb); border-radius:8px; padding:11px 13px; background:var(--surface,#fff); }
+      .meta-label { font-size:0.74rem; text-transform:uppercase; letter-spacing:0.04em; color:var(--ink-muted,#4b5563); display:block; margin-bottom:4px; }
+      .meta-val { font-weight:600; font-size:0.92rem; color:var(--ink,#111827); word-break:break-word; }
+      .diff-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px; margin:18px 0 26px; }
+      .code-card { border:1px solid var(--border,#e5e7eb); border-radius:10px; overflow:hidden; background:var(--surface,#fff); }
+      .code-card-head { padding:9px 14px; font-size:0.82rem; font-weight:700; border-bottom:1px solid var(--border,#e5e7eb); display:flex; justify-content:space-between; align-items:center; gap:8px; }
+      .code-card-bad .code-card-head { background:#fef2f2; color:#991b1b; }
+      .code-card-good .code-card-head { background:#ecfdf5; color:#065f46; }
+      .code-card pre { margin:0; padding:14px; overflow-x:auto; font-size:0.83rem; line-height:1.5; background:#141413; color:#f7f5f0; }
+      .cli-box { background:#141413; color:#f7f5f0; padding:14px 16px; border-radius:10px; overflow-x:auto; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:0.84rem; line-height:1.55; margin:12px 0 20px; }
+      .table-wrap { overflow-x:auto; margin:16px 0 24px; }
+      .vs-table { width:100%; border-collapse:collapse; background:var(--surface,#fff); border:1px solid var(--border,#e5e7eb); border-radius:10px; overflow:hidden; font-size:0.9rem; }
+      .vs-table th, .vs-table td { padding:10px 12px; border-bottom:1px solid var(--border,#e5e7eb); text-align:left; vertical-align:top; }
+      .vs-table th { background:var(--bg,#f3f4f6); font-weight:700; }
+      .pro-strip { border:1px solid var(--border,#d1d5db); border-radius:12px; padding:18px 20px; background:var(--surface,#fff); margin:28px 0; display:flex; flex-wrap:wrap; gap:14px; align-items:center; justify-content:space-between; }
+      .cta-row { display:flex; flex-wrap:wrap; gap:10px; margin:16px 0 24px; }
+      .faq-list { display:grid; gap:12px; margin:16px 0 26px; }
+      .faq-item { border:1px solid var(--border,#e5e7eb); border-radius:10px; padding:14px 16px; background:var(--surface,#fff); }
+      .faq-item h3 { margin:0 0 6px; font-size:1rem; }
+      .faq-item p { margin:0; font-size:0.93rem; line-height:1.55; color:var(--ink-muted,#374151); }
+    </style>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "SOC 2 CI/CD Evidence Automation Without SaaS OAuth (2026)",
+      "description": "How engineering and security teams automate SOC 2 CC6, CC7, CC8, and CC9 AI dependency and subprocessor evidence inside GitHub Actions using ComplyProof v1.1.0 with zero uploads and SHA-256 verification.",
+      "url": "https://complyproof.oriancy.com/guides/soc2-cicd-evidence-automation.html",
+      "datePublished": "2026-12-08",
+      "dateModified": "2026-12-08",
+      "author": {
+        "@type": "Organization",
+        "@id": "https://oriancy.com/#organization",
+        "name": "Oriancy",
+        "url": "https://oriancy.com/",
+        "logo": "https://oriancy.com/og.png"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://oriancy.com/#organization",
+        "name": "Oriancy",
+        "url": "https://oriancy.com/",
+        "logo": "https://oriancy.com/og.png"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "ComplyProof",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Linux, macOS, Windows, Web",
+      "softwareVersion": "1.1.0",
+      "url": "https://complyproof.oriancy.com/",
+      "offers": {
+        "@type": "Offer",
+        "price": "59",
+        "priceCurrency": "USD",
+        "url": "https://complyproof.oriancy.com/go/pro"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://complyproof.oriancy.com/" },
+        { "@type": "ListItem", "position": 2, "name": "SOC 2 CI/CD Evidence Automation", "item": "https://complyproof.oriancy.com/guides/soc2-cicd-evidence-automation.html" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do SOC 2 auditors verify evidence generated inside GitHub Actions?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Auditors verify evidence integrity by checking the CI run commit SHA, workflow execution timestamp, and cryptographic hash manifest. ComplyProof Pro outputs an 8-file Auditor Pack sealed with MANIFEST.sha256 that auditors can verify offline with npx complyproof@1.1.0 --verify-manifest ./complyproof-out."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need a $15,000/yr GRC platform with GitHub OAuth write access to collect SOC 2 AI evidence?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. ComplyProof runs 100% locally inside your CI runner or workstation with zero outbound uploads, detecting 84 AI SDKs, LLM containers, vector databases, and MCP servers from manifests without granting any third-party SaaS read access to private repositories."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which SOC 2 Trust Services Criteria does ComplyProof map to?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ComplyProof maps detected AI providers, model endpoints, and governance gaps to SOC 2 CC6.1 (logical access and third-party services), CC7.1 (configuration monitoring), CC8.1 (change management evidence on every release), and CC9.2 (vendor and AI subprocessor risk management)."
+          }
+        }
+      ]
+    }
+  ]
+}
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/">
+          <img src="/favicon.svg" alt="ComplyProof logo" width="28" height="28" />
+          <span>ComplyProof</span>
+        </a>
+        <nav class="top-nav" aria-label="Primary">
+          <a href="/">Scanner</a>
+          <a href="/rules.html">Controls &amp; Detectors</a>
+          <a href="/complyproof-vs-manual-dora-nis2.html">vs Manual DORA / Vanta</a>
+          <a href="/ai-bom-generator-2026.html">AI-BOM</a>
+          <a href="/eu-ai-act-penalty-calculator-2026.html">Penalty Calc</a>
+          <a href="/dora-ict-register-generator.html">DORA</a>
+          <a href="/#pricing">Pricing</a>
+          <a href="https://github.com/oriancy/complyproof" target="_blank" rel="noopener">GitHub (MIT)</a>
+        </nav>
+        <a class="header-pro-cta" href="/go/pro" rel="noopener">Pro $59</a>
+      </div>
+    </header>
+
+    <main class="wrap" style="padding-top:28px;padding-bottom:48px;">
+      <nav aria-label="Breadcrumb" style="font-size:0.85rem;color:var(--ink-muted,#4b5563);margin-bottom:12px;">
+        <a href="/">Home</a> &rsaquo; <a href="/rules.html">Guides &amp; Controls</a> &rsaquo; <span>SOC 2 CI/CD Evidence Automation</span>
+      </nav>
+
+      <p style="font-size:0.82rem;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:var(--ink-muted,#4b5563);margin:0 0 8px;">BOFU Implementation Guide · SOC 2 Type II · ComplyProof v1.1.0</p>
+      <h1>SOC 2 CI/CD Evidence Automation Without Third-Party SaaS OAuth</h1>
+
+      <div class="answer-capsule">
+        <strong>Direct answer:</strong> Instead of granting a $15,000/yr GRC platform blanket GitHub OAuth access or taking manual screenshots before your Type II window closes, run <code>npx complyproof@1.1.0</code> directly inside GitHub Actions on every release tag. ComplyProof inspects your manifests offline (84 AI &amp; subprocessor detectors, 0 bytes uploaded) and writes a deterministic <strong>8-file Auditor Pack sealed with <code>MANIFEST.sha256</code></strong> ready for CPA sampling.
+      </div>
+
+      <div class="meta-grid">
+        <div class="meta-box"><span class="meta-label">SOC 2 Scope</span><span class="meta-val">CC6.1 · CC7.1 · CC8.1 · CC9.2</span></div>
+        <div class="meta-box"><span class="meta-label">CLI Package</span><span class="meta-val">npx complyproof@1.1.0</span></div>
+        <div class="meta-box"><span class="meta-label">GitHub Action</span><span class="meta-val">oriancy/complyproof@v1</span></div>
+        <div class="meta-box"><span class="meta-label">Data Egress</span><span class="meta-val">0 bytes (100% local)</span></div>
+      </div>
+
+      <div class="cta-row">
+        <a class="btn btn-primary" href="/go/pro" rel="noopener">Unlock Pro Auditor Pack — $59 One-Time</a>
+        <a class="btn btn-secondary" href="/go/agency" rel="noopener">Agency / Team White-Label — $149</a>
+        <a class="btn btn-secondary" href="/">Test Free in Browser (0 Upload)</a>
+      </div>
+
+      <h2>1. Why Manual Screenshots Fail 2026 SOC 2 AI Audits</h2>
+      <p>
+        During SOC 2 Type II sampling, auditors ask for point-in-time proof across the entire observation period: which third-party AI APIs (OpenAI, Anthropic, Mistral, Bedrock, Vertex), vector databases (Pinecone, Qdrant, Weaviate), and MCP servers were shipped in production, and whether changes were reviewed before release (CC8.1 / CC9.2).
+      </p>
+      <div class="diff-grid">
+        <div class="code-card code-card-bad">
+          <div class="code-card-head"><span>Manual / Spreadsheet Evidence (Fails Sampling)</span><span>High Drift</span></div>
+          <pre><code>- Quarterly spreadsheet updated by hand in Google Sheets
+- Missed transitive AI SDK added in PR #418 (langchain + pinecone)
+- No cryptographic hash tying vendor register to release commit
+- CPA requests 25 historical samples -> 3 days of engineer panic</code></pre>
+        </div>
+        <div class="code-card code-card-good">
+          <div class="code-card-head"><span>CI-Native ComplyProof Pack (Audit-Ready)</span><span>SHA-256 Sealed</span></div>
+          <pre><code># Generated automatically on every main merge &amp; release tag:
+./complyproof-out/
+  ai-bom.cyclonedx.json        # CycloneDX 1.5 AI-BOM
+  dora-ict-register.csv        # Subprocessor &amp; ICT register
+  soc2-ai-readiness.md         # CC6/CC7/CC8/CC9 control matrix
+  eu-ai-act-annex-iv.md        # Technical documentation dossier
+  MANIFEST.sha256              # Tamper-evident integrity seal</code></pre>
+        </div>
+      </div>
+
+      <h2>2. Run Locally First (Zero Config, Zero Uploads)</h2>
+      <p>Test your repository on your workstation in under 2 seconds before wiring CI:</p>
+      <pre class="cli-box"><code># 1. Free Risk Summary JSON + Art. 50 transparency notice (MIT, 0 telemetry)
+npx complyproof@1.1.0 . --free --out ./complyproof-out
+
+# 2. Pro 8-file Auditor Pack + CycloneDX 1.5 AI-BOM + SHA-256 manifest
+npx complyproof@1.1.0 . --pro \
+  --project "Acme SaaS Core" \
+  --sector general-saas \
+  --license-key "$COMPLYPROOF_LICENSE_KEY" \
+  --out ./complyproof-out
+
+# 3. Cryptographic verification command your CPA can run offline
+npx complyproof@1.1.0 --verify-manifest ./complyproof-out</code></pre>
+
+      <h2>3. Drop-In GitHub Actions Workflow for Continuous SOC 2 Evidence</h2>
+      <p>
+        Add this job to <code>.github/workflows/soc2-evidence.yml</code>. It runs with minimal <code>contents: read</code> permissions, uploads the SHA-256-sealed evidence bundle as a 90-day GitHub Actions artifact tied to the exact commit SHA, and optionally gates releases if high-risk compliance gaps appear.
+      </p>
+      <pre class="cli-box"><code>name: SOC 2 &amp; AI-BOM Compliance Evidence
+on:
+  push:
+    branches: [main]
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  complyproof-evidence:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Generate SHA-256 sealed ComplyProof evidence pack
+        id: comply
+        uses: oriancy/complyproof@v1 # pin to full 40-char commit SHA in production
+        with:
+          path: "."
+          project: "Acme Production Platform"
+          sector: "general-saas"
+          out: "./complyproof-out"
+          fail-on: "error"
+          license-key: ${{ secrets.COMPLYPROOF_LICENSE_KEY }}
+
+      - name: Upload immutable SOC 2 release evidence
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: soc2-ai-evidence-${{ github.sha }}
+          path: ./complyproof-out/
+          retention-days: 90</code></pre>
+
+      <h2>4. Evidence Artifact Mapping to SOC 2 Criteria</h2>
+      <div class="table-wrap">
+        <table class="vs-table">
+          <thead>
+            <tr>
+              <th>SOC 2 Control</th>
+              <th>What the Auditor Asks</th>
+              <th>ComplyProof Artifact Delivered</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>CC6.1</code> / <code>CC6.6</code></td>
+              <td>Inventory of external AI endpoints &amp; model credentials in code</td>
+              <td>84-detector scan across <code>package.json</code>, <code>pyproject.toml</code>, <code>docker-compose.yml</code>, <code>mcp.json</code>, and <code>.env.example</code></td>
+            </tr>
+            <tr>
+              <td><code>CC7.1</code></td>
+              <td>Continuous detection of unauthorized ("Shadow AI") SDK introductions</td>
+              <td>CI workflow step with <code>fail-on: error</code> blocking unreviewed high-risk AI components</td>
+            </tr>
+            <tr>
+              <td><code>CC8.1</code></td>
+              <td>Change management proof tied to every production release</td>
+              <td>Release-tagged artifact folder sealed by <code>MANIFEST.sha256</code> verifiable offline</td>
+            </tr>
+            <tr>
+              <td><code>CC9.2</code></td>
+              <td>Third-party vendor &amp; AI subprocessor risk register</td>
+              <td>Auto-generated <code>dora-ict-register.csv</code> + CycloneDX 1.5 AI-BOM listing every AI subprocessor</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="pro-strip">
+        <div>
+          <strong>Ship Audit-Ready SOC 2 &amp; AI-BOM Packs Today — No Recurring Seat Tax</strong>
+          <p style="margin:4px 0 0;font-size:0.9rem;color:var(--ink-muted,#4b5563);">One-time Polar.sh license · Instant MoR VAT invoice · 14-day money-back guarantee · Works in CI &amp; air-gapped environments.</p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <a class="btn btn-primary" href="/go/pro" rel="noopener">Solo Pro — $59</a>
+          <a class="btn btn-secondary" href="/go/agency" rel="noopener">Agency / Team — $149</a>
+          <a class="btn btn-secondary" href="/go/quartet" rel="noopener">All 4 DevSecOps CLIs — $111.20 (-20%)</a>
+        </div>
+      </div>
+
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <h3>How do SOC 2 auditors verify evidence generated inside GitHub Actions?</h3>
+          <p>Auditors check the commit SHA, workflow timestamp, and <code>MANIFEST.sha256</code> digest file. Anyone can validate the bundle completely offline via <code>npx complyproof@1.1.0 --verify-manifest ./complyproof-out</code>.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Does ComplyProof require API keys or network egress during CI?</h3>
+          <p>No. The scanner runs 100% locally inside your runner with zero runtime dependencies and zero source-code uploads. License activation supports a 14-day offline grace cache.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Can we combine ComplyProof with CI/CD &amp; AWS IAM evidence for full SOC 2 coverage?</h3>
+          <p>Yes. Teams pair ComplyProof (AI-BOM &amp; subprocessor inventory) with <a href="https://runnerproof.oriancy.com/guides/github-actions-oidc-hardening.html">RunnerProof</a> (CC8.1 CI supply-chain pinning) and <a href="https://leastproof.oriancy.com/guides/aws-iam-least-privilege-ci-gate.html">LeastProof</a> (CC6.1 AWS IAM least privilege) under a single <a href="/go/quartet" rel="noopener">DevSecOps Quartet key</a>.</p>
+        </div>
+      </div>
+
+      <p style="font-size:0.92rem;color:var(--ink-muted,#4b5563);">
+        Related guide: <a href="/guides/cra-nis2-sbom-github-actions.html">EU CRA &amp; NIS2 CycloneDX AI-BOM Automation in GitHub Actions &rarr;</a>
+      </p>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-row" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center;">
+          <div>
+            © 2026 <a href="https://oriancy.com/">Oriancy</a> · <a href="https://oriancy.com/legal.html">Legal notice</a> · <a href="mailto:support@oriancy.com">support@oriancy.com</a>
+          </div>
+          <div class="footer-links">
+            <a href="/rules.html">Controls &amp; Detectors</a>
+            <a href="/guides/soc2-cicd-evidence-automation.html">SOC 2 CI/CD Guide</a>
+            <a href="/guides/cra-nis2-sbom-github-actions.html">CRA &amp; NIS2 SBOM Guide</a>
+            <a href="/complyproof-vs-manual-dora-nis2.html">vs Manual DORA / Vanta</a>
+            <a href="/ai-bom-generator-2026.html">AI-BOM</a>
+            <a href="/dora-ict-register-generator.html">DORA Register</a>
+            <a href="/privacy.html">Privacy</a>
+            <a href="/support.html">Support</a>
+            <a href="/rss.xml">RSS</a>
+            <a href="/llms.txt">llms.txt</a>
+          </div>
+        </div>
+        <div class="oriancy-suite-bridge" style="margin-top:18px;padding-top:14px;border-top:1px solid var(--border,#e5e7eb);font-size:0.86rem;color:var(--ink-muted,#4b5563);display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;">
+          <strong>Oriancy Suite:</strong>
+          <a href="https://oriancy.com/">Oriancy Hub</a>
+          <a href="https://stackguard.oriancy.com/">StackGuard</a>
+          <a href="https://complyproof.oriancy.com/">ComplyProof</a>
+          <a href="https://runnerproof.oriancy.com/">RunnerProof</a>
+          <a href="https://leastproof.oriancy.com/">LeastProof</a>
+          <a href="https://freshguard.oriancy.com/">FreshGuard (Confluence)</a>
+          <a href="https://dutyproof.oriancy.com/">DutyProof (Jira SoD)</a>
+          <a href="https://incidentproof.oriancy.com/">IncidentProof (JSM DORA)</a>
+          <a href="https://stackblueprint.oriancy.com/">StackBlueprint (n8n)</a>
+          <a href="https://ledgerandlaw.oriancy.com/">Ledger &amp; Law</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
