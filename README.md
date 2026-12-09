@@ -9,7 +9,7 @@
 [![Detectors: 84 AI Detectors](https://img.shields.io/badge/AI%20Detectors-84%20Detectors-0f172a.svg)](https://complyproof.oriancy.com/rules.html)
 [![Zero Telemetry](https://img.shields.io/badge/Egress-0%20bytes-brightgreen.svg)](https://complyproof.oriancy.com/#scanner)
 
-> **[Try Free 0-Upload Browser Scanner (90s Audit, 0 Signup)](https://complyproof.oriancy.com/#scanner)** · **[Full Controls & 84 Detectors Hub (`/rules.html`)](https://complyproof.oriancy.com/rules.html)** · **[ComplyProof vs Manual DORA / Vanta](https://complyproof.oriancy.com/complyproof-vs-manual-dora-nis2.html)** · **[Unlock Pro Auditor Pack ($59 Solo / $149 Agency · Polar.sh)](https://buy.polar.sh/polar_cl_kaCzarfNUC0jcV74WCv0HUxutN3KXU90pgFLd2Qun1S)**
+> **[Try Free 0-Upload Browser Scanner (90s Audit, 0 Signup)](https://complyproof.oriancy.com/#scanner)** · **[Full Controls & 84 Detectors Hub (`/rules.html`)](https://complyproof.oriancy.com/rules.html)** · **[ComplyProof vs Manual DORA / Vanta](https://complyproof.oriancy.com/complyproof-vs-manual-dora-nis2.html)** · **[Compare Free vs. Pro Pack](https://complyproof.oriancy.com/#pricing)**
 
 *Disclaimer: ComplyProof is an engineering readiness and evidence automation toolkit — not legal advice.*
 
@@ -17,20 +17,24 @@ Verify the zero-egress guarantee yourself: open **DevTools → Network** on [com
 
 ---
 
-## Free Core (MIT) vs. Pro Auditor Pack ($59 Solo / $149 Agency)
+## Free (MIT Open Source) vs. Pro / Agency Pack (One-Time License, Zero Subscription)
 
-| Capability | Free Core (MIT · `$0`) | Pro Solo (`$59` one-time) / Agency (`$149`) |
-|---|---|---|
-| Browser 0-upload scanner & Digital Omnibus `Reg. (EU) 2026/1744` classifier | **Included** | **Included** |
-| Exact Art. 99(6) SME / Startup vs. Enterprise penalty calculator | **Included** | **Included** |
-| Risk Summary JSON (SHA-256) & Art. 50 Transparency Notice Markdown | **Included** | **Included** |
-| Standalone MIT CLI (`complyproof-cli --free`) & GitHub Action | **Included** | **Included** |
-| Full 8-file Auditor Pack (CycloneDX 1.5 AI-BOM, OWASP-safe CSVs, Annex IV scaffold, Art. 4 Literacy Log, DORA ICT Register, SOC 2 Crosswalk, 25 RFP Answers) | Preview | **Included + `MANIFEST.sha256`** |
-| Agency white-label (`--client-name`, `--org-name`) & seats | MIT (`$0`) | **3 seats (`$59`) / 15 seats (`$149`)** |
+The core scanner, EU AI Act Digital Omnibus classifier, Art. 99(6) fine calculator, and CLI are MIT-licensed and free to use locally with zero telemetry. Optional Pro and Agency packs generate the full 8-file SHA-256 auditor evidence bundle under a one-time license.
 
-- **ComplyProof Pro Solo (`$59` one-time, 3 seats):** [Buy via Polar.sh](https://buy.polar.sh/polar_cl_kaCzarfNUC0jcV74WCv0HUxutN3KXU90pgFLd2Qun1S) · [See pricing details](https://complyproof.oriancy.com/#pricing)
-- **ComplyProof Agency Multi-Client (`$149` one-time, 15 seats):** [Buy via Polar.sh](https://buy.polar.sh/polar_cl_TzqYeiaGlAspFTSXTxbinYHM0wW3zhs6MELt13eskYc)
-- **Oriancy DevSecOps Quartet Bundle** ([StackGuard](https://github.com/oriancy/stackguard) + ComplyProof + [RunnerProof](https://github.com/oriancy/runnerproof) + [LeastProof](https://github.com/oriancy/leastproof)): [Solo `$139` (save `$47`)](https://buy.polar.sh/polar_cl_xiP6MgTNEa7FvtiUf53Vh8FB3UvMM1QYjR0mH0VbT6Y) · [Team `$249` (save `$147`)](https://buy.polar.sh/polar_cl_hnJpkutnVnBghDVEi8mMHl9kWItLkTCf6kN440UiWh1) · Instant Polar.sh MoR VAT invoice · **14-day money-back guarantee**.
+| Capability | Free (MIT Open Source · `$0`) | Pro Solo (`$59` one-time) | Agency Multi-Client (`$149` one-time) |
+|---|:---:|:---:|:---:|
+| Browser 0-upload scanner & `Reg. (EU) 2026/1744` classifier | Included | Included | Included |
+| Art. 99(6) SME / Startup vs. Enterprise penalty calculator | Included | Included | Included |
+| Risk Summary JSON (SHA-256) & Art. 50 Transparency Notice | Included | Included | Included |
+| Standalone MIT CLI (`complyproof --free`) & GitHub Action | Included | Included | Included |
+| Full 8-file Auditor Pack (CycloneDX 1.5 AI-BOM, OWASP-safe CSVs, Annex IV scaffold, Art. 4 Log, DORA Register, SOC 2 Crosswalk, 25 RFP Answers, `MANIFEST.sha256`) | Preview | Included | Included |
+| White-label client reporting (`--client-name`, `--org-name`) | — | — | Included |
+| Activations (14-day offline grace, zero subscription) | Unlimited (MIT) | 3 seats | 15 seats |
+
+- **Free browser scanner:** [complyproof.oriancy.com/#scanner](https://complyproof.oriancy.com/#scanner)
+- **Full tier details & Pro / Agency licensing (`$59` Solo / `$149` Agency):** [complyproof.oriancy.com/#pricing](https://complyproof.oriancy.com/#pricing)
+- **Oriancy DevSecOps Quartet Bundle** ([StackGuard](https://github.com/oriancy/stackguard) + ComplyProof + [RunnerProof](https://github.com/oriancy/runnerproof) + [LeastProof](https://github.com/oriancy/leastproof) — all 4 CLIs & auditor packs, one-time): `$139` Solo (3 seats) / `$249` Team (15 seats) — details at [complyproof.oriancy.com/#pricing](https://complyproof.oriancy.com/#pricing).
+- **Billing terms:** One-time license via Polar.sh (Merchant of Record, VAT/Sales Tax invoice, 14-day refund policy, zero recurring fees).
 
 ---
 
