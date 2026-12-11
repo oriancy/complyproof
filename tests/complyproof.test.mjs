@@ -521,3 +521,27 @@ test("13. Wave 4 compliance guide pages have TechArticle + FAQPage JSON-LD, Pola
     assert.ok(llms.includes(canonical), `llms.txt missing ${canonical}`);
   }
 });
+
+test("14. parseMcpJson flags known-CVE server-filesystem (<0.6.4 / <2025.7.1) and allows patched >=2025.7.1 & 2.4.3", () => {
+  const mcp = JSON.stringify({
+    mcpServers: {
+      vulnZero: { command: "npx", args: ["-y", "@modelcontextprotocol/server-filesystem@0.6.2", "/srv/docs"] },
+      vulnCalver: { command: "npx", args: ["-y", "@modelcontextprotocol/server-filesystem@2025.3.28", "/srv/docs"] },
+      safeCalver: { command: "npx", args: ["-y", "@modelcontextprotocol/server-filesystem@2025.7.1", "/srv/docs"] },
+      safeSemver: { command: "npx", args: ["-y", "@modelcontextprotocol/server-filesystem@2.4.3", "/srv/docs"] },
+    },
+  });
+  const res = core.parseMcpJson(mcp, "mcp.json");
+  const byName = (n) => res.components.find((c) => c.name.includes(n));
+
+  assert.ok(byName("vulnZero").securityFlags.some((f) => f.includes("CVE-2025-53109") && f.includes("2.4.3")));
+  assert.ok(byName("vulnCalver").securityFlags.some((f) => f.includes("CVE-2025-53109")));
+  assert.equal(byName("safeCalver").securityFlags.some((f) => f.includes("CVE-2025-53109")), false);
+  assert.equal(byName("safeSemver").securityFlags.some((f) => f.includes("CVE-2025-53109")), false);
+  assert.equal(res.alerts.filter((a) => a.includes("CVE-2025-53109")).length, 2);
+
+  // Verify browser bundle preset agentic-mcp-docker actively flags local-fs-tools
+  const bundleCode = fs.readFileSync(path.resolve("site/complyproof-bundle.js"), "utf8");
+  assert.ok(bundleCode.includes("CVE-2025-53109"), "browser bundle must include CVE-2025-53109 detection");
+  assert.ok(bundleCode.includes("@modelcontextprotocol/server-filesystem@2.4.3"), "browser bundle must recommend 2.4.3");
+});
