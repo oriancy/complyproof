@@ -156,7 +156,7 @@
       <h1>EU CRA &amp; NIS2 CycloneDX AI-BOM Automation in GitHub Actions</h1>
 
       <div class="answer-capsule">
-        <strong>Direct answer:</strong> European Cyber Resilience Act (CRA Annex I), NIS2 Art. 21(2)(d), and DORA Art. 28 require machine-readable dependency and third-party ICT inventories on every software release. Standard SBOM tools miss LLM APIs, vector stores, and MCP agents. Running <code>npx complyproof@1.1.0</code> in GitHub Actions generates a <strong>CycloneDX 1.5 AI-BOM + ICT Supplier Register + SHA-256 manifest</strong> locally with zero sovereign data egress.
+        <strong>Direct answer:</strong> European Cyber Resilience Act (CRA Annex I), NIS2 Art. 21(2)(d), and DORA Art. 28 require machine-readable dependency and third-party ICT inventories on every software release. Standard SBOM tools miss LLM APIs, vector stores, and MCP agents. Running <code>npx complyproof@1.1.1</code> in GitHub Actions generates a <strong>CycloneDX 1.5 AI-BOM + ICT Supplier Register + SHA-256 manifest</strong> locally with zero sovereign data egress.
       </div>
 
       <div class="meta-grid">
@@ -194,10 +194,10 @@
 
       <h2>2. Local CLI Commands for EU Release Engineering</h2>
       <pre class="cli-box"><code># 1. Free local scan (Risk Summary JSON + Art. 50 Transparency Notice)
-npx complyproof@1.1.0 . --free --sector financial-services --out ./cra-evidence
+npx complyproof@1.1.1 . --free --sector financial-services --out ./cra-evidence
 
 # 2. Full Pro Auditor Pack (CycloneDX 1.5 AI-BOM + DORA/NIS2 Register + Annex IV)
-npx complyproof@1.1.0 . --pro \
+npx complyproof@1.1.1 . --pro \
   --project "EuroPay Risk Engine" \
   --sector financial-services \
   --turnover 18000000 \
@@ -205,7 +205,7 @@ npx complyproof@1.1.0 . --pro \
   --out ./cra-evidence
 
 # 3. Verify integrity before attaching to CRA technical file
-npx complyproof@1.1.0 --verify-manifest ./cra-evidence</code></pre>
+npx complyproof@1.1.1 --verify-manifest ./cra-evidence</code></pre>
 
       <h2>3. GitHub Actions Release Gate (CRA + NIS2 + AI-BOM)</h2>
       <p>Attach this workflow to every production release so your CycloneDX 1.5 AI-BOM and supplier register are archived automatically alongside your release tag:</p>

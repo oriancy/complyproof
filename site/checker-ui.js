@@ -261,7 +261,7 @@
         detail: hasSbom
           ? "Automated SBOM / CycloneDX / ComplyProof generation step detected."
           : "No CycloneDX or SPDX SBOM generation step found in the manifest or CI workflow.",
-        remediation: "Add npx complyproof@1.1.0 or uses: oriancy/complyproof@v1 to emit CycloneDX 1.5 AI-BOM/SBOM on every build.",
+        remediation: "Add npx complyproof@1.1.1 or uses: oriancy/complyproof@v1 to emit CycloneDX 1.5 AI-BOM/SBOM on every build.",
       },
       {
         id: "CP-CHK-03",

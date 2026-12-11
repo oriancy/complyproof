@@ -44,10 +44,10 @@ Requires Node.js `>= 20` (tested on Node 22). Zero runtime dependencies, zero ba
 
 ```bash
 # Run free 0-telemetry triage + Art. 50 Transparency Notice + SHA-256 Risk Summary JSON
-npx complyproof@1.1.0 . --free --chatbot --turnover 2000000 --out ./complyproof-out
+npx complyproof@1.1.1 . --free --chatbot --turnover 2000000 --out ./complyproof-out
 
 # Print structured JSON report to stdout
-npx complyproof@1.1.0 . --free --json
+npx complyproof@1.1.1 . --free --json
 
 # Or install globally via Homebrew (macOS / Linux)
 brew install oriancy/tap/complyproof
@@ -81,8 +81,8 @@ repos:
 ### Pro / Agency Auditor Pack (`CMPF-*` / `ORIQ-*`)
 
 ```bash
-COMPLYPROOF_LICENSE_KEY="CMPF-..." npx complyproof@1.1.0 . --pro --chatbot --financial --out ./auditor-pack
-npx complyproof@1.1.0 --verify-manifest ./auditor-pack
+COMPLYPROOF_LICENSE_KEY="CMPF-..." npx complyproof@1.1.1 . --pro --chatbot --financial --out ./auditor-pack
+npx complyproof@1.1.1 --verify-manifest ./auditor-pack
 ```
 
 ---

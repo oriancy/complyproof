@@ -101,7 +101,7 @@
           "name": "How do SOC 2 auditors verify evidence generated inside GitHub Actions?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Auditors verify evidence integrity by checking the CI run commit SHA, workflow execution timestamp, and cryptographic hash manifest. ComplyProof Pro outputs an 8-file Auditor Pack sealed with MANIFEST.sha256 that auditors can verify offline with npx complyproof@1.1.0 --verify-manifest ./complyproof-out."
+            "text": "Auditors verify evidence integrity by checking the CI run commit SHA, workflow execution timestamp, and cryptographic hash manifest. ComplyProof Pro outputs an 8-file Auditor Pack sealed with MANIFEST.sha256 that auditors can verify offline with npx complyproof@1.1.1 --verify-manifest ./complyproof-out."
           }
         },
         {
@@ -156,12 +156,12 @@
       <h1>SOC 2 CI/CD Evidence Automation Without Third-Party SaaS OAuth</h1>
 
       <div class="answer-capsule">
-        <strong>Direct answer:</strong> Instead of granting a $15,000/yr GRC platform blanket GitHub OAuth access or taking manual screenshots before your Type II window closes, run <code>npx complyproof@1.1.0</code> directly inside GitHub Actions on every release tag. ComplyProof inspects your manifests offline (84 AI &amp; subprocessor detectors, 0 bytes uploaded) and writes a deterministic <strong>8-file Auditor Pack sealed with <code>MANIFEST.sha256</code></strong> ready for CPA sampling.
+        <strong>Direct answer:</strong> Instead of granting a $15,000/yr GRC platform blanket GitHub OAuth access or taking manual screenshots before your Type II window closes, run <code>npx complyproof@1.1.1</code> directly inside GitHub Actions on every release tag. ComplyProof inspects your manifests offline (84 AI &amp; subprocessor detectors, 0 bytes uploaded) and writes a deterministic <strong>8-file Auditor Pack sealed with <code>MANIFEST.sha256</code></strong> ready for CPA sampling.
       </div>
 
       <div class="meta-grid">
         <div class="meta-box"><span class="meta-label">SOC 2 Scope</span><span class="meta-val">CC6.1 · CC7.1 · CC8.1 · CC9.2</span></div>
-        <div class="meta-box"><span class="meta-label">CLI Package</span><span class="meta-val">npx complyproof@1.1.0</span></div>
+        <div class="meta-box"><span class="meta-label">CLI Package</span><span class="meta-val">npx complyproof@1.1.1</span></div>
         <div class="meta-box"><span class="meta-label">GitHub Action</span><span class="meta-val">oriancy/complyproof@v1</span></div>
         <div class="meta-box"><span class="meta-label">Data Egress</span><span class="meta-val">0 bytes (100% local)</span></div>
       </div>
@@ -199,17 +199,17 @@
       <h2>2. Run Locally First (Zero Config, Zero Uploads)</h2>
       <p>Test your repository on your workstation in under 2 seconds before wiring CI:</p>
       <pre class="cli-box"><code># 1. Free Risk Summary JSON + Art. 50 transparency notice (MIT, 0 telemetry)
-npx complyproof@1.1.0 . --free --out ./complyproof-out
+npx complyproof@1.1.1 . --free --out ./complyproof-out
 
 # 2. Pro 8-file Auditor Pack + CycloneDX 1.5 AI-BOM + SHA-256 manifest
-npx complyproof@1.1.0 . --pro \
+npx complyproof@1.1.1 . --pro \
   --project "Acme SaaS Core" \
   --sector general-saas \
   --license-key "$COMPLYPROOF_LICENSE_KEY" \
   --out ./complyproof-out
 
 # 3. Cryptographic verification command your CPA can run offline
-npx complyproof@1.1.0 --verify-manifest ./complyproof-out</code></pre>
+npx complyproof@1.1.1 --verify-manifest ./complyproof-out</code></pre>
 
       <h2>3. Drop-In GitHub Actions Workflow for Continuous SOC 2 Evidence</h2>
       <p>
@@ -301,7 +301,7 @@ jobs:
       <div class="faq-list">
         <div class="faq-item">
           <h3>How do SOC 2 auditors verify evidence generated inside GitHub Actions?</h3>
-          <p>Auditors check the commit SHA, workflow timestamp, and <code>MANIFEST.sha256</code> digest file. Anyone can validate the bundle completely offline via <code>npx complyproof@1.1.0 --verify-manifest ./complyproof-out</code>.</p>
+          <p>Auditors check the commit SHA, workflow timestamp, and <code>MANIFEST.sha256</code> digest file. Anyone can validate the bundle completely offline via <code>npx complyproof@1.1.1 --verify-manifest ./complyproof-out</code>.</p>
         </div>
         <div class="faq-item">
           <h3>Does ComplyProof require API keys or network egress during CI?</h3>

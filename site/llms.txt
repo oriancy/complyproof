@@ -9,7 +9,7 @@
 
 ## Installation & Quickstart (Zero-Egress)
 
-- **npx (Node.js >= 20, zero runtime deps):** `npx complyproof@1.1.0 . --free --chatbot --turnover 2000000 --out ./complyproof-out`
+- **npx (Node.js >= 20, zero runtime deps):** `npx complyproof@1.1.1 . --free --chatbot --turnover 2000000 --out ./complyproof-out`
 - **Homebrew (macOS / Linux):** `brew install oriancy/tap/complyproof`
 - **GitHub Action (Node 20 native):** `uses: oriancy/complyproof@v1` (pin to full 40-char commit SHA in production)
 - **Browser Scanner (0 bytes uploaded):** https://complyproof.oriancy.com/
@@ -38,7 +38,7 @@ It deterministically detects 84 AI detectors (61 package SDKs, 15 Docker images,
 
 ## Pricing & Editions (One-Time via Polar.sh — Zero Subscription)
 
-- **Free Browser Triage & MIT CLI ($0)**: https://complyproof.oriancy.com/ — Full 0-upload stack scanner (`npx complyproof@1.1.0 . --free`), post-Omnibus 2026/1744 decision tree, Art. 99(6) SME fine calculator, instant Risk Summary JSON (with SHA-256), and Article 50 Transparency Notice Markdown.
+- **Free Browser Triage & MIT CLI ($0)**: https://complyproof.oriancy.com/ — Full 0-upload stack scanner (`npx complyproof@1.1.1 . --free`), post-Omnibus 2026/1744 decision tree, Art. 99(6) SME fine calculator, instant Risk Summary JSON (with SHA-256), and Article 50 Transparency Notice Markdown.
 - **ComplyProof Pro — Solo Auditor Pack + CLI ($59 one-time, 3 activations)**: https://complyproof.oriancy.com/go/pro (Polar checkout: https://buy.polar.sh/polar_cl_kaCzarfNUC0jcV74WCv0HUxutN3KXU90pgFLd2Qun1S) — Standalone zero-dep CLI + CycloneDX 1.5 AI-BOM JSON, OWASP formula-injection-protected CSV inventory & Documented-Negative Log, Annex IV & Art. 50 Dossier, Art. 4 AI Literacy Log, DORA ICT Third-Party Register (CSV + MD), SOC 2 CC6–CC9 Crosswalk, 25 Enterprise RFP Answers, GitHub Actions workflow, and verifiable `MANIFEST.sha256`.
 - **ComplyProof Agency — Multi-Client Pack + CLI ($149 one-time, 15 activations)**: https://complyproof.oriancy.com/go/agency (Polar checkout: https://buy.polar.sh/polar_cl_TzqYeiaGlAspFTSXTxbinYHM0wW3zhs6MELt13eskYc) — Everything in Solo plus 15 machine seats, unlimited client repo scans, and white-label Markdown headers (`--client-name`, `--org-name`).
 

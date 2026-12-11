@@ -45,7 +45,7 @@ test("site/checker.html meets CSP, SEO, JSON-LD, matte v5.0 & link-magnet requir
   assert.ok(html.includes('data-checker-preset="noncompliant-node-ci"'));
   assert.ok(html.includes('data-checker-preset="noncompliant-docker-deps"'));
   assert.ok(html.includes('data-checker-preset="ready-cra-soc2"'));
-  assert.ok(html.includes("npx complyproof@1.1.0"));
+  assert.ok(html.includes("npx complyproof@1.1.1"));
   assert.ok(html.includes("uses: oriancy/complyproof@v1"));
   assert.ok(html.includes('href="/go/pro"'));
   assert.ok(html.includes('href="/go/agency"'));
