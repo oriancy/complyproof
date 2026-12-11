@@ -64,7 +64,7 @@ export function buildSoc2Crosswalk(
     c.securityFlags.some((f) => /unpinned|latest/i.test(f)),
   );
   const hasSecretsOrHttp = scan.components.some((c) =>
-    c.securityFlags.some((f) => /hardcoded|unencrypted|docker\.sock|publicly exposed/i.test(f)),
+    c.securityFlags.some((f) => /hardcoded|unencrypted|docker\.sock|publicly exposed|known-cve/i.test(f)),
   );
 
   return [

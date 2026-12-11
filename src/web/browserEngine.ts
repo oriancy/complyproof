@@ -106,7 +106,7 @@ export const SAMPLE_PRESETS: SampleStackPreset[] = [
   {
     id: "agentic-mcp-docker",
     label: "Agentic (mcp.json + docker-compose.yml)",
-    description: "Autonomous MCP tool servers + self-hosted Ollama, Qdrant & LiteLLM proxy",
+    description: "Intentionally non-hardened demo stack: vulnerable MCP server-filesystem@0.6.2 (CVE-2025-53109/53110), unpinned LiteLLM & exposed Ollama",
     files: [
       {
         filename: "mcp.json",
@@ -137,11 +137,11 @@ export const SAMPLE_PRESETS: SampleStackPreset[] = [
         content: [
           "services:",
           "  ollama:",
-          "    image: ollama/ollama:0.5.7",
+          "    image: ollama/ollama:0.40.22",
           "    ports:",
           '      - "11434:11434"',
           "  qdrant:",
-          "    image: qdrant/qdrant:v1.13.0",
+          "    image: qdrant/qdrant:v1.20.3",
           "    ports:",
           '      - "127.0.0.1:6333:6333"',
           "  litellm:",

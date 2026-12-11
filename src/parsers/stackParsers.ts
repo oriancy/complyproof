@@ -378,6 +378,33 @@ export function parsePyprojectToml(
   };
 }
 
+function detectKnownVulnerableMcpPackage(
+  args: string[],
+): { pkg: string; version: string; cves: string; fixedIn: string } | null {
+  for (const arg of args) {
+    const m = arg.match(
+      /^(@modelcontextprotocol\/server-filesystem|mcp-server-filesystem)@(\d+)\.(\d+)\.(\d+)(?:[-+].*)?$/i,
+    );
+    if (!m) continue;
+    const [, pkg, majStr, minStr, patStr] = m;
+    const major = Number(majStr);
+    const minor = Number(minStr);
+    const patch = Number(patStr);
+    const isVulnerableZeroLine = major === 0 && (minor < 6 || (minor === 6 && patch < 4));
+    const isVulnerableCalverLine =
+      major >= 2024 && (major < 2025 || (major === 2025 && (minor < 7 || (minor === 7 && patch < 1))));
+    if (isVulnerableZeroLine || isVulnerableCalverLine) {
+      return {
+        pkg,
+        version: `${major}.${minor}.${patch}`,
+        cves: "CVE-2025-53109, CVE-2025-53110",
+        fixedIn: "@modelcontextprotocol/server-filesystem@2.4.3",
+      };
+    }
+  }
+  return null;
+}
+
 export function parseMcpJson(
   content: string,
   filename = "mcp.json",
@@ -450,6 +477,16 @@ export function parseMcpJson(
         securityFlags.push("Unpinned `npx -y` MCP server (supply-chain / SOC 2 CC8 risk)");
         alerts.push(`${filename} [${serverName}]: runs unpinned npx -y package "${pkgArg}"`);
       }
+    }
+
+    const knownVuln = detectKnownVulnerableMcpPackage(args);
+    if (knownVuln) {
+      securityFlags.push(
+        `Known-CVE MCP package ${knownVuln.pkg}@${knownVuln.version} (${knownVuln.cves} — upgrade to ${knownVuln.fixedIn}; SOC 2 CC8 / EU AI Act Art. 15)`,
+      );
+      alerts.push(
+        `${filename} [${serverName}]: uses known-vulnerable ${knownVuln.pkg}@${knownVuln.version} (${knownVuln.cves}) — upgrade to ${knownVuln.fixedIn}`,
+      );
     }
 
     if (/(?:shell|bash|exec|terminal|filesystem|postgres|mysql|sqlite|github|stripe|slack)/.test(combined)) {
