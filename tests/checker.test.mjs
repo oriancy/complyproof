@@ -109,3 +109,45 @@ test("site/checker-ui.js scores all 3 presets and 10 compliance controls determi
   assert.equal(rPartial.badge, "PARTIAL");
   assert.ok(rPartial.score >= 50 && rPartial.score < 85, `Expected PARTIAL score, got ${rPartial.score}`);
 });
+
+test("ComplyProof autoFixManifest hardens both vulnerable presets from 0/100 to 100/100 and exports strict SARIF 2.1.0", () => {
+  const { api } = loadCheckerModule();
+  assert.equal(typeof api.autoFixManifest, "function");
+  assert.equal(typeof api.buildSarif210, "function");
+
+  for (const key of ["noncompliant-node-ci", "noncompliant-docker-deps"]) {
+    const raw = api.PRESETS[key].content;
+    const before = api.analyzeManifest(raw);
+    assert.equal(before.score, 0, `${key} must start at 0/100`);
+
+    const fix = api.autoFixManifest(raw);
+    assert.equal(fix.changed, true, `${key} must change on auto-fix`);
+    assert.ok(fix.changes.length >= 5, `Expected >= 5 changes for ${key}, got ${fix.changes.length}`);
+    assert.ok(fix.diffLines.some((d) => d.type === "added"));
+
+    const after = api.analyzeManifest(fix.fixed);
+    const failedIds = after.checks.filter((c) => !c.passed).map((c) => c.id);
+    assert.equal(after.failedCount, 0, `Expected 0 gaps after autoFix on ${key}, remaining: ${failedIds.join(", ")}`);
+    assert.equal(after.score, 100, `Expected 100/100 after autoFix on ${key}, got ${after.score}`);
+    assert.equal(after.badge, "AUDIT_READY");
+
+    const sarif = api.buildSarif210(before, api.PRESETS[key].filename);
+    assert.equal(sarif.version, "2.1.0");
+    assert.equal(sarif.$schema, "https://json.schemastore.org/sarif-2.1.0.json");
+    assert.equal(sarif.runs[0].tool.driver.name, "ComplyProof");
+    assert.equal(sarif.runs[0].results.length, before.failedCount);
+  }
+
+  const html = fs.readFileSync(path.join(SITE_DIR, "checker.html"), "utf8");
+  for (const token of [
+    'id="checker-preview-diff"',
+    'id="checker-apply-fix"',
+    'id="checker-copy-fixed"',
+    'id="checker-download-sarif"',
+    'id="checker-download-json"',
+    'id="checker-print-report"',
+    'href="/go/quartet"',
+  ]) {
+    assert.ok(html.includes(token), `ComplyProof checker.html missing ${token}`);
+  }
+});
