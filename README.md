@@ -5,7 +5,7 @@
 [![CI](https://github.com/oriancy/complyproof/actions/workflows/ci.yml/badge.svg)](https://github.com/oriancy/complyproof/actions/workflows/ci.yml)
 [![npm](https://img.shields.io/npm/v/complyproof.svg)](https://www.npmjs.com/package/complyproof)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Release: v1.1.0](https://img.shields.io/badge/Release-v1.1.0-1e3a5f.svg)](https://github.com/oriancy/complyproof/releases/tag/v1.1.0)
+[![Release: v1.1.1](https://img.shields.io/badge/Release-v1.1.1-1e3a5f.svg)](https://github.com/oriancy/complyproof/releases/tag/v1.1.1)
 [![Detectors: 84 AI Detectors](https://img.shields.io/badge/AI%20Detectors-84%20Detectors-0f172a.svg)](https://complyproof.oriancy.com/rules.html)
 [![Zero Telemetry](https://img.shields.io/badge/Egress-0%20bytes-brightgreen.svg)](https://complyproof.oriancy.com/#scanner)
 
@@ -73,7 +73,7 @@ Or enable shift-left scanning via `.pre-commit-config.yaml`:
 ```yaml
 repos:
   - repo: https://github.com/oriancy/complyproof
-    rev: v1.1.0
+    rev: v1.1.1
     hooks:
       - id: complyproof
 ```
