@@ -77,7 +77,7 @@
         "}",
         "",
         "# --- Dockerfile ---",
-        "FROM node:20.18.1-alpine@sha256:4a2b9c7f2a1d8e6c5b3f1a9d0e7c4b2a1f8e6d5c4b3a2f1e0d9c8b7a6f5e4d3c",
+        "FROM node:20.18.1-alpine@sha256:24fb6aa7020d9a20b00d6da6d1714187c45ed00d1eb4adb01395843c338b9372",
         "WORKDIR /app",
         "COPY package.json package-lock.json ./",
         "RUN npm ci --ignore-scripts",
@@ -96,7 +96,7 @@
         "  audit:",
         "    runs-on: ubuntu-24.04",
         "    steps:",
-        "      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9b6834",
+        "      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
         "      - uses: actions/setup-node@39370e3970a6d050c480ffad4ff0ed4d3fdee5af",
         "        with:",
         '          node-version: "20.18.1"',
@@ -517,10 +517,10 @@
         if (!ref || ref === "scratch" || ref.startsWith("$")) return full;
         if (/:latest$/i.test(ref) || (!ref.includes(":") && !ref.includes("@sha256:"))) {
           const base = ref.replace(/:latest$/i, "");
-          const pinned =
-            base.toLowerCase() === "node"
-              ? "node:20.18.1-alpine@sha256:4a2b9c7f2a1d8e6c5b3f1a9d0e7c4b2a1f8e6d5c4b3a2f1e0d9c8b7a6f5e4d3c"
-              : base + ":1.0.0@sha256:4a2b9c7f2a1d8e6c5b3f1a9d0e7c4b2a1f8e6d5c4b3a2f1e0d9c8b7a6f5e4d3c";
+          // Only pin images whose multi-arch index digest was verified on Docker Hub (2026-12-11).
+          // Never invent a tag or digest for other images: leave them flagged for a manual pin.
+          if (base.toLowerCase() !== "node") return full;
+          const pinned = "node:20.18.1-alpine@sha256:24fb6aa7020d9a20b00d6da6d1714187c45ed00d1eb4adb01395843c338b9372";
           return prefix + quote + pinned + quote;
         }
         return full;
